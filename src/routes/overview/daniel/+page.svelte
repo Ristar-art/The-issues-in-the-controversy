@@ -1,11 +1,10 @@
 <script>
     import Seo from '$lib/components/Seo.svelte';
     import OverviewNav from '$lib/components/OverviewNav.svelte';
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import { VISION_ROWS, VISION_COLUMNS, VISION_WIDTHS, VISION_CELLS } from '$lib/data/daniel-visions.js';
     import {
         INTRO,
-        TWO_TASKS,
-        GOVERNMENT,
         WHY_DANIEL,
         JUDAH,
         MARKS,
@@ -100,6 +99,21 @@
         io.observe(node);
         return { destroy() { io.disconnect(); } };
     }
+
+    // Extruded side of the "Kingdom" wordmark, the same construction as
+    // "Heaven" on the landing hero: one real text copy per step, deepest and
+    // darkest first so it paints lowest, in a ramp from dark bronze up to
+    // bright gold. `step` is how many 0.004em steps a copy is pushed
+    // down-right.
+    const DEPTH_FROM = [0x4d, 0x2a, 0x09];
+    const DEPTH_TO = [0xf2, 0xc2, 0x60];
+    const titleDepth = Array.from({ length: 18 }, (_, i) => {
+        const t = i / 17;
+        const hex = DEPTH_FROM.map((from, c) =>
+            Math.round(from + (DEPTH_TO[c] - from) * t).toString(16).padStart(2, '0')
+        ).join('');
+        return { step: 18 - i, color: `#${hex}` };
+    });
 </script>
 
 <Seo
@@ -117,46 +131,21 @@
         <!-- ============================ HEADER ============================ -->
         <section class="doc-dn__head">
             <p class="doc-dn__eyebrow">{INTRO.eyebrow}</p>
-            <h1 class="doc-dn__title">The Restoration<br />of the <span class="doc-dn__em">Kingdom</span></h1>
-            <p class="doc-dn__lede">{INTRO.lede}</p>
-        </section>
-
-        <!-- ========================= THE TWO TASKS ========================= -->
-        <section class="doc-dn__tasks" use:reveal>
-            <div class="doc-dn__sec-head">
-                <p class="doc-dn__eyebrow">{TWO_TASKS.eyebrow}</p>
-                <h2 class="doc-dn__h2">
-                    Character was answered.<br /><span class="doc-dn__em">Government is the open question.</span>
-                </h2>
-            </div>
-
-            <ol class="doc-dn__tasklist">
-                {#each TWO_TASKS.tasks as task}
-                    <li class="doc-dn__task" class:is-open={task.state !== 'Answered'}>
-                        <span class="doc-dn__num">{task.num}</span>
-                        <h3 class="doc-dn__h3">{task.name}</h3>
-                        <p class="doc-dn__body">{task.body}</p>
-                        <p class="doc-dn__state">{task.state}</p>
-                    </li>
-                {/each}
-            </ol>
-
-            <p class="doc-dn__statement">{TWO_TASKS.close}</p>
-        </section>
-
-        <!-- ===================== GOVERNMENT IS A PRINCIPLE ================== -->
-        <section class="doc-dn__gov" use:reveal>
-            <div class="doc-dn__stack">
-                <p class="doc-dn__eyebrow">{GOVERNMENT.eyebrow}</p>
-                <h2 class="doc-dn__h2">A constitution, <span class="doc-dn__em">not a capital.</span></h2>
-                <p class="doc-dn__body">{GOVERNMENT.body}</p>
-                <p class="doc-dn__body">{GOVERNMENT.satan}</p>
-            </div>
-
-            <div class="doc-dn__stack">
-                <p class="doc-dn__statement doc-dn__statement--tight">{GOVERNMENT.statement}</p>
-                <p class="doc-dn__body">{GOVERNMENT.public}</p>
-            </div>
+            <!-- Title lockup, as "The Endgame of / Heaven" on the landing hero:
+                 "The Restoration of the" is the tracked gold line, "Kingdom"
+                 the heavy extruded wordmark. The stacked copies are paint
+                 layers only; the h1's label carries the text. -->
+            <h1 class="doc-dn__title" aria-label="The Restoration of the Kingdom">
+                <span class="doc-dn__title-lead" aria-hidden="true">The Restoration of the</span>
+                <span class="doc-dn__wordmark" aria-hidden="true">
+                    {#each titleDepth as slice (slice.step)}
+                        <span class="doc-dn__wordmark-depth" style="--step:{slice.step}; --c:{slice.color}">Kingdom</span>
+                    {/each}
+                    <span class="doc-dn__wordmark-gold">Kingdom</span>
+                    <span class="doc-dn__wordmark-face">Kingdom</span>
+                </span>
+            </h1>
+            <p class="doc-dn__lede"><LinkedText text={INTRO.lede} /></p>
         </section>
 
         <!-- ======================== WHY DANIEL MATTERS ===================== -->
@@ -164,11 +153,11 @@
             <div class="doc-dn__stack">
                 <p class="doc-dn__eyebrow">{WHY_DANIEL.eyebrow}</p>
                 <blockquote class="doc-dn__quote">
-                    <p>“{WHY_DANIEL.quote}”</p>
-                    <cite>{WHY_DANIEL.reference}</cite>
+                    <p>“<LinkedText text={WHY_DANIEL.quote} />”</p>
+                    <cite><LinkedText text={WHY_DANIEL.reference} /></cite>
                 </blockquote>
-                <p class="doc-dn__body">{WHY_DANIEL.hint}</p>
-                <p class="doc-dn__statement doc-dn__statement--tight">{WHY_DANIEL.close}</p>
+                <p class="doc-dn__body"><LinkedText text={WHY_DANIEL.hint} /></p>
+                <p class="doc-dn__statement doc-dn__statement--tight"><LinkedText text={WHY_DANIEL.close} /></p>
             </div>
 
             <!-- How the book itself divides: half history, half prophecy. -->
@@ -189,22 +178,22 @@
                 <h2 class="doc-dn__h2">
                     What happened to the Jews<br /><span class="doc-dn__em">illustrates what happens to the church.</span>
                 </h2>
-                <p class="doc-dn__body">{JUDAH.body}</p>
+                <p class="doc-dn__body"><LinkedText text={JUDAH.body} /></p>
             </div>
 
             <div class="doc-dn__split">
                 <div class="doc-dn__stack">
                     <p class="doc-dn__body">
-                        <span class="doc-dn__ref">{JUDAH.fall.reference}</span>
+                        <span class="doc-dn__ref"><LinkedText text={JUDAH.fall.reference} /></span>
                         {JUDAH.fall.body}
                     </p>
-                    <p class="doc-dn__body doc-dn__body--ink">{JUDAH.spiritual}</p>
+                    <p class="doc-dn__body doc-dn__body--ink"><LinkedText text={JUDAH.spiritual} /></p>
                 </div>
 
                 <div class="doc-dn__stack">
-                    <p class="doc-dn__body">{JUDAH.mercy}</p>
-                    <p class="doc-dn__body">{JUDAH.exodus}</p>
-                    <p class="doc-dn__line">{JUDAH.daniel}</p>
+                    <p class="doc-dn__body"><LinkedText text={JUDAH.mercy} /></p>
+                    <p class="doc-dn__body"><LinkedText text={JUDAH.exodus} /></p>
+                    <p class="doc-dn__line"><LinkedText text={JUDAH.daniel} /></p>
                 </div>
             </div>
         </section>
@@ -221,7 +210,7 @@
                     <li class="doc-dn__mark">
                         <span class="doc-dn__num">{mark.num}</span>
                         <h3 class="doc-dn__h3">{mark.name}</h3>
-                        <p class="doc-dn__body">{mark.what}</p>
+                        <p class="doc-dn__body"><LinkedText text={mark.what} /></p>
                         <p class="doc-dn__lost">
                             <span class="doc-dn__lost-label">Now</span>
                             {mark.now}
@@ -230,7 +219,7 @@
                 {/each}
             </ol>
 
-            <p class="doc-dn__statement">{MARKS_CLOSE}</p>
+            <p class="doc-dn__statement"><LinkedText text={MARKS_CLOSE} /></p>
         </section>
 
         <!-- ============================= CHART ============================= -->
@@ -350,6 +339,22 @@
                             {/each}
                         {/each}
                     </div>
+                    <div class="doc-dn__heads" style="grid-template-columns: {columns};">
+                        {#each VISION_COLUMNS as column}
+                            <button
+                                type="button"
+                                class="doc-dn__head-cell"
+                                data-state={anyActive ? (column.id === activeColumn ? 'active' : 'dim') : 'rest'}
+                                onmouseenter={() => (hoveredColumn = column.id)}
+                                onmouseleave={() => (hoveredColumn = null)}
+                                onfocus={() => (hoveredColumn = column.id)}
+                                onblur={() => (hoveredColumn = null)}
+                            >
+                                <span class="doc-dn__head-label">{column.label}</span>
+                                <span class="doc-dn__head-sub">{column.sub}</span>
+                            </button>
+                        {/each}
+                    </div>
                 </div>
             </div>
 
@@ -364,7 +369,7 @@
                         </span>
                     </p>
                     <h2 class="doc-dn__panel-title">{activeCell.caption}</h2>
-                    <p class="doc-dn__refs">{activeCell.refs}</p>
+                    <p class="doc-dn__refs"><LinkedText text={activeCell.refs} /></p>
                     <p class="doc-dn__note">{activeCell.note}</p>
                     {#if pinned === activeCell.id}
                         <button type="button" class="doc-dn__unpin" onclick={() => (pinned = null)}>Unpin</button>
@@ -376,7 +381,7 @@
                         <span class="doc-dn__meta-col">{activeRowInfo.era}</span>
                     </p>
                     <h2 class="doc-dn__panel-title">{rowTitle}</h2>
-                    <p class="doc-dn__refs">{activeRowInfo.statue.refs}</p>
+                    <p class="doc-dn__refs"><LinkedText text={activeRowInfo.statue.refs} /></p>
                     <p class="doc-dn__note">{activeRowInfo.statue.note}</p>
                     <p class="doc-dn__seenin">
                         <span class="doc-dn__seenin-label">Seen in</span>
@@ -389,7 +394,7 @@
                     <p class="doc-dn__meta"><span class="doc-dn__meta-col">{activeColumnInfo.label}</span></p>
                     <h2 class="doc-dn__panel-title">{activeColumnInfo.sub}</h2>
                     {#if activeColumnInfo.refs}
-                        <p class="doc-dn__refs">{activeColumnInfo.refs}</p>
+                        <p class="doc-dn__refs"><LinkedText text={activeColumnInfo.refs} /></p>
                     {/if}
                     <p class="doc-dn__note doc-dn__note--lead">
                         {#if activeColumnInfo.id === 'empire'}
@@ -417,7 +422,7 @@
             <div class="doc-dn__sec-head">
                 <p class="doc-dn__eyebrow">What each vision restores</p>
                 <h2 class="doc-dn__h2">Four aspects, <span class="doc-dn__em">four restorations.</span></h2>
-                <p class="doc-dn__lede">{VISIONS_LEDE}</p>
+                <p class="doc-dn__lede"><LinkedText text={VISIONS_LEDE} /></p>
             </div>
 
             <ol class="doc-dn__visionlist">
@@ -427,11 +432,18 @@
                             <span class="doc-dn__num">{vision.vision}</span>
                             <h3 class="doc-dn__h3">{vision.aspect}</h3>
                         </div>
-                        <p class="doc-dn__body">{vision.body}</p>
+                        <p class="doc-dn__body"><LinkedText text={vision.body} /></p>
                         <p class="doc-dn__ends">
                             <span class="doc-dn__ends-label">How it ends</span>
                             {vision.ends}
                         </p>
+                        <!-- Each card is the doorway into that vision's own study. -->
+                        <a class="doc-dn__vision-link" href={vision.href}>
+                            Read {vision.vision} in full
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                            </svg>
+                        </a>
                     </li>
                 {/each}
             </ol>
@@ -455,22 +467,30 @@
                             </li>
                         {/each}
                     </ol>
+                    <figure class="doc-dn__clouds">
+                        <img
+                            src="/Clouds of heaven.jpg"
+                            alt="Light breaking through the clouds of heaven"
+                            loading="lazy"
+                            decoding="async"
+                        />
+                    </figure>
                 </div>
 
                 <ol class="doc-dn__points">
                     {#each KEY_POINTS as point}
                         <li>
                             <h3 class="doc-dn__point-title">{point.title}</h3>
-                            <p class="doc-dn__body">{point.body}</p>
+                            <p class="doc-dn__body"><LinkedText text={point.body} /></p>
                         </li>
                     {/each}
                 </ol>
             </div>
 
             <div class="doc-dn__keyclose">
-                <p class="doc-dn__body">{KEY_CLOSE.authority}</p>
-                <p class="doc-dn__body">{KEY_CLOSE.weighing}</p>
-                <p class="doc-dn__line">{KEY_CLOSE.line}</p>
+                <p class="doc-dn__body"><LinkedText text={KEY_CLOSE.authority} /></p>
+                <p class="doc-dn__body"><LinkedText text={KEY_CLOSE.weighing} /></p>
+                <p class="doc-dn__line"><LinkedText text={KEY_CLOSE.line} /></p>
             </div>
         </section>
 
@@ -486,10 +506,10 @@
                     <article class="doc-dn__example">
                         <h3 class="doc-dn__h3">{example.name}</h3>
                         <blockquote class="doc-dn__quote">
-                            <p>“{example.quote}”</p>
-                            <cite>{example.reference}</cite>
+                            <p>“<LinkedText text={example.quote} />”</p>
+                            <cite><LinkedText text={example.reference} /></cite>
                         </blockquote>
-                        <p class="doc-dn__body">{example.body}</p>
+                        <p class="doc-dn__body"><LinkedText text={example.body} /></p>
                     </article>
                 {/each}
             </div>
@@ -513,9 +533,9 @@
                 </div>
 
                 <div class="doc-dn__stack">
-                    <p class="doc-dn__body">{WHY_JUDGED.body}</p>
-                    <p class="doc-dn__body doc-dn__body--ink">{WHY_JUDGED.timing}</p>
-                    <p class="doc-dn__body">{WHY_JUDGED.transparency}</p>
+                    <p class="doc-dn__body"><LinkedText text={WHY_JUDGED.body} /></p>
+                    <p class="doc-dn__body doc-dn__body--ink"><LinkedText text={WHY_JUDGED.timing} /></p>
+                    <p class="doc-dn__body"><LinkedText text={WHY_JUDGED.transparency} /></p>
                 </div>
             </div>
         </section>
@@ -524,7 +544,7 @@
         <section class="doc-dn__close">
             <p class="doc-dn__eyebrow">Reading it</p>
             <h2 class="doc-dn__close-title">Two kingdoms, grown side by side.</h2>
-            <p class="doc-dn__lede">{CLOSING}</p>
+            <p class="doc-dn__lede"><LinkedText text={CLOSING} /></p>
             <div class="doc-dn__actions">
                 <a href="/overview" class="doc-dn__btn">
                     The parallel chart
@@ -542,12 +562,34 @@
 <style>
     .doc-dn {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte and
+           .doc-ov on the Overview page): purple grounds in the dark theme,
+           gold in the light theme below. The page and its switcher read the
+           --doc-* variables throughout, so repointing them here retints all
+           of it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
         padding-top: var(--nav-h);
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
+    }
+    /* Light theme: the landing gold, with near-black text so body copy
+       keeps its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-dn {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
     }
     .doc-dn :where(h1, h2, h3) {
         font-family: 'Newsreader', Georgia, serif;
@@ -557,6 +599,16 @@
         line-height: 1.02;
         margin: 0;
     }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-dn :where(h2, h3) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+    /* Antonio has no italic or light cut: emphasis inside a heading is
+       carried by colour alone. */
+    .doc-dn :where(h2, h3) .doc-dn__em { font-style: normal; font-weight: inherit; }
 
     /* The written study fades up as it arrives; the chart does not move. */
     main > section { transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -588,10 +640,113 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
+    /* ---------- Title lockup ----------
+       Mirrors .eg-title / .eg-endgame / .eg-heaven on the landing hero
+       (src/routes/+page.svelte) - keep the two in step. --eg is the size of
+       the big word; the lead line is sized and tracked off it so the two
+       come out about the same width. */
     .doc-dn__title {
-        font-size: clamp(2.6rem, 8vw, 6rem);
-        line-height: 0.95;
+        --eg: clamp(3.2rem, 19vw, 11rem);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(var(--eg) * 0.08);
+        font-size: var(--eg);
+        letter-spacing: 0 !important;
+        line-height: 1 !important;
         margin-bottom: 1.75rem !important;
+    }
+    /* "The Restoration of the": tracked Cinzel caps, slanted, gold sinking
+       through silver to gunmetal, with a thin bright rim. */
+    .doc-dn__title-lead {
+        font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+        font-weight: 700;
+        font-size: calc(var(--eg) * 0.24);
+        letter-spacing: 0.55em;
+        text-transform: uppercase;
+        white-space: normal;
+        max-width: 100%;
+        padding-left: 0.2em;
+        transform: skewX(-11deg) scaleY(0.86);
+        transform-origin: left bottom;
+        background: linear-gradient(180deg,
+            #ffd98a 0%, #ffb640 16%, #ee9f38 32%,
+            #d9c3a4 44%, #c4c6cf 54%, #8e9099 66%,
+            #4b4d55 80%, #1d1e23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 0.022em rgba(232, 235, 245, 0.7);
+        filter:
+            drop-shadow(0 1px 0 rgba(10, 10, 14, 0.9))
+            drop-shadow(0 0 10px rgba(249, 184, 69, 0.25));
+    }
+    /* This title sits on the page ground, not on a photo. On the gold light
+       theme the gold-and-silver face would vanish, so the same metal is
+       struck darker there: bronze down to black, with no pale edge. */
+    :global(:root[data-doc-theme='light']) .doc-dn__title-lead {
+        background: linear-gradient(180deg,
+            #8a5410 0%, #6f3f0c 24%, #55402c 44%,
+            #3c3d45 62%, #1d1e23 82%, #0b0b0e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-stroke: 0.014em rgba(30, 20, 6, 0.55);
+        filter: none;
+    }
+    /* "Kingdom": the Avengers face, extruded gold side, gold rim, violet
+       face. In this font every CAPITAL carries the ring-and-arrow emblem and
+       the lowercase glyphs are plain small caps, so the word stays in its
+       source case - only the K gets the ring. Do not uppercase it. */
+    .doc-dn__wordmark {
+        display: inline-grid;
+        font-family: 'Avengers', 'Anton', 'Impact', 'Haettenschweiler', sans-serif;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0.015em;
+        line-height: 1.05;
+        white-space: nowrap;
+        transform: skewX(-11deg);
+        transform-origin: left bottom;
+        filter:
+            drop-shadow(0 0.04em 0.05em rgba(0, 0, 0, 0.55))
+            drop-shadow(0 0 0.22em rgba(110, 70, 255, 0.45));
+    }
+    /* All layers share one grid cell and stack in DOM order (depth, gold,
+       face). The padding gives the clipped backgrounds room to cover ink
+       the glyphs draw outside the line box; the negative margin takes the
+       layout space back. */
+    .doc-dn__wordmark > span {
+        grid-area: 1 / 1;
+        position: relative;
+        padding: 0.25em 0.32em 0.36em 0.2em;
+        margin: -0.25em -0.2em -0.2em -0.12em;
+    }
+    /* Plain text paints, not filters or text-shadow - see the note on
+       .eg-heaven__depth for why. */
+    .doc-dn__wordmark-depth {
+        color: var(--c);
+        -webkit-text-stroke: 0.05em var(--c);
+        translate: calc(var(--step) * 0.004em) calc(var(--step) * 0.004em);
+    }
+    .doc-dn__wordmark-gold {
+        -webkit-text-stroke: 0.05em transparent;
+        background: linear-gradient(180deg,
+            #fff3ff 0%, #ffecdf 12%, #e57523 30%, #b15311 46%, #7c4314 56%, #db812d 72%, #ffebd2 86%, #d45a23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    .doc-dn__wordmark-face {
+        background:
+            linear-gradient(168deg, rgba(254, 243, 255, 0.6) 0%, rgba(171, 181, 252, 0.25) 36%, transparent 50%),
+            linear-gradient(180deg,
+                #7084fc 0%, #5e68f1 28%, #4453e2 50%, #5c2ba0 66%, #380f85 82%, #48103d 93%, #d8191e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
     }
     .doc-dn__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-dn__lede {
@@ -852,7 +1007,7 @@
     /* --------------------------- Study type --------------------------- */
     .doc-dn__h2 {
         font-size: clamp(1.8rem, 4vw, 2.9rem);
-        line-height: 1.08 !important;
+        line-height: 1.16 !important;
         margin-bottom: 1.25rem !important;
     }
     .doc-dn__h3 {
@@ -1076,6 +1231,21 @@
         background: var(--doc-bg-2);
     }
     .doc-dn__vision-head { display: grid; gap: 0.6rem; }
+    .doc-dn__vision-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.625rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--doc-ember);
+        text-decoration: none;
+        justify-self: start;
+    }
+    .doc-dn__vision-link svg { width: 0.9rem; height: 0.9rem; transition: transform 0.3s ease; }
+    .doc-dn__vision-link:hover { color: var(--doc-ember-soft); }
+    .doc-dn__vision-link:hover svg { transform: translateX(4px); }
     .doc-dn__ends {
         margin: 0;
         padding-top: 1rem;
@@ -1110,6 +1280,25 @@
         line-height: 1.25;
         color: var(--doc-ink);
         margin: 0 0 0.6rem;
+    }
+    /* Fills the space left under the order list; on one column it keeps a
+       fixed ratio instead. */
+    .doc-dn__clouds {
+        margin: 0.5rem 0 0;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid var(--doc-line);
+        border-radius: 4px;
+    }
+    .doc-dn__clouds img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    @media (min-width: 960px) {
+        .doc-dn__key .doc-dn__stack { grid-template-rows: auto auto 1fr; }
+        .doc-dn__clouds { aspect-ratio: auto; min-height: 14rem; }
     }
     .doc-dn__keyclose {
         display: grid;

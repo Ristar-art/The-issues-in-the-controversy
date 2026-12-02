@@ -1,4 +1,5 @@
 <script>
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
         SYMBOL_GROUPS,
@@ -42,7 +43,7 @@
         <!-- ============================ HEADER ============================ -->
         <section class="doc-sy__head">
             <p class="doc-sy__eyebrow">Reference · The Lexicon</p>
-            <h1 class="doc-sy__title">Decoding the<br /><span class="doc-sy__em">Symbols</span></h1>
+            <TitleLockup lead="Decoding the" word="Symbols" />
             <p class="doc-sy__lede">
                 Prophecy is not written in code to be guessed at - every figure it
                 uses is defined somewhere else in the text. The passage that does the defining is kept
@@ -130,7 +131,7 @@
             <h2 class="doc-sy__close-title">A symbol means what the Bible says it means.</h2>
             <p class="doc-sy__lede">
                 {SYMBOLS_TITLE} is groundwork, not the study itself. Carry these definitions into the
-                seals and the prophecies of Daniel, and the pictures start reading as history.
+                the prophecies of Daniel and Revelation, and the prophetic pictures start fitting into a shape.
             </p>
             <div class="doc-sy__actions">
                 <a href="/seals" class="doc-sy__btn">
@@ -148,6 +149,12 @@
 <style>
     .doc-sy {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
@@ -163,6 +170,29 @@
         line-height: 1.02;
         margin: 0;
     }
+
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-sy {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-sy :where(h2) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
 
     /* Header */
     .doc-sy__head {
@@ -187,12 +217,6 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
-    .doc-sy__title {
-        font-size: clamp(3rem, 10vw, 7rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-sy__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-sy__lede {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
         color: var(--doc-muted);

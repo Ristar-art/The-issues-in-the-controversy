@@ -6,9 +6,44 @@
     import { SEALS, SEALS_TITLE, SEALS_SUBTITLE } from '$lib/data/seals.js';
 
     const { data } = $props();
-    const landing = data.landing ?? {};
+
+    // CMS copy for the hero search bar arrives as a streamed promise. The bar
+    // renders at once with its built-in defaults and picks this up when it
+    // lands, so nothing on the page waits for Firestore.
+    let searchBarConfig = $state(null);
+    $effect(() => {
+        let stale = false;
+        Promise.resolve(data.searchBar).then((config) => {
+            if (!stale) searchBarConfig = config ?? null;
+        });
+        return () => { stale = true; };
+    });
 
     const hero = '/thetrhoneroom.jpg';
+
+    // Extruded side of the "Heaven" wordmark: one real text copy per step,
+    // listed back-to-front (deepest and darkest first, so it paints lowest).
+    // `step` is how many 0.004em steps the copy is pushed down-right.
+    const heavenDepth = [
+        { step: 18, color: '#4d2a09' },
+        { step: 17, color: '#57330e' },
+        { step: 16, color: '#603c13' },
+        { step: 15, color: '#6a4518' },
+        { step: 14, color: '#744e1d' },
+        { step: 13, color: '#7e5723' },
+        { step: 12, color: '#876028' },
+        { step: 11, color: '#91692d' },
+        { step: 10, color: '#9b7232' },
+        { step: 9, color: '#a47a37' },
+        { step: 8, color: '#ae833c' },
+        { step: 7, color: '#b88c41' },
+        { step: 6, color: '#c19546' },
+        { step: 5, color: '#cb9e4c' },
+        { step: 4, color: '#d5a751' },
+        { step: 3, color: '#dfb056' },
+        { step: 2, color: '#e8b95b' },
+        { step: 1, color: '#f2c260' },
+    ];
 
     // ----- Hero content -----
     const heroCta = { label: 'Begin the Study', href: '/faoundations' };
@@ -34,9 +69,9 @@
             href: 'the-character-of-god'
         },
         {
-            title: 'The Gospel of the Kingdom',
+            title: 'The Kingdom of God',
             description: 'This gospel of the kingdom will be preached in the whole world. - Matthew 24:14.',
-            href: 'the-gospel-of-the-kingdom'
+            href: 'the-kingdom'
         }
     ];
 
@@ -53,10 +88,9 @@
 
     // ----- Featured Videos (Screening Room) -----
     // Pulled from the YouTube playlist server-side; see $lib/server/youtube.js.
-    const videos = $derived(data.videos ?? []);
-    const featureVideo = $derived(videos[0] ?? null);
-    // The landing page stays a curated teaser; /videos carries the full list.
-    const sideVideos = $derived(videos.slice(1, 4));
+    // `data.videos` is the list itself when the server had it cached, or a
+    // streamed promise when it had to ask YouTube; the markup awaits it and
+    // shows a skeleton in the meantime.
     let selectedVideo = $state(null);
 
     function openModal(video) { selectedVideo = video; }
@@ -122,7 +156,9 @@
         <!-- TITLE CARD — Hero                                          -->
         <!-- ======================================================== -->
         <section class="doc-hero">
-            <img src={hero} alt="" aria-hidden="true" class="doc-hero__img" />
+            <div class="doc-hero__media" aria-hidden="true">
+                <img src={hero} alt="" class="doc-hero__img" />
+            </div>
             <div class="doc-hero__scrim" aria-hidden="true"></div>
             <div class="doc-letterbox doc-letterbox--top" aria-hidden="true"></div>
             <div class="doc-letterbox doc-letterbox--bottom" aria-hidden="true"></div>
@@ -134,19 +170,33 @@
 
             <div class="doc-hero__content">
                 <!-- <p class="doc-kicker">A Documentary in Seven Seals</p> -->
-                <h1 class="doc-hero__title">
-                    The Endgame<br />of <span class="doc-em">Heaven</span>
+                <!-- Title lockup: "Heaven" is the heavy extruded purple wordmark,
+                     "The Endgame of" the wide-tracked gold line. The stacked
+                     copies are paint layers only; the last one carries the text. -->
+                <h1 class="doc-hero__title eg-title" aria-label="The Endgame of Heaven">
+                    <span class="eg-endgame" aria-hidden="true">The Endgame of</span>
+                    <span class="eg-heaven" aria-hidden="true">
+                        {#each heavenDepth as slice (slice.step)}
+                            <span class="eg-heaven__depth" style="--step:{slice.step}; --c:{slice.color}">Heaven</span>
+                        {/each}
+                        <span class="eg-heaven__gold">Heaven</span>
+                        <span class="eg-heaven__face">Heaven</span>
+                    </span>
                 </h1>
+
                 <p class="doc-hero__logline">
                     Revelation, Made Clear
                     <!-- <span class="doc-cite">— Daniel 7:9–10</span> -->
                 </p>
                 <div class="doc-hero__cta">
-                    <a href={heroCta.href} class="doc-btn doc-btn--solid">
+                    <a href={heroCta.href} class="doc-btn doc-btn--solid doc-btn--gold">
                         {heroCta.label}
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
                     </a>
                     <a href={heroCtaSecondary.href} class="doc-btn doc-btn--ghost">{heroCtaSecondary.label}</a>
+                    <div class="doc-hero__search">
+                        <SearchBar config={searchBarConfig} compact />
+                    </div>
                 </div>
             </div>
 
@@ -160,19 +210,15 @@
         <!-- COLD OPEN — Logline                                        -->
         <!-- ======================================================== -->
         <section class="doc-coldopen" use:reveal>
-            <p class="doc-act">Prologue</p>
+            <!-- <p class="doc-act">Prologue</p> -->
             <p class="doc-coldopen__lede">
                 Many will be purified, made spotless and refined, but the wicked will continue to be wicked. None of the wicked will understand, <span class="doc-em">but those who are wise will understand.</span>       
             </p>
             <p class="doc-coldopen__sub">
                 Blessed is the one who reads aloud the words of this prophecy, and blessed are those who hear it and take to heart what is written in it, because the time is near.            </p>
-        </section>
+                    <p class="doc-act">Daniel and Revelation</p>
 
-        {#if landing.searchBar}
-            <div class="doc-search">
-                <SearchBar config={landing.searchBar} />
-            </div>
-        {/if}
+            </section>
 
         <!-- ======================================================== -->
         <!-- CHAPTERS — Key Topics                                      -->
@@ -207,7 +253,7 @@
         <section class="doc-seals" use:reveal>
             <header class="doc-section-head doc-section-head--split">
                 <div>
-                    <p class="doc-act">the court sat in judgment, and the books were opened</p>
+                    <p class="doc-act">Introduction to the Judgment of the Kingdoms</p>
                     <h2 class="doc-section-title">{progressTitle}</h2>
                     <p class="doc-section-sub">{progressEyebrow}</p>
                 </div>
@@ -249,47 +295,74 @@
         <!-- ======================================================== -->
         <section class="doc-screening" use:reveal>
             <header class="doc-section-head">
-                <p class="doc-act">The Judgment Room</p>
+                <p class="doc-act">The pre-advent judgment</p>
                 <h2 class="doc-section-title">Revelation, Made Clear</h2>
             </header>
 
             <div class="doc-screening__grid">
-                {#if featureVideo}
-                    {@const fId = getVideoId(featureVideo.embedUrl)}
-                    <button type="button" class="doc-player" onclick={() => openModal(featureVideo)} aria-label={`Play ${featureVideo.title}`}>
-                        {#if fId}<img src={getThumbnailUrl(fId)} alt={featureVideo.title} class="doc-player__img" loading="lazy" />{/if}
-                        <span class="doc-player__veil" aria-hidden="true"></span>
-                        <span class="doc-play" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        </span>
-                        <span class="doc-player__meta">
-                            <span class="doc-tc">Series 01 · {episodeLabel(featureVideo)}</span>
-                            <span class="doc-player__name">{featureVideo.title}</span>
-                        </span>
-                    </button>
-                {/if}
+                {#await data.videos}
+                    <!-- Loader: same boxes as the real player and playlist, so
+                         nothing shifts when the videos arrive. -->
+                    <div class="doc-player doc-skel" aria-hidden="true"></div>
+                    <div class="doc-playlist" role="status" aria-label="Loading episodes">
+                        <p class="doc-playlist__intro">An immersive walkthrough of the Endgame of Heaven - the series, episode by episode.</p>
+                        <ul aria-hidden="true">
+                            {#each [0, 1, 2] as i (i)}
+                                <li>
+                                    <div class="doc-track doc-track--skel">
+                                        <span class="doc-track__thumb doc-skel"></span>
+                                        <span class="doc-track__text">
+                                            <span class="doc-skel doc-skel--line" style="width: 5rem"></span>
+                                            <span class="doc-skel doc-skel--line" style="width: 12rem"></span>
+                                        </span>
+                                    </div>
+                                </li>
+                            {/each}
+                        </ul>
+                        <a href="/videos" class="doc-btn doc-btn--ghost">View All Episodes</a>
+                    </div>
+                {:then videoList}
+                    {@const videos = videoList ?? []}
+                    {@const featureVideo = videos[0] ?? null}
+                    <!-- The landing page stays a curated teaser; /videos carries the full list. -->
+                    {@const sideVideos = videos.slice(1, 4)}
+                    {#if featureVideo}
+                        {@const fId = getVideoId(featureVideo.embedUrl)}
+                        <button type="button" class="doc-player" onclick={() => openModal(featureVideo)} aria-label={`Play ${featureVideo.title}`}>
+                            {#if fId}<img src={getThumbnailUrl(fId)} alt={featureVideo.title} class="doc-player__img" loading="lazy" />{/if}
+                            <span class="doc-player__veil" aria-hidden="true"></span>
+                            <span class="doc-play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                            <span class="doc-player__meta">
+                                <span class="doc-tc">Series 01 · {episodeLabel(featureVideo)}</span>
+                                <span class="doc-player__name">{featureVideo.title}</span>
+                            </span>
+                        </button>
+                    {/if}
 
-                <div class="doc-playlist">
-                    <p class="doc-playlist__intro">An immersive walkthrough of the Endgame of Heaven - the series, episode by episode.</p>
-                    <ul>
-                        {#each sideVideos as video}
-                            {@const vId = getVideoId(video.embedUrl)}
-                            <li>
-                                <button type="button" class="doc-track" onclick={() => openModal(video)}>
-                                    <span class="doc-track__thumb">
-                                        {#if vId}<img src={getThumbnailUrl(vId)} alt="" loading="lazy" />{/if}
-                                        <span class="doc-track__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-                                    </span>
-                                    <span class="doc-track__text">
-                                        <span class="doc-tc">{episodeLabel(video)}</span>
-                                        <span class="doc-track__name">{video.title}</span>
-                                    </span>
-                                </button>
-                            </li>
-                        {/each}
-                    </ul>
-                    <a href="/videos" class="doc-btn doc-btn--ghost">View All Episodes</a>
-                </div>
+                    <div class="doc-playlist">
+                        <p class="doc-playlist__intro">An immersive walkthrough of the Endgame of Heaven - the series, episode by episode.</p>
+                        <ul>
+                            {#each sideVideos as video}
+                                {@const vId = getVideoId(video.embedUrl)}
+                                <li>
+                                    <button type="button" class="doc-track" onclick={() => openModal(video)}>
+                                        <span class="doc-track__thumb">
+                                            {#if vId}<img src={getThumbnailUrl(vId)} alt="" loading="lazy" />{/if}
+                                            <span class="doc-track__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                                        </span>
+                                        <span class="doc-track__text">
+                                            <span class="doc-tc">{episodeLabel(video)}</span>
+                                            <span class="doc-track__name">{video.title}</span>
+                                        </span>
+                                    </button>
+                                </li>
+                            {/each}
+                        </ul>
+                        <a href="/videos" class="doc-btn doc-btn--ghost">View All Episodes</a>
+                    </div>
+                {/await}
             </div>
         </section>
 
@@ -298,8 +371,8 @@
         <!-- ======================================================== -->
         <section class="doc-endcard" use:reveal>
             <p class="doc-kicker">The Battle For The Kingdom</p>
-            <h2 class="doc-endcard__title">Be A Part Of It.</h2>
-            <a href="/topics" class="doc-btn doc-btn--solid">Explore Every Topic</a>
+            <h2 class="doc-endcard__title">Be A Part Of It!</h2>
+            <a href="/topics" class="doc-btn doc-btn--solid doc-btn--gold">Explore Every Topic</a>
         </section>
     </main>
 
@@ -328,9 +401,31 @@
        ============================================================ */
     .doc-root {
         /* Short aliases inherit the themeable global palette (dark/light) */
-        --bg: var(--doc-bg);
+        /* TEST: tinted section grounds. Purple in the dark theme, gold in the
+           light theme (override below). --sec-light is the ground of the
+           lighter sections, --sec-dark of the darker ones; sections blend
+           into each other with a gradient instead of meeting at a hard edge.
+           To undo, restore the three lines commented out here, delete the
+           light-theme block under this rule, and put back the plain
+           backgrounds on .doc-seals and .doc-endcard. */
+        /* --bg: var(--doc-bg);
         --bg-2: var(--doc-bg-2);
-        --bg-3: var(--doc-bg-3);
+        --bg-3: var(--doc-bg-3); */
+        /* Edge under the body text, to lift it off the tinted ground. It has
+           to oppose the text colour: light text on purple gets a dark edge
+           here; dark text on gold gets the pale-gold highlight of the hero
+           button in the light-theme block below. */
+        --text-lift: 0 1px 0 rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.35);
+        --sec-light: #2a1670;
+        --sec-dark: #140836;
+        /* Height of the fade between a lighter and a darker section. The fade
+           straddles the boundary: half is painted at the edge of the lighter
+           section, half at the edge of the darker one (--sec-half each). */
+        --sec-blend: clamp(11rem, 42vh, 26rem);
+        --sec-half: calc(var(--sec-blend) / 2);
+        --bg: var(--sec-light);
+        --bg-2: var(--sec-dark);
+        --bg-3: #1e0e50;
         --ink: var(--doc-ink);
         --muted: var(--doc-muted);
         --dim: var(--doc-dim);
@@ -342,13 +437,31 @@
         --nav-h: 5.2rem;
 
         position: relative;
-        padding-top: var(--nav-h);
+        /* No top padding: the hero runs up under the fixed header to the top
+           of the screen, and clears the bar itself (see .doc-hero). */
         background: var(--bg);
         color: var(--ink);
         font-family: 'Public Sans', sans-serif;
         overflow-x: clip;
         transition: background 0.4s ease, color 0.4s ease;
     }
+
+    /* TEST (light theme): the gold of the hero button. The text colours are
+       darkened too, because the stock muted and ember tones wash out on gold. */
+    :global(:root[data-doc-theme='light']) .doc-root {
+        --text-lift: 0 1px 0 rgba(255, 244, 200, 0.7);
+        --sec-light: #f3cf7a;
+        --sec-dark: #c08a2c;
+        --bg-3: #d9a94a;
+        --ink: #1f1608;
+        --muted: #3f3420;
+        --dim: #5c4a26;
+        --ember: #7a3410;
+        --ember-soft: #6a2c0c;
+        --line: rgba(31, 22, 8, 0.28);
+        --line-soft: rgba(31, 22, 8, 0.16);
+    }
+
 
     /* The hero sits on a dark cinematic photo — keep its text light in both
        themes by pinning the palette to the dark context locally. */
@@ -434,13 +547,54 @@
         transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     }
     .doc-btn svg { width: 1rem; height: 1rem; }
-    .doc-btn--solid { background: var(--ember); color: #160d07; }
+    .doc-btn--solid { background: var(--ember); color: #160d07; text-shadow: none; }
     .doc-btn--solid:hover { background: var(--ember-soft); transform: translateY(-2px); }
+    /* Polished-gold variant for the hero CTA: the same bright-gold to
+       dark-bronze ramp as the side of the "Heaven" wordmark, as one smooth
+       blend with no hard stops. The shine is a second layer: a soft diagonal
+       band of light resting on the left, which glides across on hover. */
+    .doc-btn--gold {
+        background:
+            linear-gradient(115deg,
+                rgba(255, 249, 220, 0) 30%,
+                rgba(255, 249, 220, 0.6) 50%,
+                rgba(255, 249, 220, 0) 70%) 85% 0 / 250% 100% no-repeat,
+            linear-gradient(180deg, #fbe6a2 0%, #f2c260 32%, #c9902f 66%, #8a5a18 100%);
+        color: #1a0f05;
+        font-weight: 700;
+        text-shadow: 0 1px 0 rgba(255, 236, 170, 0.55);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 250, 225, 0.7),
+            inset 0 -1px 0 rgba(77, 42, 9, 0.5),
+            0 2px 0 #4d2a09,
+            0 6px 18px rgba(0, 0, 0, 0.45);
+        transition: transform 0.3s ease, background-position 0.8s ease, box-shadow 0.3s ease;
+    }
+    .doc-btn--gold:hover {
+        background:
+            linear-gradient(115deg,
+                rgba(255, 249, 220, 0) 30%,
+                rgba(255, 249, 220, 0.6) 50%,
+                rgba(255, 249, 220, 0) 70%) 15% 0 / 250% 100% no-repeat,
+            linear-gradient(180deg, #fbe6a2 0%, #f2c260 32%, #c9902f 66%, #8a5a18 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 250, 225, 0.8),
+            inset 0 -1px 0 rgba(77, 42, 9, 0.5),
+            0 2px 0 #4d2a09,
+            0 8px 22px rgba(0, 0, 0, 0.5),
+            0 0 18px rgba(242, 194, 96, 0.4);
+    }
     .doc-btn--ghost { color: var(--ink); border: 1px solid var(--line); }
     .doc-btn--ghost:hover { border-color: var(--ember); color: var(--ember-soft); }
 
     /* ---------- Section scaffolding ---------- */
     main > section { padding-inline: clamp(1.5rem, 6vw, 7rem); }
+    /* The hero is left out: its text sits on the photo and has its own
+       treatment. */
+    main > section:not(.doc-hero) { text-shadow: var(--text-lift); }
+    /* Text that sits on a photo is light in both themes, so it always takes
+       a dark edge, never the pale light-theme one. */
+    .doc-still__tc, .doc-player__meta, .doc-play { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
 
     .doc-section-head { margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
     .doc-section-head--split {
@@ -450,9 +604,57 @@
         gap: 2rem;
         flex-wrap: wrap;
     }
-    .doc-section-title {
-        font-size: clamp(2.6rem, 6vw, 5rem);
-        margin-top: 1.1rem;
+    .doc-section-title { margin-top: 1.1rem; }
+
+    /* Section headings set like "The Endgame of" in the hero (.eg-endgame):
+       wide-tracked Cinzel caps, slanted, gold sinking through silver to
+       gunmetal, thin bright rim. Unlike the hero line these may wrap, so
+       the gradient is tiled once per line (background-size is one line
+       box tall) instead of being stretched over the whole block, and the
+       tracking is eased from 0.55em so the longer titles fit. */
+    .doc-section-title,
+    .doc-endcard__title {
+        --eg-line: 1.3;
+        font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(1.35rem, 3.4vw, 2.75rem);
+        line-height: var(--eg-line);
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        transform: skewX(-11deg) scaleY(0.86);
+        transform-origin: left bottom;
+        background-image: linear-gradient(180deg,
+            #ffd98a 0%, #ffb640 16%, #ee9f38 32%,
+            #d9c3a4 44%, #c4c6cf 54%, #8e9099 66%,
+            #4b4d55 80%, #1d1e23 100%);
+        background-size: 100% calc(var(--eg-line) * 1em);
+        background-repeat: repeat-y;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 0.022em rgba(232, 235, 245, 0.7);
+        filter:
+            drop-shadow(0 1px 0 rgba(10, 10, 14, 0.9))
+            drop-shadow(0 0 10px rgba(249, 184, 69, 0.25));
+    }
+    /* On the gold light theme the gold-and-silver face vanishes into the
+       ground, so the same metal is struck darker: bronze down to black. */
+    :global(:root[data-doc-theme='light']) .doc-section-title,
+    :global(:root[data-doc-theme='light']) .doc-endcard__title {
+        background-image: linear-gradient(180deg,
+            #8a5410 0%, #6f3f0c 24%, #55402c 44%,
+            #3c3d45 62%, #1d1e23 82%, #0b0b0e 100%);
+        -webkit-text-stroke: 0.014em rgba(30, 20, 6, 0.55);
+        filter: drop-shadow(0 1px 0 rgba(255, 244, 200, 0.6));
+    }
+    /* "Revelation, Made Clear" and "Be A Part Of It.": no pale edge at all -
+       neither the drop shadow above nor the section's inherited text
+       highlight, which shows through the transparent letter fill. */
+    :global(:root[data-doc-theme='light']) .doc-screening .doc-section-title,
+    :global(:root[data-doc-theme='light']) .doc-endcard .doc-endcard__title {
+        filter: none;
+        text-shadow: none;
     }
     .doc-section-sub { margin-top: 1rem; color: var(--muted); max-width: 40ch; }
 
@@ -481,10 +683,20 @@
            edge of the screen. Capped at the viewport so wide monitors don't
            get a runaway hero; floored so it always covers the fold. */
         height: min(calc(100vw * 1659 / 2554), 100svh);
-        min-height: calc(100svh - var(--nav-h));
+        min-height: 100svh;
+        /* The photo starts at the very top, behind the header; this padding
+           keeps the title and buttons centred in the space below the bar. */
+        padding-top: var(--nav-h);
         display: flex;
         align-items: center;
         padding-inline: clamp(1.5rem, 6vw, 7rem) !important;
+        /* Clip sideways only, so the hero search's results dropdown can drop
+           below the hero. The zooming photo is clipped by its own frame. */
+        overflow-x: clip;
+    }
+    .doc-hero__media {
+        position: absolute;
+        inset: 0;
         overflow: hidden;
     }
     .doc-hero__img {
@@ -541,20 +753,144 @@
     }
     .doc-hero__rail .doc-tc:first-child { color: var(--ember); }
 
-    .doc-hero__content { position: relative; z-index: 4; max-width: 60rem; }
+    /* Full hero width so the CTA row can reach the right edge; the title and
+       logline carry their own widths, so they stay put on the left. */
+    .doc-hero__content { position: relative; z-index: 4; flex: 1; min-width: 0; }
     .doc-hero__title {
         font-size: clamp(3rem, 11vw, 9rem);
         line-height: 0.92;
         margin: 1.2rem 0;
         text-shadow: 0 2px 30px rgba(0,0,0,0.4);
     }
+
+    /* ---------- Title lockup ----------
+       --eg is the size of the big word; the silver line is sized off it so
+       the two stay the same width at every breakpoint. */
+    .eg-title {
+        --eg: clamp(4.5rem, 19vw, 13rem);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(var(--eg) * 0.07);
+        font-size: var(--eg);
+        letter-spacing: 0;
+        line-height: 1;
+        text-shadow: none;
+        text-transform: uppercase;
+    }
+
+    /* Wide-tracked metallic serif, modelled on ENDGAME in
+       static/endgame-theem.jpg: warm gold across the top of the letters,
+       cooling to silver through the middle and sinking to a near-black gunmetal
+       at the foot, slanted like the wordmark under it. The thin bright
+       silver rim is what keeps the dark lower half of each letter readable
+       against the dark hero photo - without it the feet disappear. */
+    .eg-endgame {
+        font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+        font-weight: 700;
+        font-size: calc(var(--eg) * 0.19);
+        letter-spacing: 0.55em;
+        white-space: nowrap;
+        padding-left: 0.2em;
+        transform: skewX(-11deg) scaleY(0.86);
+        transform-origin: left bottom;
+        background: linear-gradient(180deg,
+            #ffd98a 0%, #ffb640 16%, #ee9f38 32%,
+            #d9c3a4 44%, #c4c6cf 54%, #8e9099 66%,
+            #4b4d55 80%, #1d1e23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 0.022em rgba(232, 235, 245, 0.7);
+        filter:
+            drop-shadow(0 1px 0 rgba(10, 10, 14, 0.9))
+            drop-shadow(0 0 10px rgba(249, 184, 69, 0.25));
+    }
+
+    /* Heavy slanted wordmark: extruded depth, gold rim, purple face */
+    .eg-heaven {
+        display: inline-grid;
+        font-family: 'Avengers', 'Anton', 'Impact', 'Haettenschweiler', sans-serif;
+        font-weight: 400;
+        /* In the Avengers face every CAPITAL carries the ring-and-arrow
+           emblem; the lowercase glyphs are the same letterforms as plain
+           small caps. So the word is left in its source case ("Heaven"):
+           only the H gets the ring. Do not uppercase it. Set this way the
+           word is ~2.7em wide, so it needs no shrinking or stretching. */
+        text-transform: none;
+        letter-spacing: 0.015em;
+        line-height: 1.05;
+        transform: skewX(-11deg);
+        transform-origin: left bottom;
+        filter:
+            drop-shadow(0 0.04em 0.05em rgba(0, 0, 0, 0.55))
+            drop-shadow(0 0 0.22em rgba(110, 70, 255, 0.45));
+    }
+    /* position: relative on all three keeps them stacking in DOM order
+       (depth, gold, face). Without it the depth span's filter lifts it into
+       its own layer, which paints over the unpositioned gold and face. */
+    .eg-heaven > span {
+        grid-area: 1 / 1;
+        position: relative;
+        /* The gold and face are backgrounds clipped to the text, and a
+           background only exists inside the span's own box. The Avengers
+           glyphs draw well outside the line box - the tall H and its ring
+           above and below, the slanted N past the right edge - so the box
+           is padded out to cover that ink, or those parts paint empty.
+           The negative margin takes the extra back, leaving the lockup's
+           layout as if the padding were 0 0.12em 0.16em 0.08em. */
+        padding: 0.25em 0.32em 0.36em 0.2em;
+        margin: -0.25em -0.2em -0.2em -0.12em;
+    }
+
+    /* The extruded side: 18 real copies of the word, each carrying the same
+       0.05em stroke as the gold rim (so the side is rim-sized) and stepped
+       0.004em down-right - under a pixel even at the largest size - in a
+       ramp from bright gold to dark bronze.
+       These are plain text paints on purpose. The side used to be a chain of
+       19 drop-shadow filters, which the browser had to re-run over the whole
+       wordmark on every frame the hero photo animated behind it; that is
+       what made the page stall. Do not move this back to `filter`, and
+       text-shadow is no substitute either: it ignores the stroke, so the
+       side comes out face-sized and the gold rim overhangs it. */
+    .eg-heaven__depth {
+        color: var(--c);
+        -webkit-text-stroke: 0.05em var(--c);
+        translate: calc(var(--step) * 0.004em) calc(var(--step) * 0.004em);
+    }
+    .eg-heaven__gold {
+        -webkit-text-stroke: 0.05em transparent;
+        background: linear-gradient(180deg,
+            #fff3ff 0%, #ffecdf 12%, #e57523 30%, #b15311 46%, #7c4314 56%, #db812d 72%, #ffebd2 86%, #d45a23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    .eg-heaven__face {
+        background:
+            /* glancing highlight across the upper half */
+            linear-gradient(168deg, rgba(254, 243, 255, 0.6) 0%, rgba(171, 181, 252, 0.25) 36%, transparent 50%),
+            /* violet body, warming to red light at the foot */
+            linear-gradient(180deg,
+                #7084fc 0%, #5e68f1 28%, #4453e2 50%, #5c2ba0 66%, #380f85 82%, #48103d 93%, #d8191e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
     .doc-hero__logline {
-        font-family: 'Newsreader', Georgia, serif;
-        font-style: italic;
-        font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+        /* Same condensed caps as the cold-open quote (poster cast names). */
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        font-weight: 400;
+        font-style: normal;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: clamp(1.15rem, 2.4vw, 1.8rem);
         color: var(--ink);
         max-width: 34ch;
-        line-height: 1.5;
+        line-height: 1.3;
         margin-bottom: 2.5rem;
     }
     .doc-cite {
@@ -568,6 +904,9 @@
         margin-top: 1rem;
     }
     .doc-hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; }
+    /* Pushed to the far right of the hero, level with the buttons, so the
+       left side stays uncluttered. Wraps under them on narrow screens. */
+    .doc-hero__search { flex: 0 1 24rem; margin-left: auto; }
 
     .doc-scrollcue {
         position: absolute;
@@ -598,21 +937,41 @@
        ============================================================ */
     .doc-coldopen {
         padding-block: clamp(6rem, 14vh, 12rem);
-        max-width: 64rem;
-        margin-inline: auto;
+        /* Full-width box (its background has to reach the screen edges) with
+           the text still held to a 64rem column by the side padding. */
+        padding-inline: max(clamp(1.5rem, 6vw, 7rem), calc(50% - 32rem));
         text-align: center;
+        /* First half of the fade into the darker section below. */
+        background: linear-gradient(180deg,
+            var(--sec-light) calc(100% - var(--sec-half) + var(--sec-half) * 0),
+            color-mix(in oklab, var(--sec-dark) 4%, var(--sec-light)) calc(100% - var(--sec-half) + var(--sec-half) * 0.24),
+            color-mix(in oklab, var(--sec-dark) 13%, var(--sec-light)) calc(100% - var(--sec-half) + var(--sec-half) * 0.5),
+            color-mix(in oklab, var(--sec-dark) 28%, var(--sec-light)) calc(100% - var(--sec-half) + var(--sec-half) * 0.76),
+            color-mix(in oklab, var(--sec-dark) 50%, var(--sec-light)) calc(100% - var(--sec-half) + var(--sec-half) * 1));
     }
     .doc-coldopen__lede {
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: clamp(1.7rem, 4.2vw, 3.2rem);
-        line-height: 1.28;
+        /* Tall condensed caps, modelled on the cast names across the top of
+           static/endgame-theem.jpg. */
+        font-family: 'Antonio', 'Bebas Neue', 'Anton', 'Impact', sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: clamp(1.9rem, 4.6vw, 3.6rem);
+        line-height: 1.12;
         color: var(--ink);
         margin: 2rem 0 1.8rem;
-        letter-spacing: -0.01em;
+        letter-spacing: 0.03em;
     }
-    .doc-coldopen__sub { font-size: 1.0625rem; max-width: 48ch; margin-inline: auto; }
+    /* Antonio has no italic cut - keep the emphasis to colour
+       so the browser does not fake a slant. */
+    .doc-coldopen__lede .doc-em { font-style: normal; font-weight: 400; }
+    /* Matches .doc-nav__link in Navigation.svelte (1.125rem). */
+    .doc-coldopen__sub {
+        font-size: 1.125rem;
+        line-height: 1.6;
+        max-width: 52ch;
+        margin-inline: auto;
+    }
 
-    .doc-search { padding-inline: clamp(1.5rem, 6vw, 7rem); padding-bottom: 2rem; }
 
     /* ============================================================
        CHAPTERS
@@ -658,7 +1017,42 @@
     /* ============================================================
        SEVEN SEALS — Filmstrip
        ============================================================ */
-    .doc-seals { padding-block: clamp(4rem, 9vh, 8rem); background: var(--bg-2); }
+    /* Darker section. The light-to-dark fade is an eased S-curve split at its
+       midpoint across the section boundary: the lighter neighbour paints the
+       first half over its own closing padding, this section paints the second
+       half over its opening padding (and the mirror image at the bottom).
+       That keeps the long, seamless fade without adding any space between
+       sections. If a neighbour changes, its half of the fade has to move
+       with it - see .doc-coldopen and .doc-screening. */
+    .doc-seals {
+        padding-block: clamp(4rem, 9vh, 8rem);
+        background: linear-gradient(180deg,
+            color-mix(in oklab, var(--sec-dark) 50%, var(--sec-light)) calc(var(--sec-half) * 0),
+            color-mix(in oklab, var(--sec-dark) 72%, var(--sec-light)) calc(var(--sec-half) * 0.24),
+            color-mix(in oklab, var(--sec-dark) 87%, var(--sec-light)) calc(var(--sec-half) * 0.5),
+            color-mix(in oklab, var(--sec-dark) 96%, var(--sec-light)) calc(var(--sec-half) * 0.76),
+            var(--sec-dark) calc(var(--sec-half) * 1),
+            var(--sec-dark) calc(100% - var(--sec-half) * 1),
+            color-mix(in oklab, var(--sec-dark) 96%, var(--sec-light)) calc(100% - var(--sec-half) * 0.76),
+            color-mix(in oklab, var(--sec-dark) 87%, var(--sec-light)) calc(100% - var(--sec-half) * 0.5),
+            color-mix(in oklab, var(--sec-dark) 72%, var(--sec-light)) calc(100% - var(--sec-half) * 0.24),
+            color-mix(in oklab, var(--sec-dark) 50%, var(--sec-light)) calc(100% - var(--sec-half) * 0));
+    }
+    /* Light theme: this section sits on the darker gold, where the brown
+       text tones lose their contrast - pin every text colour here to black.
+       The title is unaffected: it paints its own metallic gradient. */
+    :global(:root[data-doc-theme='light']) .doc-seals {
+        /* No pale highlight under the letters - it blurs black on gold. */
+        --text-lift: none;
+        text-shadow: none;
+        --ink: #000;
+        --muted: #000;
+        --dim: #000;
+        --ember: #000;
+        --ember-soft: #000;
+        --line: rgba(0, 0, 0, 0.45);
+        --line-soft: rgba(0, 0, 0, 0.25);
+    }
     .doc-seals__nav { display: flex; gap: 0.75rem; }
     .doc-round {
         width: 3rem; height: 3rem; border-radius: 999px;
@@ -728,6 +1122,12 @@
         display: flex;
         align-items: baseline;
         gap: 0.6rem;
+        /* Same condensed caps as the hero logline (.doc-hero__logline). */
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        line-height: 1.2;
         font-size: clamp(1.4rem, 2.5vw, 1.9rem);
         margin-bottom: 0.7rem;
         transition: color 0.3s ease;
@@ -744,7 +1144,7 @@
     }
     .doc-still:hover .doc-still__go,
     .doc-still:focus-visible .doc-still__go { opacity: 1; transform: none; }
-    .doc-still__body { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+    .doc-still__body { font-size: 1.0625rem; line-height: 1.6; color: var(--muted); }
     /* The strip scrolls sideways, so the way onward sits under it rather than
        at its end, where it would be hidden until the last card is reached. */
     .doc-seals__more { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
@@ -752,7 +1152,16 @@
     /* ============================================================
        SCREENING ROOM
        ============================================================ */
-    .doc-screening { padding-block: clamp(4rem, 9vh, 8rem); }
+    .doc-screening {
+        padding-block: clamp(4rem, 9vh, 8rem);
+        /* Second half of the fade out of the darker section above. */
+        background: linear-gradient(180deg,
+            color-mix(in oklab, var(--sec-dark) 50%, var(--sec-light)) calc(var(--sec-half) * 0.00),
+            color-mix(in oklab, var(--sec-dark) 28%, var(--sec-light)) calc(var(--sec-half) * 0.24),
+            color-mix(in oklab, var(--sec-dark) 13%, var(--sec-light)) calc(var(--sec-half) * 0.50),
+            color-mix(in oklab, var(--sec-dark) 4%, var(--sec-light)) calc(var(--sec-half) * 0.76),
+            var(--sec-light) calc(var(--sec-half) * 1.00));
+    }
     .doc-screening__grid {
         display: grid;
         grid-template-columns: 1.5fr 1fr;
@@ -810,10 +1219,28 @@
        ============================================================ */
     .doc-endcard {
         padding-block: clamp(6rem, 14vh, 11rem);
+        /* Last section: melts into the footer's ground rather than stopping
+           against it. */
+        background: linear-gradient(180deg,
+            var(--sec-light) calc(100% - var(--sec-blend)),
+            color-mix(in oklab, var(--doc-bg-2) 4%, var(--sec-light)) calc(100% - var(--sec-blend) + var(--sec-blend) * 0.12),
+            color-mix(in oklab, var(--doc-bg-2) 13%, var(--sec-light)) calc(100% - var(--sec-blend) + var(--sec-blend) * 0.25),
+            color-mix(in oklab, var(--doc-bg-2) 28%, var(--sec-light)) calc(100% - var(--sec-blend) + var(--sec-blend) * 0.38),
+            color-mix(in oklab, var(--doc-bg-2) 50%, var(--sec-light)) calc(100% - var(--sec-blend) + var(--sec-blend) * 0.5),
+            color-mix(in oklab, var(--doc-bg-2) 72%, var(--sec-light)) calc(100% - var(--sec-blend) + var(--sec-blend) * 0.62),
+            color-mix(in oklab, var(--doc-bg-2) 87%, var(--sec-light)) calc(100% - var(--sec-blend) + var(--sec-blend) * 0.75),
+            color-mix(in oklab, var(--doc-bg-2) 96%, var(--sec-light)) calc(100% - var(--sec-blend) + var(--sec-blend) * 0.88),
+            var(--doc-bg-2) 100%);
         text-align: center;
         display: flex; flex-direction: column; align-items: center; gap: 1.6rem;
     }
-    .doc-endcard__title { font-size: clamp(2.6rem, 7vw, 5.5rem); margin: 0.5rem 0 0.5rem; }
+    /* Centred: slant about the middle, and pad the left by one tracking
+       step to cancel the trailing letter-space that pulls it off-centre. */
+    .doc-endcard__title {
+        margin: 0.5rem 0 0.5rem;
+        padding-left: 0.32em;
+        transform-origin: center bottom;
+    }
 
     /* ============================================================
        MODAL
@@ -846,7 +1273,18 @@
         .doc-chapter { grid-template-columns: auto 1fr; }
         .doc-chapter__go { display: none; }
     }
+    /* ---------- Loading skeleton (screening room) ---------- */
+    .doc-skel {
+        background: var(--bg-3);
+        animation: docSkel 1.4s ease-in-out infinite;
+    }
+    .doc-skel--line { display: block; height: 0.7rem; max-width: 100%; border-radius: 2px; }
+    .doc-track--skel { cursor: default; }
+    .doc-track--skel:hover { padding-left: 0; }
+    @keyframes docSkel { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+
     @media (prefers-reduced-motion: reduce) {
+        .doc-skel { animation: none; }
         .doc-hero__img { animation: none; transform: none; }
         .doc-scrollcue__line { animation: none; }
         /* The arrow still appears on hover — it just stops sliding in. */

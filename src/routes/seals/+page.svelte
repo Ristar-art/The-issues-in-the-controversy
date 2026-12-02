@@ -1,6 +1,7 @@
 <script>
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
-    import { SEALS_TITLE, SEALS_SUBTITLE, CHAIN, REIGN } from '$lib/data/seals.js';
+    import { SEALS_TITLE, CHAIN, REIGN } from '$lib/data/seals.js';
     import SealsOverview from '$lib/components/SealsOverview.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
 
@@ -54,12 +55,12 @@
 
             <div class="doc-sl__hero-text">
                 <p class="doc-sl__eyebrow">Act II · Revelation 6 – 8</p>
-                <h1 class="doc-sl__title">The Seven<br /><span class="doc-sl__em">Seals</span></h1>
+                <TitleLockup lead="The Seven" word="Seals" photo />
                 <p class="doc-sl__lede">
-                    {SEALS_SUBTITLE} Out of the judgement of that kingdom come the seven seals.
-                    Out of the seventh seal come the seven trumpets. And out of the seventh
-                    trumpet, Christ is left the sole ruler of the universe - there are no longer
-                    other kingdoms.
+                    The seven seals, correctly understood, are a record of the state of the church, the
+                    kingdom of Christ, as it can be observed (which includes the tares), from its
+                    inception at Pentecost to its perfection, depicted by the 144,000. They are used to
+                    judge whether the government of Christ is the best kind, one fit to last forever.
                 </p>
             </div>
         </section>
@@ -71,7 +72,7 @@
         <section class="doc-sl__intro" id="how-to-read" use:reveal>
             <p class="doc-sl__eyebrow">Before the first seal</p>
             <h2 class="doc-sl__intro-title">
-                A courtroom, not a catastrophe.
+                A courtroom, not an apocalypse.
             </h2>
 
             <!-- The plate carries the second paragraph: it is the room being
@@ -156,7 +157,7 @@
                         <p>
                             The record does not open in Eden, or with Adam, or with the generation
                             of Noah. It opens with the apostolic church — the point the kingdom of
-                            Christ began, at the crucifixion and the resurrection. If individual
+                            Christ began, at Pentecost. If individual
                             people were the subject, every human being would have to be examined and
                             the record would have to start at Adam. It starts where the kingdom
                             starts, because the kingdom is what is on trial.
@@ -171,7 +172,7 @@
                 <div class="doc-sl__prose">
                     <p>
                         That last point decides the whole reading. This is the judgement of a kingdom,
-                        not an audit of personal salvation — the government of Christ is what stands
+                        not an audit of personal salvation - the government of Christ is what stands
                         examined. Individuals are examined too, because a kingdom cannot be examined in
                         a vacuum and everyone in it is part of the testimony of it. But the question
                         before the court is whether the kingdom works, and the motive that puts in a
@@ -179,7 +180,7 @@
                         glorified in the life that is put on display.
                     </p>
                     <p>
-                        Then watch the colours. White, red, black, pale — pure, then bloodied, then
+                        Then watch the colours. White, red, black, pale - pure, then bloodied, then
                         bought, then lethal. It is not decoration; it is a direction, and the direction
                         is down. By the fourth seal the public face of the kingdom is a source of
                         death, and the evidence appears to prove that the government of Christ has
@@ -200,7 +201,7 @@
                     />
                     <figcaption>
                         The same trajectory drawn: down through the four horses, and up again from
-                        the fifth seal — not by reform, but by Christ in you.
+                        the fifth seal - not by reform, but by Christ in you.
                         <span>From the study</span>
                     </figcaption>
                 </figure>
@@ -273,10 +274,15 @@
 <style>
     .doc-sl {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
-        padding-top: var(--nav-h);
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
     }
@@ -289,6 +295,29 @@
         margin: 0;
     }
 
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-sl {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-sl :where(h2) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
+
     /* ------------------------------ Hero ------------------------------ */
     /* The source frame is only 640px wide, so it is graded dark and veiled
        rather than shown at full brightness — the softness of the upscale
@@ -296,14 +325,15 @@
     .doc-sl__hero {
         position: relative;
         display: flex;
-        align-items: flex-end;
-        min-height: clamp(24rem, 68vh, 40rem);
+        align-items: center;
+        min-height: 100svh;
         overflow: hidden;
         border-bottom: 1px solid var(--doc-line);
         /* Deliberately *not* isolated: the layers below stack with positive
            z-indices instead of negative ones, so the hero raises no stacking
            context of its own and the expand viewer — fixed, and above the
            nav — is free to cover the whole window. */
+        padding-top: var(--nav-h);
     }
     /* The hero owns the hover; the hint only obeys it. */
     .doc-sl__hero:hover :global(.hero-expand__hint) { opacity: 1; transform: none; }
@@ -323,9 +353,7 @@
         position: absolute;
         inset: 0;
         z-index: 1;
-        background:
-            linear-gradient(to top, rgba(11, 11, 13, 0.94) 0%, rgba(11, 11, 13, 0.55) 45%, rgba(11, 11, 13, 0.25) 100%),
-            linear-gradient(to right, rgba(11, 11, 13, 0.75) 0%, transparent 65%);
+        background: none;
     }
     .doc-sl__hero-text {
         position: relative;
@@ -333,9 +361,18 @@
         max-width: 46rem;
         padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 6vw, 7rem) clamp(2.5rem, 6vw, 4.5rem);
     }
+
+    /* Nothing tints the photo any more, so the hero text carries its own dark
+     edge: a tight one to outline the letters, a soft one to settle them. */
+    .doc-sl__hero-text {
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.95),
+            0 0 6px rgba(0, 0, 0, 0.8),
+            0 2px 18px rgba(0, 0, 0, 0.7);
+    }
+
     /* The hero is dark in both themes, so its type is pinned to the dark
        palette instead of following the page's. */
-    .doc-sl__hero-text .doc-sl__title { color: #f1ebe0; }
     .doc-sl__hero-text .doc-sl__lede { color: rgba(241, 235, 224, 0.78); }
     /* Touch has no hover, so the viewer's hint stands permanently in the
        bottom corner — the hero text has to clear it. */
@@ -529,12 +566,6 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
-    .doc-sl__title {
-        font-size: clamp(3rem, 10vw, 7rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-sl__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-sl__lede {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
         color: var(--doc-muted);

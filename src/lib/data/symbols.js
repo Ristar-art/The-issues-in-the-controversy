@@ -13,7 +13,7 @@ export const FEATURED_SYMBOLS = [
 	{
 		title: 'A Beast',
 		description: 'Kingdom / Political Power',
-		img: '/The beast with seven heads.png',
+		img: '/The beast with seven heads.jpg',
 		alt: 'A beast from the prophecies of Daniel'
 	},
 	{
@@ -25,7 +25,7 @@ export const FEATURED_SYMBOLS = [
 	{
 		title: 'Earth and Water',
 		description: 'Geography',
-		img: '/Land and water.jpg',
+		img: '/Heavenly Figure Between Sea and Shore.webp',
 		alt: 'Earth and water seen from above'
 	}
 ];
@@ -42,12 +42,12 @@ export const SYMBOL_GROUPS = [
 		items: [
 			{
 				term: 'A Beast',
-				meaning: 'A kingdom or political power/institution.',
+				meaning: 'An Empire or political power/institution.',
 				refs: ['Daniel 7:17', 'Daniel 7:23']
 			},
 			{
 				term: 'A Horn',
-				meaning: 'A king, or the kingdom that king stands for.',
+				meaning: 'A king, or a minor kingdom that king stands for.',
 				refs: ['Daniel 7:24', 'Daniel 8:21–22']
 			},
 			{
@@ -57,7 +57,7 @@ export const SYMBOL_GROUPS = [
 			},
 			{
 				term: 'A Dragon',
-				meaning: 'Satan, and the earthly power he works through.',
+				meaning: 'Satan, thst old serpent called the Devil.',
 				refs: ['Revelation 12:9', 'Revelation 12:3–4']
 			},
 			{
@@ -158,7 +158,7 @@ export const SYMBOL_GROUPS = [
 			},
 			{
 				term: 'Morning and Evening',
-				meaning: 'One day representing a year in the context of the sanctuary service, the Tamid',
+				meaning: 'One day representing a year in the context of the sanctuary service, the Tamid.',
 				refs: ['Exodus 27:20-21','Daniel 8:14']
 			},
 			{

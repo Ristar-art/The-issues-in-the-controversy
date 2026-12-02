@@ -7,6 +7,7 @@ declare global {
 			user?: {
 				uid: string;
 				email?: string;
+				isAdmin: boolean;
 			};
 		}
 		interface PageData {

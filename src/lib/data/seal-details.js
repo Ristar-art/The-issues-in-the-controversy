@@ -48,7 +48,7 @@
 export const SEAL_DETAILS = {
 	/* ------------------------------ FIRST SEAL ------------------------------ */
 	'first-seal': {
-		subtitle: 'The kingdom in its first phase — a conquering church, and the point the judgement starts counting from.',
+		subtitle: 'The kingdom in its first phase - a conquering church, and the point the judgement starts counting from.',
 		passage:
 			'And I saw when the Lamb opened one of the seals, and I heard, as it were the noise of thunder, one of the four beasts saying, Come and see. And I saw, and behold a white horse: and he that sat on him had a bow; and a crown was given unto him: and he went forth conquering, and to conquer.',
 		summary:
@@ -57,9 +57,9 @@ export const SEAL_DETAILS = {
 			{
 				heading: 'Come and see',
 				paragraphs: [
-					'The King James reading is “Come and see.” Young’s Literal has “Come and behold.” Several modern versions, working from a different manuscript family, print only “Come” — and that single word changes the scene entirely. If the living creature says “Come,” it is either calling John forward or summoning something out of the seal. If it says “Come and see,” it is addressing the assembled court and inviting it to examine what is being produced.',
+					'The King James reading is “Come and see.” Young’s Literal has “Come and behold.” Several modern versions, working from a different manuscript family, print only “Come” - and that single word changes the scene entirely. If the living creature says “Come,” it is either calling John forward or summoning something out of the seal. If it says “Come and see,” it is addressing the assembled court and inviting it to examine what is being produced.',
 					'Given where John is standing, the longer reading is the one that fits. This is the judgement. Evidence is being presented, and the invitation to the watching universe is to look at it. Nothing in Revelation is inconsequential; the living creature speaks, John hears it, and John writes it down, because we are meant to know that what follows is evidence under examination.',
-					'The noise of thunder belongs to the same scene. In Revelation 4 voices and thunderings and lightnings proceed out of the throne — the first of the seven thunders, announcing that the judgement is about to begin. This is the second: the court is now told to look at the first exhibit.'
+					// 'The noise of thunder belongs to the same scene. In Revelation 4 voices and thunderings and lightnings proceed out of the throne - the first of the seven thunders, announcing that the judgement is about to begin. This is the second: the court is now told to look at the first exhibit.'
 				],
 				quote: {
 					text: 'I beheld till the thrones were cast down, and the Ancient of days did sit… the judgment was set, and the books were opened.',
@@ -70,15 +70,15 @@ export const SEAL_DETAILS = {
 				heading: 'Why the rider is not the Antichrist',
 				paragraphs: [
 					'Most interpreters read the seals as a series of escalating disasters reserved for the last days: the white horse is the Antichrist, the red horse is world war, the pale horse is famine and mass death. Each symbol is given a meaning on its own, and no single picture has to hold them all together.',
-					'The difficulty is that this reading ignores the room the seals are opened in. Revelation 4 and 5 place John in a judgement scene with every mark Daniel names — the four living creatures full of eyes, the Spirit in unlimited measure, the innumerable angels as witnesses, the four and twenty elders, and a sealed book to be opened. Only the Lion of the tribe of Judah, the Lamb that was slain, is found worthy to open it, and when he takes it every creature in heaven and earth and sea bursts into praise. A court does not convene to release catastrophes. It convenes to examine a record.',
+					'The difficulty is that this reading ignores the room the seals are opened in. Revelation 4 and 5 place John in a judgement scene with every mark Daniel names - the four living creatures full of eyes, the Spirit in unlimited measure, the innumerable angels as witnesses, the four and twenty elders, and a sealed book to be opened. Only the Lion of the tribe of Judah, the Lamb that was slain, is found worthy to open it, and when he takes it every creature in heaven and earth and sea bursts into praise. A court does not convene to release catastrophes. It convenes to examine a record.',
 					'So the white horse is not an enemy riding out. It is the first item of evidence in the trial of Christ’s own kingdom.'
 				]
 			},
 			{
 				heading: 'The horse is the people of God',
 				paragraphs: [
-					'One verse in the middle of Zechariah gives the figure away. God has visited the house of Judah and made them his goodly horse in the battle. Read as a picture it is strange — God riding upon his people — but the sense is plain enough: a horse is what gave an army its advantage in war, and God is saying that his people are the instrument he fights with. It is the same kind of figure as a battle axe and weapons of war.',
-					'This is why John sees horses and not armies or cities. He is being shown the kingdom at war, phase by phase, in the only terms the age he wrote in could carry. He is watching history replayed in heaven — something nearer to a screen than a scroll, whatever the actual medium is — and what is on it is the church.',
+					'One verse in the middle of Zechariah gives the figure away. God has visited the house of Judah and made them his goodly horse in the battle. Read as a picture it is strange - God riding upon his people - but the sense is plain enough: a horse is what gave an army its advantage in war, and God is saying that his people are the instrument he fights with. It is the same kind of figure as a battle axe and weapons of war.',
+					'This is why John sees horses and not armies or cities. He is being shown the kingdom at war, phase by phase, in the only terms the age he wrote in could carry. He is watching history replayed in heaven - something nearer to a screen than a scroll, whatever the actual medium is - and what is on it is the church.',
 					'The seven churches showed the same history from the inside, as the church’s own experience. The seals show it from the outside, as the kingdom’s public record. The two overlap, but they are not a matching pair: the seventh church is Laodicea, while the seventh seal is the opening of the seven trumpets.'
 				],
 				quote: {
@@ -90,16 +90,16 @@ export const SEAL_DETAILS = {
 				heading: 'White, a bow, and a crown',
 				paragraphs: [
 					'Three details carry the first phase. White is the colour of purity throughout Scripture. A bow means the rider has gone out to war. A crown given to him means royalty, and it means victory. And the verdict on the phase is written into the verse itself: he went forth conquering, and to conquer.',
-					'This is the apostolic church. It was not a perfect church — the letters and the epistles are frank about that — but it was a conquering one, and arguably the best manifestation of the kingdom the world has yet seen. Roughly AD 30 to about AD 100, the outer date set by the death of John, the last of the apostles. By then that whole generation was gone.',
+					'This is the apostolic church. It was not a perfect church - the letters and the epistles are frank about that - but it was a conquering one, and arguably the best manifestation of the kingdom the world has yet seen. Roughly AD 30 to about AD 100, the outer date set by the death of John, the last of the apostles. By then that whole generation was gone.',
 					'The dates here, and in every seal that follows, are deliberately broad. God gives the kingdom in seven phases and lets us say in general terms what each phase looked like. Pinning a phase to an exact year claims more than the text gives.'
 				]
 			},
 			{
 				heading: 'Where the count begins, and what that proves',
 				paragraphs: [
-					'Notice what the judgement does not do. It does not begin in Eden. It does not begin with Adam, or with the generation of Noah. It begins with the apostolic church — and that single fact settles what kind of judgement this is.',
-					'If individual people were the subject, every human being would have to be examined, and the record would have to start at Adam. It starts instead at the point the kingdom of Christ began: the crucifixion and the resurrection. Before that there was no kingdom to examine. So this is the judgement of a kingdom, not an audit of personal salvation — a pre-advent judgement whose subject is the government of Christ, not the standing of each believer in it.',
-					'Individuals are still examined, because a kingdom cannot be examined in a vacuum. Everyone in it is part of the testimony of it. But the question on the table is whether the kingdom works — and the motive that puts in a believer is not anxiety about being lost. It is the desire that Christ and his kingdom be glorified in the life that is put on display.'
+					'Notice what the judgement does not do. It does not begin in Eden. It does not begin with Adam, or with the generation of Noah. It begins with the apostolic church - and that single fact settles what kind of judgement this is.',
+					'If individual people were the subject, every human being would have to be examined, and the record would have to start at Adam. It starts instead at the point the kingdom of Christ began: the pentecost. Before that there was no kingdom to examine. So this is the judgement of a kingdom, not an audit of personal salvation - a pre-advent judgement whose subject is the government of Christ, not the standing of each believer in it.',
+					'Individuals are still examined, because a kingdom cannot be examined in a vacuum. Everyone in it is part of the testimony of it. But the question on the table is whether the kingdom works - and the motive that puts in a believer is not anxiety about being lost. It is the desire that Christ and his kingdom be glorified in the life that is put on display.'
 				],
 				quote: {
 					text: 'To the intent that now unto the principalities and powers in heavenly places might be known by the church the manifold wisdom of God.',
@@ -109,28 +109,28 @@ export const SEAL_DETAILS = {
 		],
 		keyPoints: [
 			'The seals are opened inside the judgement scene of Daniel 7, so they present evidence rather than release disasters.',
-			'“Come and see” is the court being invited to examine the record — not a summons calling a calamity out of the seal.',
+			'“Come and see” is the court being invited to examine the record - not a summons calling a calamity out of the seal.',
 			'A horse stands for the people of God as the instrument he goes to war with (Zechariah 10:3).',
 			'White is purity, the bow is war, the crown is royalty and victory: the apostolic church, conquering and to conquer.',
-			'Roughly AD 30 to about AD 100, when John, the last apostle, died — a broad phase, not a fixed boundary.',
+			'Roughly AD 30 to about AD 100, when John, the last apostle, died - a broad phase, not a fixed boundary.',
 			'The record starts at the apostolic church and not at Adam, which proves the subject is the kingdom of Christ, not individual salvation.'
 		],
 		questions: [
-			'If the court is being told to come and see, who is the evidence being shown to — and what is it meant to settle?',
+			'If the court is being told to come and see, who is the evidence being shown to - and what is it meant to settle?',
 			'Why can the judgement not begin at Adam if the kingdom of Christ is what is on trial?',
 			'What changes in your reading of the other six seals once the white horse is the church rather than an enemy?',
 			'If your life is part of the testimony of the kingdom, what is being testified?'
 		],
 		related: [
-			{ label: 'The scene in Revelation 4 — the court is seated', href: '/scene/revelation-4' },
-			{ label: 'Ephesus — the same apostolic church, from within', href: '/churches/ephesus' },
+			{ label: 'The scene in Revelation 4 - the court is seated', href: '/scene/revelation-4' },
+			{ label: 'Ephesus - the same apostolic church, from within', href: '/churches/ephesus' },
 			{ label: 'The symbols and how they are read', href: '/symbols' }
 		]
 	},
 
 	/* ------------------------------ SECOND SEAL ------------------------------ */
 	'second-seal': {
-		subtitle: 'The kingdom under the sword — three centuries in which following Christ cost your life.',
+		subtitle: 'The kingdom under the sword - three centuries in which following Christ cost your life.',
 		passage:
 			'And when he had opened the second seal, I heard the second beast say, Come and see. And there went out another horse that was red: and power was given to him that sat thereon to take peace from the earth, and that they should kill one another: and there was given unto him a great sword.',
 		summary:
@@ -140,16 +140,16 @@ export const SEAL_DETAILS = {
 				heading: 'Why a living creature speaks each time',
 				paragraphs: [
 					'The second seal is announced the same way the first was, and by the second of the four living creatures. It is worth asking why these beings, and not an angel or a voice from the throne, are the ones calling the court to look.',
-					'They are the watchers — the guardians of Israel, under whose banner Israel moves. They are the beings who have been monitoring the kingdom through every phase of it, and they are the ones who recorded what is now being produced. The data is theirs. So it is entirely fitting that each of them in turn unfolds the exhibit he is responsible for and calls the universe to examine it.',
-					'It is also worth noticing where they stop. Four living creatures announce four horses, and after the fourth the horses end. From the fifth seal on, the subject is no longer the recorded past but the living present — the souls under the altar and the sealing of the 144,000.'
+					'They are the watchers - the guardians of Israel, under whose banner Israel moves. They are the beings who have been monitoring the kingdom through every phase of it, and they are the ones who recorded what is now being produced. The data is theirs. So it is entirely fitting that each of them in turn unfolds the exhibit he is responsible for and calls the universe to examine it.',
+					'It is also worth noticing where they stop. Four living creatures announce four horses, and after the fourth the horses end. From the fifth seal on, the subject is no longer the recorded past but the living present - the souls under the altar and the sealing of the 144,000.'
 				]
 			},
 			{
 				heading: 'A great sword given to him',
 				paragraphs: [
 					'The rider is given power to take peace from the earth, and a great sword. Jesus had said plainly that he came not to send peace but a sword, and in the three centuries after the apostles that saying was fulfilled with terrible exactness.',
-					'As the kingdom expanded it became a stumbling block. Before Christianity was ever fashionable it was hated, and the hatred was official: successive Roman emperors persecuted Christians without mercy. Believers were thrown to wild beasts in the arenas, or killed outright as public entertainment. Nero dipped them in tar and set them alight to light his garden at night.',
-					'The colour fits what the phase produced. This is not the kingdom being attacked from outside the record — it is the kingdom’s own public history, and in this phase it is red.'
+					'As the kingdom expanded, it became a stumbling block. Before Christianity was ever fashionable it was hated, and the hatred was official: successive Roman emperors persecuted Christians without mercy. Believers were thrown to wild beasts in the arenas, or killed outright as public entertainment. Nero dipped them in tar and set them alight to light his garden at night.',
+					'The colour fits what the phase produced. This is not the kingdom being attacked from outside the record - it is the kingdom’s own public history, and in this phase it is red.'
 				],
 				quote: {
 					text: 'Think not that I am come to send peace on earth: I came not to send peace, but a sword.',
@@ -165,10 +165,10 @@ export const SEAL_DETAILS = {
 			}
 		],
 		keyPoints: [
-			'The four living creatures announce the seals because they are the watchers who recorded the kingdom’s history — the evidence is theirs to produce.',
+			'The four living creatures announce the seals because they are the watchers who recorded the kingdom’s history - the evidence is theirs to produce.',
 			'Four living creatures, four horses: after the fourth the horses stop, because the fifth seal moves from recorded history to the living present.',
 			'The great sword fulfils Christ’s own word that he came to bring not peace but a sword.',
-			'Roughly AD 100, when the last apostle died, to about AD 313 — the age of imperial persecution.',
+			'Roughly AD 100, when the last apostle died, to about AD 313 - the age of imperial persecution.',
 			'Peace is taken from the earth, not merely from the church: wherever Christianity spread, the bloodshed spread with it.'
 		],
 		questions: [
@@ -185,11 +185,11 @@ export const SEAL_DETAILS = {
 
 	/* ------------------------------ THIRD SEAL ------------------------------ */
 	'third-seal': {
-		subtitle: 'The kingdom selling its own bread — truth priced for favour, while the oil and the wine are protected.',
+		subtitle: 'The kingdom selling its own bread - truth priced for favour, while the oil and the wine are protected.',
 		passage:
 			'And when he had opened the third seal, I heard the third beast say, Come and see. And I beheld, and lo a black horse; and he that sat on him had a pair of balances in his hand. And I heard a voice in the midst of the four beasts say, A measure of wheat for a penny, and three measures of barley for a penny; and see thou hurt not the oil and the wine.',
 		summary:
-			'The persecution stops and the compromise begins. In the third phase the kingdom becomes acceptable — to emperors, to kings, to people in high places — and it pays for that acceptance with the word of God. Broadly AD 313 to about 538.',
+			'The persecution stops and the compromise begins. In the third phase the kingdom becomes acceptable - to emperors, to kings, to people in high places - and it pays for that acceptance with the word of God. Broadly AD 313 to about 538.',
 		sections: [
 			{
 				heading: 'Balances, and what is being weighed',

@@ -10,18 +10,18 @@ export const OVERVIEWS = [
 		blurb: 'Four prophecies laid over one timeline.'
 	},
 	{
-		id: 'revelation',
-		href: '/overview/revelation',
-		kicker: 'Overview 02',
-		title: 'The book of Revelation',
-		blurb: 'The day of the Lord - the whole book in four divisions.'
-	},
-	{
 		id: 'daniel',
 		href: '/overview/daniel',
-		kicker: 'Overview 03',
+		kicker: 'Overview 02',
 		title: 'The visions of Daniel',
 		blurb: 'Four visions over one march of empires.'
+	},
+	{
+		id: 'revelation',
+		href: '/overview/revelation',
+		kicker: 'Overview 03',
+		title: 'The book of Revelation',
+		blurb: 'The day of the Lord - the whole book in four divisions.'
 	}
 ];
 

@@ -2,6 +2,8 @@
 import { SEALS } from '$lib/data/seals.js';
 import { TRUMPET_STUDIES } from '$lib/data/seventh-seal.js';
 import { CHURCHES } from '$lib/data/churches.js';
+import { DRAGON_PARTS } from '$lib/data/the-dragon.js';
+import { PARABLES } from '$lib/data/kingdom-parables.js';
 import { SITE_URL } from '$lib/seo';
 import { adminDb } from '$lib/firebase/admin';
 
@@ -17,7 +19,14 @@ const STATIC_PAGES = [
     { url: '/seals', changefreq: 'monthly', priority: '0.9' },
     { url: '/seventh-seal', changefreq: 'monthly', priority: '0.9' },
     { url: '/churches', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-kingdom', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-kingdom/the-gospel-of-the-kingdom', changefreq: 'monthly', priority: '0.8' },
     { url: '/the-144000', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-little-book', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-two-witnesses', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-dragon', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-beast', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-false-prophet', changefreq: 'monthly', priority: '0.9' },
     { url: '/beast', changefreq: 'monthly', priority: '0.9' },
     { url: '/flashbacks', changefreq: 'monthly', priority: '0.9' },
     { url: '/symbols', changefreq: 'monthly', priority: '0.8' },
@@ -25,7 +34,8 @@ const STATIC_PAGES = [
     { url: '/topics', changefreq: 'weekly', priority: '0.8' },
     { url: '/videos', changefreq: 'weekly', priority: '0.8' },
     { url: '/about', changefreq: 'yearly', priority: '0.6' },
-    { url: '/contact', changefreq: 'yearly', priority: '0.5' }
+    { url: '/contact', changefreq: 'yearly', priority: '0.5' },
+    { url: '/community', changefreq: 'daily', priority: '0.6' }
 ];
 
 /**
@@ -71,8 +81,20 @@ export async function GET() {
             changefreq: 'monthly',
             priority: '0.7'
         })),
+        ...PARABLES.map((parable) => ({
+            url: `/the-kingdom/${parable.slug}`,
+            changefreq: 'monthly',
+            priority: '0.7'
+        })),
         ...CHURCHES.map((church) => ({
             url: `/churches/${church.id}`,
+            changefreq: 'monthly',
+            priority: '0.7'
+        })),
+        // Revelation 12 is published as a hub and three parts; the hub is in
+        // the static list above.
+        ...DRAGON_PARTS.map((part) => ({
+            url: part.href,
             changefreq: 'monthly',
             priority: '0.7'
         })),

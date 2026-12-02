@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { adminAuth } from '$lib/firebase/admin';
+import { isAdminToken } from '$lib/server/admin';
 
 export async function POST({ request, cookies }) {
   try {
@@ -10,7 +11,13 @@ export async function POST({ request, cookies }) {
     }
 
     // Verify the token is valid (works with both emulator and production)
-    await adminAuth.verifyIdToken(idToken);
+    const decoded = await adminAuth.verifyIdToken(idToken);
+
+    // The session cookie is only for the CMS. Forum members sign in with the
+    // same Firebase project but must not get an admin session.
+    if (!isAdminToken(decoded)) {
+      return json({ error: 'This account does not have admin access.' }, { status: 403 });
+    }
 
     cookies.set('session', idToken, {
       path: '/',

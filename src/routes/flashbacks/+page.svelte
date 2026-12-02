@@ -1,4 +1,5 @@
 <script>
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import SealsFlashback from '$lib/components/SealsFlashback.svelte';
     import TrumpetsFlashback from '$lib/components/TrumpetsFlashback.svelte';
@@ -53,7 +54,7 @@
                  order (text left, chart right from 900px) are the same. -->
             <div class="doc-fb__head-text">
                 <p class="doc-fb__eyebrow">Study · Revelation 6 – 11</p>
-                <h1 class="doc-fb__title">The<br /><span class="doc-fb__em">Flashbacks</span></h1>
+                <TitleLockup lead="The" word="Flashbacks" />
                 <p class="doc-fb__lede">
                     Twice in Revelation the same thing happens. A sequence of seven is running - the
                     seals, and then the trumpets - and both times, between the sixth and the seventh, the
@@ -66,7 +67,7 @@
 
             <figure class="doc-fb__head-fig">
                 <img
-                    src="/flashbacks.jpg"
+                    src="/flashbacks-ink.png"
                     alt="Chart of the flashbacks in Revelation: chapters 4 through 11b laid out left to right, with chapter 7 (the 144,000) and chapters 10 – 11a (the little book and the two witnesses) arrowed back to an earlier point in the sequence."
                     width="640"
                     height="480"
@@ -366,6 +367,12 @@
 <style>
     .doc-fb {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         --pad-x: clamp(1.5rem, 6vw, 7rem);
 
         min-height: 100vh;
@@ -384,6 +391,32 @@
         margin: 0;
     }
 
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-fb {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-fb :where(h2, h3) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+    /* Antonio has no italic or light cut: emphasis inside a heading is carried by
+     colour alone. */
+    .doc-fb :where(h2, h3) .doc-fb__em { font-style: normal; font-weight: inherit; }
+
+
     /* ------------------------------- Header ------------------------------- */
     .doc-fb__head {
         padding: clamp(3rem, 7vw, 5.5rem) var(--pad-x) clamp(2.5rem, 5vw, 3.5rem);
@@ -396,15 +429,14 @@
         margin: 0;
         min-width: 0;
     }
-    /* The chart's own background is black, so it gets a plate of its own
-       rather than bleeding into the cream of the light theme. */
+    /* The chart is served with its white ground already cut out
+       (flashbacks-ink.png), so the page colour shows through in either theme
+       with no blending or filtering. */
     .doc-fb__head-fig img {
         display: block;
         width: 100%;
         height: auto;
-        background: #000;
-        border: 1px solid var(--doc-line);
-        border-radius: 2px;
+        border: none;
     }
     @media (min-width: 900px) {
         .doc-fb__head {
@@ -412,6 +444,11 @@
             align-items: center;
         }
         .doc-fb__head-text { grid-column: 1; grid-row: 1; }
+        /* The title shares the row with the chart, so it is sized to the
+           column (about 38vw) instead of the full page width. */
+        .doc-fb__head-text :global(.lockup) {
+            --eg: clamp(2.6rem, calc(38vw / (var(--n) * 0.55)), 7rem);
+        }
         .doc-fb__head-fig { grid-column: 2; grid-row: 1; }
         /* The index belongs under both, not under the prose alone. */
         .doc-fb__jump { grid-column: 1 / -1; grid-row: 2; }
@@ -433,11 +470,6 @@
         height: 1px;
         background: var(--doc-ember);
         opacity: 0.7;
-    }
-    .doc-fb__title {
-        font-size: clamp(3rem, 10vw, 7rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
     }
     .doc-fb__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-fb__lede {

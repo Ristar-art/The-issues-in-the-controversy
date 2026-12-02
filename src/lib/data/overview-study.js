@@ -8,28 +8,30 @@
 
 /** Why the chart begins where it does — the gospel of the kingdom. */
 export const KINGDOM_GOSPEL = {
-	eyebrow: 'Where the chart begins',
-	title: 'Not merely the gospel. The gospel of the kingdom.',
-	lede: 'The message God’s people are to preach is not merely “the gospel.” It is the gospel of the kingdom - and the whole chart hangs on that.',
+	eyebrow: 'The kingdom has been established',
+	question: 'What is, and when was, the kingdom of Christ established?',
+	lede: 'The chart reads Christ’s kingdom as a present reality rather than a promise still outstanding, so it owes an answer to the prior question: what kind of kingdom is it, and on what day was it set up?',
+	answer: 'A kingdom is wherever its king rules - so Christ’s kingdom is inside a person, and it was established at Pentecost, when the glorified Christ returned by the Spirit to live in his disciples. Before that it existed in one person only.',
 	witnesses: [
 		{
-			reference: 'Matthew 3:1–2',
-			body: 'John the Baptist opened with it: repent, for the kingdom of heaven is at hand.'
-		},
-		{
-			reference: 'Matthew 24:14',
-			body: 'Jesus made it the condition of the end - this gospel of the kingdom shall be preached, and then the end comes.'
-		},
-		{
 			reference: 'Luke 17:20–21',
-			body: 'When the Pharisees asked when it would appear, He said it does not come with observation: “The kingdom of God is within you.”'
+			body: 'Asked when it would appear, He said it does not come with observation: “The kingdom of God is within you.”'
+		},
+		{
+			reference: 'Matthew 16:28 · Mark 9:1',
+			body: 'Some standing there would not taste of death till they saw the kingdom of God come with power - so it came within that generation.'
+		},
+		{
+			reference: 'Acts 1:8',
+			body: 'He refused to give them times and seasons, and promised power instead. The power was ten days away.'
 		},
 		{
 			reference: 'Colossians 1:27',
 			body: 'Paul names what is within: “Christ in you, the hope of glory.”'
 		}
 	],
-	close: 'The first angel of Revelation 14 flies with “the everlasting gospel” - and Jesus has already defined that gospel as the gospel of the kingdom.'
+	close: 'Which is why the last message is “this gospel of the kingdom” - the everlasting gospel the first angel of Revelation 14 flies with - and not the warning that surrounds it.',
+	cta: { label: 'The kingdom of God', href: '/the-kingdom' }
 };
 
 /** The one instruction the chart needs before it can be read. */
@@ -45,6 +47,7 @@ export const TEMPLATE = {
 	id: 'template',
 	eyebrow: 'The template',
 	title: 'Daniel 7',
+	intro: 'Daniel 7 starts by showing the succession of four earthly kingdoms, followed by that of the Son of Man. Like the Babylonian kingdom, all of these kingdoms can be presumed to have gone through judgment before their passing. But the theme of judgment is most pronounced during the time of the fourth beast (kingdom). The verdict is that the beast is thrown into the lake of fire, and, in favour of the saints, that one who looks like a son of man receives a kingdom deemed fit to rule forever.',
 	beasts: [
 		{ beast: 'Lion', empire: 'Babylon', state: 'Failed' },
 		{ beast: 'Bear', empire: 'Medo-Persia', state: 'Failed' },
@@ -66,10 +69,10 @@ export const TEMPLATE = {
 		}
 	],
 	blank: {
-		title: 'Daniel then jumps.',
-		body: 'Between the opening of the books and those two verdicts there is a blank. Revelation occupies that blank.'
+		title: "John's Perspective",
+		body: 'A huge part of the book of Revelation (V5-V19) is focused on the judgemnt of the forth beast and that of the Son of man, and the vedict that comes out of that judment.'
 	},
-	five: 'There are five kingdoms in Daniel 7, not four. Babylon, Medo-Persia and Greece have already failed. Two remain: the beast, and Christ’s kingdom, which began at Pentecost. The judgment decides which is fit to rule.'
+	five: 'Remainder: There are five kingdoms in Daniel 7, not four. Babylon, Medo-Persia and Greece have already failed. Two remain: the beast, and Christ’s kingdom, which began at Pentecost. The judgment decides which is fit to rule.'
 };
 
 /** II — Christ's kingdom reviewed, Revelation 5 to 11. */
@@ -90,7 +93,7 @@ export const CHRISTS_KINGDOM = {
 		label: 'Seal 5 · Present',
 		title: 'The judgment itself.',
 		body: 'The book was opened when the judgment sat. Inside that book there is also a chapter about the judgment. Seal 5 is that chapter.',
-		robes: 'The souls under the altar receive white robes. They were already innocent before God; the robe is a public clearing of their name. In the world they died as criminals - in the judgment it is seen that they were righteous. This is Daniel 7’s “judgment was given to the saints”: a verdict on their behalf, not the saints sitting as judges.',
+		robes: 'The souls under the altar receive white robes. They were already innocent before God; the robe is a public clearing of their name. In the world they died as criminals - in the judgment it is seen that they were righteous. This is the clearest indicator that this is during the time of the judgment. The saints are given the righteousness of Christ, meaning that thwy have been judged and found to be innocent.',
 		rest: 'They rest a little longer. More of their brethren will be killed. Until probation closes, Christian blood is still seed. After it closes, that purpose ends.',
 		marker: 'This is where we are.'
 	},
@@ -138,7 +141,7 @@ export const BEASTS_KINGDOM = {
 		{
 			phase: 'persecution',
 			label: 'Past',
-			body: 'While the four horses run, Satan persecutes the woman through the beast: Nero, the Dark Ages, the dragon cast down.',
+			body: 'While the four horses run, Satan persecutes the woman through the beast: Nero and the Dark Ages. It is right beofore this that the dragon(Satan) is cast down.',
 			refs: 'Revelation 12–13'
 		},
 		{

@@ -25,7 +25,7 @@ export default {
 		{
 			heading: 'Why a hostile religious environment',
 			paragraphs: [
-				'The letter never mentions persecution by another religion, so the reading rests on clues. Ephesus is the first stage of the church, and the first church lived under the domination of Judaism and was constantly persecuted by it. Its name, Ephesus, means desirable, which shows how Jesus regards the condition: it pleases him.',
+				'The letter never mentions persecution by another religion, so the reading rests on clues. Ephesus is the first stage of the church, and the first church lived under the domination of Judaism and was constantly persecuted by it. Its name, Ephesus, means desirable, which shows how Jesus regards the churche in that condition: it pleases him.',
 				'In Revelation the thing to look for is often the spirit behind a name rather than the thing itself. The spirit behind Ephesus is desirable Christianity lived out under religious hostility. From the first century until now there have always been Christians under attack from hostile religions, and the apostolic church simply supplies the pattern.'
 			]
 		},
