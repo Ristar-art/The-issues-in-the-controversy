@@ -9,6 +9,18 @@
     type NavLink = { href: string; label: string; sections?: NavSection[] };
 
     let { landing = false } = $props();
+    // Pages whose full-screen hero photo runs up under the bar: there the bar
+    // stays a see-through veil until the page is scrolled. Add a route here
+    // when its page takes a full-screen hero. Prefix match, so `/seals` also
+    // covers `/seals/<slug>`.
+    const HERO_ROUTES = [
+        '/faoundations', '/the-kingdom', '/the-beast', '/the-false-prophet',
+        '/the-dragon', '/the-little-book', '/the-144000', '/the-two-witnesses',
+        '/seals', '/seventh-seal', '/beast', '/videos'
+    ];
+    let heroPage = $derived(
+        landing || HERO_ROUTES.some((route) => $page.url.pathname.startsWith(route))
+    );
     let isOpen = $state(false);
     let visible = $state(true);
     let scrolled = $state(false);
@@ -31,10 +43,11 @@
                 {
                     title: 'Studies',
                     items: [
+                        { href: '/the-kingdom', label: 'The Kingdom' },
                         { href: '/overview', label: 'Overview' },
                         { href: '/symbols', label: 'Symbols' },
-                        { href: '/scene/revelation-4', label: 'Throne Room' },
-{ href: '/churches', label: 'The 7 Churches' }
+                        // { href: '/scene/revelation-4', label: 'Throne Room' },
+                        { href: '/churches', label: 'The 7 Churches' }
                     ]
                 },
                 {
@@ -43,20 +56,28 @@
                         { href: '/seals', label: 'The 7 Seals' },
                         { href: '/seventh-seal', label: 'The 7th Seal' },
                         { href: '/flashbacks', label: 'Flashbacks' },
-                        { href: '/the-144000', label: 'The 144,000' }
+                        { href: '/the-144000', label: 'The 144,000' },
+                        { href: '/the-little-book', label: 'The Little Book' },
+                        { href: '/the-two-witnesses', label: 'The Two Witnesses' },
                     ]
                 },
                 {
                     title: "Beast's Kingdom",
                     items: [
-                        { href: '/beast', label: 'The Beast' }
+                        { href: '/the-dragon', label: 'The Dragon' },
+                        { href: '/the-beast', label: 'The Beast' },
+                        { href: '/the-false-prophet', label: 'The False Prophet'},
+                        { href: '/666', label: '666'}
+
                     ]
                 }
             ]
         },
         { href: '/videos', label: 'Videos' },
         { href: '/about', label: 'About' },
-        { href: '/contact', label: 'Contact' }
+        { href: '/contact', label: 'Contact' },
+                { href: '/community', label: 'Community' }
+
     ];
 
     let pathname = $derived($page.url.pathname);
@@ -134,13 +155,13 @@
 
 <nav
     bind:this={navEl}
-    class="doc-nav"
-    class:doc-nav--hero={landing && !scrolled}
+    class="doc-nav doc-nav--landing"
+    class:doc-nav--hero={heroPage && !scrolled}
     class:doc-nav--hidden={!visible}
 >
     <div class="doc-nav__inner">
         <a href="/" class="doc-nav__logo" aria-label="Home">
-            <img src="/logoimage.jpg" alt="The Endgame of Heaven" />
+            <img src="/favicon.jpg" alt="The Endgame of Heaven" />
         </a>
 
         <div class="doc-nav__links">
@@ -210,7 +231,7 @@
         </div>
 
         <div class="doc-nav__actions">
-            <a href="/topics" class="doc-nav__search">Topics</a>
+            <!-- <a href="/topics" class="doc-nav__search">Topics</a> -->
             <button
                 class="doc-nav__theme"
                 on:click={toggleTheme}
@@ -307,11 +328,35 @@
         position: fixed;
         top: 0; left: 0; right: 0;
         z-index: 50;
-        border-bottom: 1px solid var(--doc-line);
+        /* border-bottom: 1px solid transparent; */
         background: var(--doc-nav-bg);
         backdrop-filter: blur(14px) saturate(1.1);
         -webkit-backdrop-filter: blur(14px) saturate(1.1);
         transition: transform 0.4s ease, background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    /* Every page now wears the landing page's palette, so the bar does too,
+       instead of the
+       site-wide one: the purple section ground in the dark theme, the gold
+       ground with its darkened text tones in the light theme. Mirrors the
+       --sec-* / light-theme values in src/routes/+page.svelte - keep the two
+       in step. Everything below reads these variables, so the dropdown and
+       the mobile sheet follow along. */
+    .doc-nav--landing {
+        --doc-nav-bg: rgba(20, 8, 54, 0.86);
+        --doc-nav-veil: rgba(20, 8, 54, 0.6);
+        --doc-nav-mobile-bg: rgba(20, 8, 54, 0.97);
+    }
+    :global(:root[data-doc-theme='light']) .doc-nav--landing {
+        --doc-nav-bg: rgba(243, 207, 122, 0.9);
+        --doc-nav-veil: rgba(243, 207, 122, 0.74);
+        --doc-nav-mobile-bg: rgba(243, 207, 122, 0.98);
+        --doc-ink: #1f1608;
+        --doc-muted: #3f3420;
+        --doc-dim: #5c4a26;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.28);
+        --doc-line-soft: rgba(31, 22, 8, 0.16);
     }
     /* Transparent cinematic veil — only over the landing hero at the top */
     .doc-nav--hero {

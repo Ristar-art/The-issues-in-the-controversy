@@ -36,14 +36,14 @@ const keyTopicThird ={
 
     // ----- Historical Timeline (Progress) -----
     const progressTitle = " What are the Seven Seals in the book of Revelation?";
-    const progressEyebrow = 'The state of the Church, the kingdom of Christ';
+    const progressEyebrow = 'The state of the Church, the kingdom of Christ, since it inception unill its perfection.';
     const progressDefaults = [
         { era: '1st Seal', title: 'The White Horse', body: 'The church in its infacy, while it was still pure, in the age of the aposltes.', img:"/white horse.jpg", alt:"An image of the rider on a white horse" },
         { era: '2nd Seal', title: 'The Red Horse', body: 'The church in the age of compromise, while it was being widley adopted and also being corppted.',img:"/red horse.jpg", alt:"An image of the rider on a red horse" },
         { era: '3th Seal', title: 'The Black Horse', body: 'The age where the word of God was being sold by the church.',img:"/black horse.jpg", alt: "An image of the rider on a black horse" },
         { era: '4th Seal', title: 'The Pale Horse', body: 'An era where the curch became the sounce of death',img:"/pale horse.jpg", alt: "An image of the rider on a pale horse" },
         { era: '5th Seal', title: 'The Souls Under The Altar', body: 'The period of the pre-advent judgement begins. The saints of God are vindicated.',img:"/the fith seal.jpg", alt: "An image of the soals under the ater" },
-        { era: '6th Seal', title: 'The Apocalitic Events', body: 'The spirit of God and His protection are withdrawn form earth.',img:"/Appocalips.jpg", alt: "An image of apolictical events" },
+        { era: '6th Seal', title: 'The Apocalitic Events', body: 'The spirit of God and His protection are withdrawn form earth.',img:"/Mountains and islands moved.jpg", alt: "An image of apolictical events" },
         { era: '7th Seal', title: 'The Seven Trampets', body: 'The Close of Porobation. There is no more grace given.',img:"/seven trampets.jpg", alt:"An image of seven engels with seven trumpents" }
 
     ];

@@ -248,10 +248,17 @@
        restated here rather than imported. */
     .doc-vid {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
-        padding-top: var(--nav-h);
+        /* No top padding: the video hero runs up under the fixed header, which
+           stays see-through over it (see HERO_ROUTES in Navigation.svelte). */
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
     }
@@ -264,12 +271,37 @@
         margin: 0;
     }
 
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-vid {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-vid :where(h1, h2) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
+
     /* ---------- Hero ---------- */
     /* One height drives both the section and the player. At normal window
        shapes it resolves to the video's own 16:9, so nothing is cropped; the
        viewport and mobile bounds only take over at the extremes. */
     .doc-vid__hero {
-        --hero-h: max(32rem, min(calc(100vw * 9 / 16), calc(100svh - var(--nav-h))));
+        /* The hero now starts at the top of the screen, behind the header, so
+           it can take the full viewport height rather than what's below the bar. */
+        --hero-h: max(32rem, min(calc(100vw * 9 / 16), 100svh));
         /* The hero sits on dark footage — pin the palette to the dark context
            so the overlay text stays legible in both themes, matching how the
            landing hero handles the same problem. */

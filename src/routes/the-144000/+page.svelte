@@ -1,4 +1,5 @@
 <script>
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
         SUBTITLE,
@@ -77,7 +78,7 @@
 
             <div class="doc-sd__hero-text">
                 <p class="doc-sd__eyebrow">Revelation 7 · Between the fifth seal and the sixth</p>
-                <h1 class="doc-sd__title">The<br /><span class="doc-sd__em">144,000</span></h1>
+                <TitleLockup lead="The" word="144,000" photo />
                 <p class="doc-sd__lede">{SUBTITLE}</p>
             </div>
         </section>
@@ -571,6 +572,12 @@
 <style>
     .doc-sd {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
@@ -586,12 +593,35 @@
         margin: 0;
     }
 
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-sd {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-sd :where(h2, h3) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
+
     /* -------------------------------- Hero -------------------------------- */
     .doc-sd__hero {
         position: relative;
-        min-height: min(88vh, 46rem);
+        min-height: 100svh;
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         padding: calc(var(--nav-h) + 3rem) clamp(1.5rem, 6vw, 7rem) clamp(3rem, 7vw, 5.5rem);
         overflow: hidden;
         border-bottom: 1px solid var(--doc-line);
@@ -610,15 +640,19 @@
     .doc-sd__hero-veil {
         position: absolute;
         inset: 0;
-        background: linear-gradient(
-            to top,
-            rgba(8, 7, 6, 0.94) 0%,
-            rgba(8, 7, 6, 0.78) 38%,
-            rgba(8, 7, 6, 0.42) 70%,
-            rgba(8, 7, 6, 0.3) 100%
-        );
+        background: none;
     }
     .doc-sd__hero-text { position: relative; max-width: 52rem; }
+
+    /* Nothing tints the photo any more, so the hero text carries its own dark
+     edge: a tight one to outline the letters, a soft one to settle them. */
+    .doc-sd__hero-text {
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.95),
+            0 0 6px rgba(0, 0, 0, 0.8),
+            0 2px 18px rgba(0, 0, 0, 0.7);
+    }
+
     /* The hero sits on its own dark ground, so its type is fixed light rather
        than themed - the same treatment the seals hero uses. */
     .doc-sd__hero-text :where(h1) { color: #f6f3ec; }
@@ -629,12 +663,6 @@
         .doc-sd__hero-text { padding-bottom: 6rem; }
     }
 
-    .doc-sd__title {
-        font-size: clamp(3.2rem, 11vw, 7.5rem);
-        line-height: 0.92;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-sd__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
 
     /* ------------------------------ Shared type ------------------------------ */
     .doc-sd__eyebrow {

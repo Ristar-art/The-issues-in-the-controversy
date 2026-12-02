@@ -220,10 +220,15 @@
 <style>
     .doc-sd {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
-        padding-top: var(--nav-h);
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
     }
@@ -236,15 +241,39 @@
         margin: 0;
     }
 
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-sd {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-sd :where(h1, h2) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
+
     /* ------------------------------ Hero ------------------------------ */
     .doc-sd__hero {
         position: relative;
         display: flex;
-        align-items: flex-end;
-        min-height: clamp(20rem, 56vh, 32rem);
+        align-items: center;
+        min-height: 100svh;
         overflow: hidden;
         border-bottom: 1px solid var(--doc-line);
         isolation: isolate;
+        padding-top: var(--nav-h);
     }
     .doc-sd__hero-img {
         position: absolute;
@@ -259,9 +288,7 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background:
-            linear-gradient(to top, rgba(11, 11, 13, 0.94) 0%, rgba(11, 11, 13, 0.6) 50%, rgba(11, 11, 13, 0.3) 100%),
-            linear-gradient(to right, rgba(11, 11, 13, 0.7) 0%, transparent 70%);
+        background: none;
     }
     .doc-sd__hero-text {
         position: relative;
@@ -269,6 +296,16 @@
         /* Right padding keeps the last line clear of the expand hint. */
         padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.5rem, 6vw, 7rem) clamp(2.25rem, 5vw, 3.5rem);
     }
+
+    /* Nothing tints the photo any more, so the hero text carries its own dark
+     edge: a tight one to outline the letters, a soft one to settle them. */
+    .doc-sd__hero-text {
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.95),
+            0 0 6px rgba(0, 0, 0, 0.8),
+            0 2px 18px rgba(0, 0, 0, 0.7);
+    }
+
     /* The hero owns the hover; the hint only obeys it. */
     .doc-sd__hero:hover :global(.hero-expand__hint) { opacity: 1; transform: none; }
     /* Touch shows the hint permanently, so the lede has to make room for it. */

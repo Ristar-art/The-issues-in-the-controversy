@@ -8,7 +8,7 @@
 
 export const INTRO = {
 	eyebrow: 'Reference · The Visions of Daniel',
-	lede: 'Daniel and Revelation are not history leaked in advance. They are the last chapter of a war that began in heaven.'
+	lede: 'The book of Daniel was written at a time when the people of God, an allegory of the saints, had lost their kingdom. As the chart below shows, it gives four timelines of that kingdom’s restoration, one for each of its aspects: geographic, political, religious and demographic. Every prophetic chapter in the book ends with one of these aspects restored to the saints.'
 };
 
 /** The two things God had to do, and the one still outstanding. */
@@ -106,9 +106,11 @@ export const MARKS_CLOSE =
  * that vision actually stops, which in every case is past the Jews' return to
  * Palestine and at the true end.
  */
+/** Each vision also has its own study page; `href` is the way in. */
 export const VISIONS = [
 	{
 		id: 'daniel-2',
+		href: '/overview/daniel/the-great-image',
 		vision: 'Daniel 2',
 		aspect: 'Geographic',
 		body: 'Gold, silver, bronze, iron, iron and clay: Babylon through divided Rome. Metal of the earth. It does not end at the feet - a stone strikes the image, becomes a mountain, and fills the whole earth.',
@@ -116,6 +118,7 @@ export const VISIONS = [
 	},
 	{
 		id: 'daniel-7',
+		href: '/overview/daniel/the-four-beasts',
 		vision: 'Daniel 7',
 		aspect: 'Political',
 		body: 'Four wild beasts - heaven’s view of earthly politics: dominance, war, succession. Lion: Babylon. Bear: Medo-Persia. Leopard: Greece. The fourth, matching no known animal: Rome, still here, wounded, re-emerging, to come up from the bottomless pit as Satan’s last kingdom on earth. The little horn is the papacy.',
@@ -123,6 +126,7 @@ export const VISIONS = [
 	},
 	{
 		id: 'daniel-8',
+		href: '/overview/daniel/ram-goat-and-horn',
 		vision: 'Daniel 8',
 		aspect: 'Religious',
 		body: 'Ram and he-goat: sanctuary animals. The climax is the 2,300 days, and then the sanctuary restored - a better word than “cleansed.” Not Herod’s temple.',
@@ -130,6 +134,7 @@ export const VISIONS = [
 	},
 	{
 		id: 'daniel-11',
+		href: '/overview/daniel/kings-of-north-and-south',
 		vision: 'Daniel 11–12',
 		aspect: 'Demographic',
 		body: 'No symbols. Literal kings, north and south. At the end Michael stands up, and there is a time of trouble such as never was.',
@@ -195,7 +200,7 @@ export const WHY_JUDGED = {
 	eyebrow: 'Why Christ is judged at all',
 	notThis: ['Not His integrity.', 'Not whether His people can be lost.'],
 	charge: 'Does His way of dealing with people work?',
-	body: 'There are other persons in the room. The world still runs on educate, imprison, coerce. The 144,000 are to show that Christ in you produces the best people who have ever lived.',
+	body: 'While the world still runs on educate, imprison, coerce. The 144,000 are to show that Christ in you produces the best people who have ever lived.',
 	timing: 'That has to happen before He comes. When He comes, the righteous are caught up.',
 	transparency: 'God does not need a judgment in order to know. Heaven is not run on what God knows in private; it is run on transparency. If He were the only person involved, Satan would have been gone at the first lie. He was not. That is why there is a judgment, and why we are not in heaven yet.'
 };

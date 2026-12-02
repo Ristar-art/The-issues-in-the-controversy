@@ -50,7 +50,7 @@
 		"jsdom": "^27.3.0",
 		"playwright": "^1.57.0",
 		"storybook": "^10.3.5",
-		"svelte": "^5.0.0",
+		"svelte": "^5.57.2",
 		"svelte-check": "^4.0.0",
 		"typescript": "^5.0.0",
 		"typhonjs-escomplex": "^0.1.0",
@@ -60,8 +60,11 @@
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.1.5",
+		"@threlte/core": "^8.6.1",
+		"@threlte/extras": "^9.22.1",
 		"firebase": "^12.10.0",
 		"firebase-admin": "^13.7.0",
+		"postprocessing": "^6.39.5",
 		"quill": "^2.0.3",
 		"tailwindcss": "^4.1.5",
 		"three": "^0.185.1"

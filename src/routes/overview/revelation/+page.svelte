@@ -1,6 +1,7 @@
 <script>
     import Seo from '$lib/components/Seo.svelte';
     import OverviewNav from '$lib/components/OverviewNav.svelte';
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import { DIVISIONS, DIVISION_WIDTHS, OUTLINE_ITEMS } from '$lib/data/revelation-outline.js';
     import {
         INTRO,
@@ -82,6 +83,21 @@
         io.observe(node);
         return { destroy() { io.disconnect(); } };
     }
+
+    // Extruded side of the "Lord" wordmark, the same construction as
+    // "Heaven" on the landing hero: one real text copy per step, deepest and
+    // darkest first so it paints lowest, in a ramp from dark bronze up to
+    // bright gold. `step` is how many 0.004em steps a copy is pushed
+    // down-right.
+    const DEPTH_FROM = [0x4d, 0x2a, 0x09];
+    const DEPTH_TO = [0xf2, 0xc2, 0x60];
+    const titleDepth = Array.from({ length: 18 }, (_, i) => {
+        const t = i / 17;
+        const hex = DEPTH_FROM.map((from, c) =>
+            Math.round(from + (DEPTH_TO[c] - from) * t).toString(16).padStart(2, '0')
+        ).join('');
+        return { step: 18 - i, color: `#${hex}` };
+    });
 </script>
 
 <Seo
@@ -98,8 +114,21 @@
         <!-- ============================ HEADER ============================ -->
         <section class="doc-rv__head">
             <p class="doc-rv__eyebrow">{INTRO.eyebrow}</p>
-            <h1 class="doc-rv__title">The Day of the<br /><span class="doc-rv__em">Lord</span></h1>
-            <p class="doc-rv__lede">{INTRO.lede}</p>
+            <!-- Title lockup, as "The Endgame of / Heaven" on the landing hero:
+                 "The Day of the" is the tracked gold line, "Lord" the heavy
+                 extruded wordmark. The stacked copies are paint layers only;
+                 the h1's label carries the text. -->
+            <h1 class="doc-rv__title" aria-label="The Day of the Lord">
+                <span class="doc-rv__title-lead" aria-hidden="true">The Day of the</span>
+                <span class="doc-rv__wordmark" aria-hidden="true">
+                    {#each titleDepth as slice (slice.step)}
+                        <span class="doc-rv__wordmark-depth" style="--step:{slice.step}; --c:{slice.color}">Lord</span>
+                    {/each}
+                    <span class="doc-rv__wordmark-gold">Lord</span>
+                    <span class="doc-rv__wordmark-face">Lord</span>
+                </span>
+            </h1>
+            <p class="doc-rv__lede"><LinkedText text={INTRO.lede} /></p>
             <p class="doc-rv__caveat">{INTRO.caveat}</p>
         </section>
 
@@ -112,13 +141,13 @@
                 <div class="doc-rv__verses">
                     {#each DAY_OF_THE_LORD.verses as verse}
                         <blockquote class="doc-rv__quote">
-                            <p>“{verse.quote}”</p>
-                            <cite>{verse.reference}</cite>
+                            <p>“<LinkedText text={verse.quote} />”</p>
+                            <cite><LinkedText text={verse.reference} /></cite>
                         </blockquote>
                     {/each}
                 </div>
 
-                <p class="doc-rv__body">{DAY_OF_THE_LORD.body}</p>
+                <p class="doc-rv__body"><LinkedText text={DAY_OF_THE_LORD.body} /></p>
             </div>
 
             <div class="doc-rv__day-span">
@@ -132,18 +161,18 @@
                     {/each}
                 </ol>
                 <p class="doc-rv__body">
-                    <span class="doc-rv__ref">{DAY_OF_THE_LORD.spanNoteRef}</span>
+                    <span class="doc-rv__ref"><LinkedText text={DAY_OF_THE_LORD.spanNoteRef} /></span>
                     {DAY_OF_THE_LORD.spanNote}
                 </p>
-                <p class="doc-rv__statement">{DAY_OF_THE_LORD.turn}</p>
+                <p class="doc-rv__statement"><LinkedText text={DAY_OF_THE_LORD.turn} /></p>
 
                 <!-- The verse that puts John himself inside that period. -->
                 <div class="doc-rv__john">
                     <blockquote class="doc-rv__quote">
-                        <p>“{DAY_OF_THE_LORD.johnQuote}”</p>
-                        <cite>{DAY_OF_THE_LORD.johnRef}</cite>
+                        <p>“<LinkedText text={DAY_OF_THE_LORD.johnQuote} />”</p>
+                        <cite><LinkedText text={DAY_OF_THE_LORD.johnRef} /></cite>
                     </blockquote>
-                    <p class="doc-rv__body">{DAY_OF_THE_LORD.johnNote}</p>
+                    <p class="doc-rv__body"><LinkedText text={DAY_OF_THE_LORD.johnNote} /></p>
                 </div>
             </div>
         </section>
@@ -164,7 +193,7 @@
                 {/each}
             </ol>
 
-            <p class="doc-rv__statement">{PREMISES_CLOSE}</p>
+            <p class="doc-rv__statement"><LinkedText text={PREMISES_CLOSE} /></p>
         </section>
 
         <!-- ============================= CHART ============================= -->
@@ -270,7 +299,7 @@
                         </span>
                     </p>
                     <h2 class="doc-rv__out-title">{activeItem.label}</h2>
-                    <p class="doc-rv__refs">{activeItem.refs}</p>
+                    <p class="doc-rv__refs"><LinkedText text={activeItem.refs} /></p>
                     <p class="doc-rv__note">{activeItem.note}</p>
 
                     {#if counterpart}
@@ -316,7 +345,7 @@
                     <article class="doc-rv__side" data-division={side.division}>
                         <p class="doc-rv__side-label">{side.label}</p>
                         <h3 class="doc-rv__h3">{side.title}</h3>
-                        <p class="doc-rv__body">{side.body}</p>
+                        <p class="doc-rv__body"><LinkedText text={side.body} /></p>
                     </article>
                 {/each}
             </div>
@@ -331,8 +360,8 @@
 
             <div class="doc-rv__wake-grid">
                 <div class="doc-rv__stack">
-                    <p class="doc-rv__body">{AWAKENING.body}</p>
-                    <p class="doc-rv__body">{AWAKENING.virgins}</p>
+                    <p class="doc-rv__body"><LinkedText text={AWAKENING.body} /></p>
+                    <p class="doc-rv__body"><LinkedText text={AWAKENING.virgins} /></p>
                 </div>
 
                 <div class="doc-rv__stack">
@@ -340,13 +369,13 @@
                          the awakening is made in heaven, not announced here. -->
                     <div class="doc-rv__warning">
                         <p class="doc-rv__warning-title">{AWAKENING.warning.title}</p>
-                        <p class="doc-rv__body">{AWAKENING.warning.body}</p>
+                        <p class="doc-rv__body"><LinkedText text={AWAKENING.warning.body} /></p>
                     </div>
                     <blockquote class="doc-rv__quote doc-rv__quote--loud">
-                        <p>“{AWAKENING.cry.quote}”</p>
-                        <cite>{AWAKENING.cry.reference}</cite>
+                        <p>“<LinkedText text={AWAKENING.cry.quote} />”</p>
+                        <cite><LinkedText text={AWAKENING.cry.reference} /></cite>
                     </blockquote>
-                    <p class="doc-rv__body">{AWAKENING.cry.note}</p>
+                    <p class="doc-rv__body"><LinkedText text={AWAKENING.cry.note} /></p>
                 </div>
             </div>
         </section>
@@ -361,13 +390,13 @@
             <ol class="doc-rv__steps">
                 {#each HARVEST.steps as step}
                     <li>
-                        <span class="doc-rv__ref">{step.reference}</span>
-                        <span class="doc-rv__body doc-rv__body--ink">{step.body}</span>
+                        <span class="doc-rv__ref"><LinkedText text={step.reference} /></span>
+                        <span class="doc-rv__body doc-rv__body--ink"><LinkedText text={step.body} /></span>
                     </li>
                 {/each}
             </ol>
 
-            <p class="doc-rv__body">{HARVEST.pause}</p>
+            <p class="doc-rv__body"><LinkedText text={HARVEST.pause} /></p>
 
             <a class="doc-rv__here" href={HARVEST.here.href}>
                 <span class="doc-rv__here-ref">{HARVEST.here.reference}</span>
@@ -412,7 +441,7 @@
         <section class="doc-rv__close">
             <p class="doc-rv__eyebrow">Reading it</p>
             <h2 class="doc-rv__close-title">God’s day, not a date on a calendar.</h2>
-            <p class="doc-rv__lede">{CLOSING}</p>
+            <p class="doc-rv__lede"><LinkedText text={CLOSING} /></p>
             <div class="doc-rv__actions">
                 <a href="/overview" class="doc-rv__btn">
                     The parallel chart
@@ -430,6 +459,14 @@
 <style>
     .doc-rv {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte and
+           .doc-ov on the Overview page): purple grounds in the dark theme,
+           gold in the light theme below. The page and its switcher read the
+           --doc-* variables throughout, so repointing them here retints all
+           of it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         /* The four divisions keep the reference chart's colour logic, pitched
            to sit on the documentary palette. */
         --dv-introduction: #8c2f2f;
@@ -444,6 +481,20 @@
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
     }
+    /* Light theme: the landing gold, with near-black text so body copy
+       keeps its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-rv {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
     .doc-rv :where(h1, h2, h3) {
         font-family: 'Newsreader', Georgia, serif;
         font-weight: 400;
@@ -452,6 +503,16 @@
         line-height: 1.02;
         margin: 0;
     }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-rv :where(h2, h3) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+    /* Antonio has no italic or light cut: emphasis inside a heading is
+       carried by colour alone. */
+    .doc-rv :where(h2, h3) .doc-rv__em { font-style: normal; font-weight: inherit; }
 
     /* The written study fades up as it arrives; the chart does not move. */
     main > section { transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -483,10 +544,113 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
+    /* ---------- Title lockup ----------
+       Mirrors .eg-title / .eg-endgame / .eg-heaven on the landing hero
+       (src/routes/+page.svelte) - keep the two in step. --eg is the size of
+       the big word; the lead line is sized and tracked off it so the two
+       come out about the same width. "Lord" is a short word, so --eg runs
+       large here. */
     .doc-rv__title {
-        font-size: clamp(2.6rem, 8vw, 6rem);
-        line-height: 0.95;
+        --eg: clamp(4rem, 26vw, 13rem);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(var(--eg) * 0.07);
+        font-size: var(--eg);
+        letter-spacing: 0 !important;
+        line-height: 1 !important;
         margin-bottom: 1.75rem !important;
+    }
+    /* "The Day of the": tracked Cinzel caps, slanted, gold sinking through
+       silver to gunmetal, with a thin bright rim. */
+    .doc-rv__title-lead {
+        font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+        font-weight: 700;
+        font-size: calc(var(--eg) * 0.24);
+        letter-spacing: 0.55em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding-left: 0.2em;
+        transform: skewX(-11deg) scaleY(0.86);
+        transform-origin: left bottom;
+        background: linear-gradient(180deg,
+            #ffd98a 0%, #ffb640 16%, #ee9f38 32%,
+            #d9c3a4 44%, #c4c6cf 54%, #8e9099 66%,
+            #4b4d55 80%, #1d1e23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 0.022em rgba(232, 235, 245, 0.7);
+        filter:
+            drop-shadow(0 1px 0 rgba(10, 10, 14, 0.9))
+            drop-shadow(0 0 10px rgba(249, 184, 69, 0.25));
+    }
+    /* This title sits on the page ground, not on a photo. On the gold light
+       theme the gold-and-silver face would vanish, so the same metal is
+       struck darker there: bronze down to black, with no pale edge. */
+    :global(:root[data-doc-theme='light']) .doc-rv__title-lead {
+        background: linear-gradient(180deg,
+            #8a5410 0%, #6f3f0c 24%, #55402c 44%,
+            #3c3d45 62%, #1d1e23 82%, #0b0b0e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-stroke: 0.014em rgba(30, 20, 6, 0.55);
+        filter: none;
+    }
+    /* "Lord": the Avengers face, extruded gold side, gold rim, violet face.
+       In this font every CAPITAL carries the ring-and-arrow emblem and the
+       lowercase glyphs are plain small caps, so the word stays in its source
+       case - only the L gets the ring. Do not uppercase it. */
+    .doc-rv__wordmark {
+        display: inline-grid;
+        font-family: 'Avengers', 'Anton', 'Impact', 'Haettenschweiler', sans-serif;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0.015em;
+        line-height: 1.05;
+        white-space: nowrap;
+        transform: skewX(-11deg);
+        transform-origin: left bottom;
+        filter:
+            drop-shadow(0 0.04em 0.05em rgba(0, 0, 0, 0.55))
+            drop-shadow(0 0 0.22em rgba(110, 70, 255, 0.45));
+    }
+    /* All layers share one grid cell and stack in DOM order (depth, gold,
+       face). The padding gives the clipped backgrounds room to cover ink
+       the glyphs draw outside the line box; the negative margin takes the
+       layout space back. */
+    .doc-rv__wordmark > span {
+        grid-area: 1 / 1;
+        position: relative;
+        padding: 0.25em 0.32em 0.36em 0.2em;
+        margin: -0.25em -0.2em -0.2em -0.12em;
+    }
+    /* Plain text paints, not filters or text-shadow - see the note on
+       .eg-heaven__depth for why. */
+    .doc-rv__wordmark-depth {
+        color: var(--c);
+        -webkit-text-stroke: 0.05em var(--c);
+        translate: calc(var(--step) * 0.004em) calc(var(--step) * 0.004em);
+    }
+    .doc-rv__wordmark-gold {
+        -webkit-text-stroke: 0.05em transparent;
+        background: linear-gradient(180deg,
+            #fff3ff 0%, #ffecdf 12%, #e57523 30%, #b15311 46%, #7c4314 56%, #db812d 72%, #ffebd2 86%, #d45a23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    .doc-rv__wordmark-face {
+        background:
+            linear-gradient(168deg, rgba(254, 243, 255, 0.6) 0%, rgba(171, 181, 252, 0.25) 36%, transparent 50%),
+            linear-gradient(180deg,
+                #7084fc 0%, #5e68f1 28%, #4453e2 50%, #5c2ba0 66%, #380f85 82%, #48103d 93%, #d8191e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
     }
     .doc-rv__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-rv__lede {
@@ -510,7 +674,7 @@
     /* --------------------------- Study type --------------------------- */
     .doc-rv__h2 {
         font-size: clamp(1.8rem, 4vw, 2.9rem);
-        line-height: 1.08 !important;
+        line-height: 1.16 !important;
         margin-bottom: 1.25rem !important;
     }
     .doc-rv__h3 {

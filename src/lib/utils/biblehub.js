@@ -34,3 +34,36 @@ export function biblehubParts(refs) {
 		return { text, href: biblehubUrl(full) };
 	});
 }
+
+const BOOKS =
+	'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|(?:1|2) Samuel|(?:1|2) Kings|(?:1|2) Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|(?:1|2) Corinthians|Galatians|Ephesians|Philippians|Colossians|(?:1|2) Thessalonians|(?:1|2) Timothy|Titus|Philemon|Hebrews|James|(?:1|2) Peter|(?:1|2|3) John|Jude|Revelation';
+const REF = new RegExp(`\\b(?:${BOOKS}) \\d+(?::\\d+(?:[–-]\\d+)?(?:, ?\\d+(?:[–-]\\d+)?)*)?`, 'g');
+
+/**
+ * Splits running prose into text and scripture citations so each citation can
+ * be linked. Only real book names match, so "Chapters 10" or "The 144" don't.
+ * @param {string} text
+ * @returns {{ text: string, href: string | null }[]}
+ */
+export function linkScripture(text) {
+	/** @type {{ text: string, href: string | null }[]} */
+	const out = [];
+	let last = 0;
+	for (const m of text.matchAll(REF)) {
+		if (m.index < last) continue;
+		if (m.index > last) out.push({ text: text.slice(last, m.index), href: null });
+		out.push({ text: m[0], href: biblehubUrl(m[0]) });
+		last = m.index + m[0].length;
+		// "Daniel 11:1–22; 12:1" - a bare chapter:verse after a ; or · keeps the book.
+		const book = m[0].replace(/\s+\d.*$/, '');
+		const more = /^(\s*[·;]\s*)(\d+:\d+(?:[–-]\d+)?(?:, ?\d+(?:[–-]\d+)?)*)/;
+		let tail;
+		while ((tail = more.exec(text.slice(last)))) {
+			out.push({ text: tail[1], href: null });
+			out.push({ text: tail[2], href: biblehubUrl(`${book} ${tail[2]}`) });
+			last += tail[0].length;
+		}
+	}
+	if (last < text.length) out.push({ text: text.slice(last), href: null });
+	return out;
+}
