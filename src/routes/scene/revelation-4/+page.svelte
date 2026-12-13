@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import ThroneScene from '$lib/components/ThroneScene.svelte';
@@ -19,10 +20,10 @@
     <main>
         <!-- ============================ HEADER ============================ -->
         <section class="doc-sc__head">
-            <p class="doc-sc__eyebrow">Scene · Revelation 4</p>
+            <p class="doc-sc__eyebrow">Scene · <LinkedText text="Revelation 4" /></p>
             <TitleLockup lead="The Throne" word="Room" />
             <p class="doc-sc__lede">
-                Revelation 4 is the one chapter that stops to describe where everything else happens.
+                <LinkedText text="Revelation 4" /> is the one chapter that stops to describe where everything else happens.
                 Before a seal is opened, John is shown the room: a throne, a rainbow round about it, a
                 sea like crystal, seven lamps burning, four living creatures and four and twenty
                 elders enthroned. Every piece below is built from that chapter and labelled with the
@@ -38,12 +39,12 @@
             <div class="doc-sc__panel" aria-live="polite">
                 {#if active}
                     <p class="doc-sc__meta">
-                        <span class="doc-sc__meta-num">{active.num}</span>
+                        <span class="doc-sc__meta-num"><LinkedText text={active.num} /></span>
                         <span class="doc-sc__dot" aria-hidden="true">·</span>
-                        <span class="doc-sc__meta-ref">{active.refs}</span>
+                        <span class="doc-sc__meta-ref"><LinkedText text={active.refs} /></span>
                     </p>
-                    <h2 class="doc-sc__panel-title">{active.label}</h2>
-                    <p class="doc-sc__note">{active.note}</p>
+                    <h2 class="doc-sc__panel-title"><LinkedText text={active.label} /></h2>
+                    <p class="doc-sc__note"><LinkedText text={active.note} /></p>
                 {:else}
                     <p class="doc-sc__note doc-sc__note--lead">
                         Take hold of the scene and turn it. Seven things in the room are marked -
@@ -67,12 +68,12 @@
                         role="presentation"
                     >
                         <dt>
-                            <span class="doc-sc__row-num">{element.num}</span>
-                            {element.label}
+                            <span class="doc-sc__row-num"><LinkedText text={element.num} /></span>
+                            <LinkedText text={element.label} />
                         </dt>
                         <dd>
-                            <p class="doc-sc__row-note">{element.note}</p>
-                            <p class="doc-sc__row-ref">{element.refs}</p>
+                            <p class="doc-sc__row-note"><LinkedText text={element.note} /></p>
+                            <p class="doc-sc__row-ref"><LinkedText text={element.refs} /></p>
                         </dd>
                     </div>
                 {/each}

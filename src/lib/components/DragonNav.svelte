@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import { DRAGON_PARTS } from '$lib/data/the-dragon.js';
 
     /** Which of the three parts is being read — that cell is not a link. */
@@ -17,9 +18,9 @@
     {#each DRAGON_PARTS as part}
         {#if part.id === current}
             <div class="dr-nav__cell dr-nav__cell--current" aria-current="page">
-                <span class="dr-nav__kicker">{part.kicker} · Reading now</span>
-                <span class="dr-nav__title">{part.title}</span>
-                <span class="dr-nav__passage">{part.passage}</span>
+                <span class="dr-nav__kicker"><LinkedText text={part.kicker} /> · Reading now</span>
+                <span class="dr-nav__title"><LinkedText text={part.title} /></span>
+                <span class="dr-nav__passage"><LinkedText text={part.passage} /></span>
             </div>
         {:else}
             <a href={part.href} class="dr-nav__cell">

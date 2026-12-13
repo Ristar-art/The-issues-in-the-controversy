@@ -63,8 +63,7 @@ export const PART_TWO = {
 	reading: [
 		'Most of what goes wrong in this chapter goes wrong before the chapter starts. If the great controversy is not the frame, the beast has to be made into something small enough to fit whatever frame is left - a man, an office, a particular church, a particular century.',
 		'The frame the study works in is the one the book itself sets up. Two governments were put in question in heaven. One of them has now been examined in full. Chapter 12 opened the case against the other, and chapter 13 is the first exhibit: the instrument the dragon uses once he can no longer reach the woman directly.'
-	],
-	note: 'He is candid about the limits of this. The shape he is confident of; the details less so. “I don’t believe by any stretch of the imagination that I have a perfect understanding of anything.” What an outline is good for is spotting the thing that does not fit it.'
+	]
 };
 
 /* ------------------------------------------------------- Who stood, 13:1a */

@@ -39,12 +39,12 @@
                 <span aria-hidden="true">·</span>
                 <a href="/overview/daniel">Daniel</a>
                 <span aria-hidden="true">·</span>
-                <span>Vision {num} / {total}</span>
+                <span>Vision <LinkedText text={num} /> / <LinkedText text={total} /></span>
             </nav>
 
-            <p class="doc-vs__eyebrow">{study.eyebrow}</p>
-            <h1 class="doc-vs__title">{study.title}<br /><span class="doc-vs__em">{study.titleEm}</span></h1>
-            <p class="doc-vs__lede">{study.blurb}</p>
+            <p class="doc-vs__eyebrow"><LinkedText text={study.eyebrow} /></p>
+            <h1 class="doc-vs__title"><LinkedText text={study.title} /><br /><span class="doc-vs__em"><LinkedText text={study.titleEm} /></span></h1>
+            <p class="doc-vs__lede"><LinkedText text={study.blurb} /></p>
         </header>
 
         <!-- ============================== BODY ============================= -->
@@ -56,11 +56,11 @@
                 </div>
                 <div class="doc-vs__meta">
                     <p class="doc-vs__meta-label">Restores</p>
-                    <p class="doc-vs__meta-value">{study.aspect}</p>
+                    <p class="doc-vs__meta-value"><LinkedText text={study.aspect} /></p>
                 </div>
                 <div class="doc-vs__meta">
                     <p class="doc-vs__meta-label">How it ends</p>
-                    <p class="doc-vs__meta-value doc-vs__meta-value--small">{study.ends}</p>
+                    <p class="doc-vs__meta-value doc-vs__meta-value--small"><LinkedText text={study.ends} /></p>
                 </div>
                 <div class="doc-vs__meta">
                     <p class="doc-vs__meta-label">Within</p>
@@ -89,7 +89,7 @@
 
                 {#each study.sections as section}
                     <section class="doc-vs__section" id={anchor(section.heading)}>
-                        <h2 class="doc-vs__heading">{section.heading}</h2>
+                        <h2 class="doc-vs__heading"><LinkedText text={section.heading} /></h2>
                         {#each section.paragraphs as paragraph}
                             <p class="doc-vs__p"><LinkedText text={paragraph} /></p>
                         {/each}
@@ -100,7 +100,7 @@
                             {@const bare = section.verses.filter((verse) => !verse.text)}
                             {#each quoted as verse}
                                 <blockquote class="doc-vs__verse">
-                                    <p>“{verse.text}”</p>
+                                    <p>“<LinkedText text={verse.text} />”</p>
                                     <cite><VerseRefs refs={verse.ref} /></cite>
                                 </blockquote>
                             {/each}
@@ -116,7 +116,7 @@
 
                 <blockquote class="doc-vs__state">
                     <span class="doc-vs__state-k">In one line</span>
-                    <p>{study.pullQuote}</p>
+                    <p><LinkedText text={study.pullQuote} /></p>
                 </blockquote>
 
                 <section class="doc-vs__section">
@@ -134,7 +134,7 @@
                         {#each study.keyVerses as key}
                             <div>
                                 <dt><VerseRefs refs={key.ref} /></dt>
-                                {#if key.text}<dd>“{key.text}”</dd>{/if}
+                                {#if key.text}<dd>“<LinkedText text={key.text} />”</dd>{/if}
                             </div>
                         {/each}
                     </dl>

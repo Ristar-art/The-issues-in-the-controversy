@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import { SEALS_TITLE, CHAIN, REIGN } from '$lib/data/seals.js';
@@ -54,7 +55,7 @@
             />
 
             <div class="doc-sl__hero-text">
-                <p class="doc-sl__eyebrow">Act II · Revelation 6 – 8</p>
+                <p class="doc-sl__eyebrow">Act II · <LinkedText text="Revelation 6" /> – 8</p>
                 <TitleLockup lead="The Seven" word="Seals" photo />
                 <p class="doc-sl__lede">
                     The seven seals, correctly understood, are a record of the state of the church, the
@@ -100,7 +101,7 @@
 
                     <blockquote class="doc-sl__pull">
                         <p>The judgment was set, and the books were opened.</p>
-                        <cite>Daniel 7:10</cite>
+                        <cite><LinkedText text="Daniel 7:10" /></cite>
                     </blockquote>
                 </div>
 
@@ -115,7 +116,7 @@
                     <figcaption>
                         The court in session — the throne, the four living creatures, the seven lamps
                         of fire before it, and the four and twenty elders seated around.
-                        <span>Revelation 4:2–10 · Daniel 7:9–10</span>
+                        <span><LinkedText text="Revelation 4:2–10" /> · <LinkedText text="Daniel 7:9–10" /></span>
                     </figcaption>
                 </figure>
             </div>
@@ -232,10 +233,10 @@
                         <span class="doc-sl__step-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                         <div class="doc-sl__step-text">
                             <h3 class="doc-sl__step-title">
-                                {step.from} <span class="doc-sl__step-to">{step.to}</span>
+                                <LinkedText text={step.from} /> <span class="doc-sl__step-to"><LinkedText text={step.to} /></span>
                             </h3>
-                            <p class="doc-sl__ref">{step.reference}</p>
-                            <p class="doc-sl__body">{step.body}</p>
+                            <p class="doc-sl__ref"><LinkedText text={step.reference} /></p>
+                            <p class="doc-sl__body"><LinkedText text={step.body} /></p>
                         </div>
                     </li>
                 {/each}
@@ -249,13 +250,13 @@
                 After the seventh trumpet there is no other kingdom.
             </h2>
             <p class="doc-sl__lede">
-                {SEALS_TITLE} are one line through a longer prophecy, and it closes on a single
+                <LinkedText text={SEALS_TITLE} /> are one line through a longer prophecy, and it closes on a single
                 throne: the kingdoms of this world become the kingdoms of our Lord and of his
                 Christ, and he shall reign for ever and ever. The studies follow that line from
                 Daniel through Revelation, and the series walks the same ground on film.
             </p>
 
-            <p class="doc-sl__verse">{REIGN.reference}</p>
+            <p class="doc-sl__verse"><LinkedText text={REIGN.reference} /></p>
 
             <div class="doc-sl__actions">
                 <a href="/topics" class="doc-sl__btn">

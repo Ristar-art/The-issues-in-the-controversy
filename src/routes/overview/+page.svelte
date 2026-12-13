@@ -136,7 +136,7 @@
         <section class="doc-ov__gospel" use:reveal>
             <div class="doc-ov__gospel-text">
                 <p class="doc-ov__lede">
-                    Daniel 7 and Revelation do not describe separate prophecies. They explore the same
+                    <LinkedText text="Daniel 7" /> and Revelation do not describe separate prophecies. They explore the same
                     vision four times, each time adding detail that the one before it left out. Read the chart
                     downward and the parallels line up: what Daniel calls the judgment sitting, in Revelation
                     occurs during the fifth seal, when the temple is measured, and during the crisis over worship.
@@ -163,7 +163,7 @@
         <section class="doc-ov__chartwrap">
             <!-- The one instruction the chart needs before it can be read. -->
             <div class="doc-ov__readkey">
-                <p class="doc-ov__eyebrow">{HOW_TO_READ.eyebrow}</p>
+                <p class="doc-ov__eyebrow"><LinkedText text={HOW_TO_READ.eyebrow} /></p>
                 <h2 class="doc-ov__h2">Two kingdoms, <span class="doc-ov__em">one judgment.</span></h2>
                 <p class="doc-ov__lede"><LinkedText text={HOW_TO_READ.lede} /></p>
             </div>
@@ -258,15 +258,15 @@
             <div class="doc-ov__panel" aria-live="polite">
                 {#if activeCell}
                     <p class="doc-ov__panel-meta">
-                        <span class="doc-ov__panel-row">{activeCell.rowLabel}</span>
+                        <span class="doc-ov__panel-row"><LinkedText text={activeCell.rowLabel} /></span>
                         <span class="doc-ov__dot" aria-hidden="true">·</span>
                         <span class="doc-ov__panel-phase" data-phase={activeCell.phase}>
                             {PHASES.find((phase) => phase.id === activeCell?.phase)?.label}
                         </span>
                     </p>
-                    <h2 class="doc-ov__panel-title">{activeCell.label}</h2>
+                    <h2 class="doc-ov__panel-title"><LinkedText text={activeCell.label} /></h2>
                     <p class="doc-ov__panel-refs"><LinkedText text={activeCell.refs} /></p>
-                    <p class="doc-ov__panel-note">{activeCell.note}</p>
+                    <p class="doc-ov__panel-note"><LinkedText text={activeCell.note} /></p>
                     {#if pinned === activeCell.id}
                         <button type="button" class="doc-ov__unpin" onclick={() => (pinned = null)}>
                             Unpin
@@ -275,10 +275,10 @@
                 {:else if activePhaseInfo}
                     <p class="doc-ov__panel-meta">
                         <span class="doc-ov__panel-phase" data-phase={activePhaseInfo.id}>
-                            {activePhaseInfo.label}
+                            <LinkedText text={activePhaseInfo.label} />
                         </span>
                     </p>
-                    <p class="doc-ov__panel-note doc-ov__panel-note--lead">{activePhaseInfo.blurb}</p>
+                    <p class="doc-ov__panel-note doc-ov__panel-note--lead"><LinkedText text={activePhaseInfo.blurb} /></p>
                 {:else}
                     <p class="doc-ov__panel-note doc-ov__panel-note--lead">
                         Four prophecies, one timeline. Take any block and the chart lights every other
@@ -291,8 +291,8 @@
         <!-- ======================= I · THE TEMPLATE ========================= -->
         <section class="doc-ov__sec" id={TEMPLATE.id} use:reveal>
             <header class="doc-ov__sec-head">
-                <p class="doc-ov__eyebrow">{TEMPLATE.numeral} · {TEMPLATE.eyebrow}</p>
-                <h2 class="doc-ov__h2">The template: <span class="doc-ov__em">{TEMPLATE.title}</span></h2>
+                <p class="doc-ov__eyebrow"><LinkedText text={TEMPLATE.numeral} /> · <LinkedText text={TEMPLATE.eyebrow} /></p>
+                <h2 class="doc-ov__h2">The template: <span class="doc-ov__em"><LinkedText text={TEMPLATE.title} /></span></h2>
                 <p class="doc-ov__lede"><LinkedText text={TEMPLATE.intro} /></p>
             </header>
 
@@ -300,9 +300,9 @@
                 {#each TEMPLATE.beasts as item, i}
                     <li class="doc-ov__beast" class:is-last={i === TEMPLATE.beasts.length - 1}>
                         <span class="doc-ov__num">{String(i + 1).padStart(2, '0')}</span>
-                        <span class="doc-ov__beast-name">{item.beast}</span>
-                        <span class="doc-ov__beast-empire">{item.empire}</span>
-                        <span class="doc-ov__beast-state">{item.state}</span>
+                        <span class="doc-ov__beast-name"><LinkedText text={item.beast} /></span>
+                        <span class="doc-ov__beast-empire"><LinkedText text={item.empire} /></span>
+                        <span class="doc-ov__beast-state"><LinkedText text={item.state} /></span>
                     </li>
                 {/each}
             </ol>
@@ -311,11 +311,11 @@
                 <div class="doc-ov__stack">
                     <p class="doc-ov__body">
                         <span class="doc-ov__ref"><LinkedText text={TEMPLATE.bodyRef} /></span>
-                        {TEMPLATE.body}
+                        <LinkedText text={TEMPLATE.body} />
                     </p>
                     <p class="doc-ov__body">
                         <span class="doc-ov__ref"><LinkedText text={TEMPLATE.courtRef} /></span>
-                        {TEMPLATE.court}
+                        <LinkedText text={TEMPLATE.court} />
                     </p>
                     <ol class="doc-ov__verdicts">
                         {#each TEMPLATE.verdicts as verdict, i}
@@ -332,7 +332,7 @@
                     <!-- The blank is the whole reason the chart exists: what
                          Daniel skips, Revelation fills. -->
                     <div class="doc-ov__blank">
-                        <p class="doc-ov__blank-title">{TEMPLATE.blank.title}</p>
+                        <p class="doc-ov__blank-title"><LinkedText text={TEMPLATE.blank.title} /></p>
                         <p class="doc-ov__body"><LinkedText text={TEMPLATE.blank.body} /></p>
                     </div>
                     <p class="doc-ov__statement"><LinkedText text={TEMPLATE.five} /></p>
@@ -343,8 +343,8 @@
         <!-- ==================== II · CHRIST'S KINGDOM ======================= -->
         <section class="doc-ov__sec doc-ov__sec--alt" id={CHRISTS_KINGDOM.id} use:reveal>
             <header class="doc-ov__sec-head">
-                <p class="doc-ov__eyebrow">{CHRISTS_KINGDOM.numeral} · {CHRISTS_KINGDOM.eyebrow}</p>
-                <h2 class="doc-ov__h2">Christ’s kingdom,<br /><span class="doc-ov__em">{CHRISTS_KINGDOM.title}</span></h2>
+                <p class="doc-ov__eyebrow"><LinkedText text={CHRISTS_KINGDOM.numeral} /> · <LinkedText text={CHRISTS_KINGDOM.eyebrow} /></p>
+                <h2 class="doc-ov__h2">Christ’s kingdom,<br /><span class="doc-ov__em"><LinkedText text={CHRISTS_KINGDOM.title} /></span></h2>
                 <p class="doc-ov__lede"><LinkedText text={CHRISTS_KINGDOM.lede} /></p>
             </header>
 
@@ -353,8 +353,8 @@
                 <ol class="doc-ov__horses">
                     {#each CHRISTS_KINGDOM.horses as horse}
                         <li>
-                            <span class="doc-ov__num">{horse.seal}</span>
-                            <h3 class="doc-ov__horse-name">{horse.horse}</h3>
+                            <span class="doc-ov__num"><LinkedText text={horse.seal} /></span>
+                            <h3 class="doc-ov__horse-name"><LinkedText text={horse.horse} /></h3>
                             <p class="doc-ov__body"><LinkedText text={horse.body} /></p>
                         </li>
                     {/each}
@@ -363,8 +363,8 @@
             </div>
 
             <div class="doc-ov__phaseblock" data-phase="judgment">
-                <p class="doc-ov__phaselabel">{CHRISTS_KINGDOM.seal5.label}</p>
-                <h3 class="doc-ov__h3">{CHRISTS_KINGDOM.seal5.title}</h3>
+                <p class="doc-ov__phaselabel"><LinkedText text={CHRISTS_KINGDOM.seal5.label} /></p>
+                <h3 class="doc-ov__h3"><LinkedText text={CHRISTS_KINGDOM.seal5.title} /></h3>
                 <div class="doc-ov__split">
                     <div class="doc-ov__stack">
                         <p class="doc-ov__body"><LinkedText text={CHRISTS_KINGDOM.seal5.body} /></p>
@@ -372,18 +372,18 @@
                     </div>
                     <div class="doc-ov__stack">
                         <p class="doc-ov__body"><LinkedText text={CHRISTS_KINGDOM.seal5.rest} /></p>
-                        <p class="doc-ov__marker">{CHRISTS_KINGDOM.seal5.marker}</p>
+                        <p class="doc-ov__marker"><LinkedText text={CHRISTS_KINGDOM.seal5.marker} /></p>
                     </div>
                 </div>
 
                 <div class="doc-ov__sealed">
-                    <h3 class="doc-ov__h3">{CHRISTS_KINGDOM.sealed.title}</h3>
+                    <h3 class="doc-ov__h3"><LinkedText text={CHRISTS_KINGDOM.sealed.title} /></h3>
                     <p class="doc-ov__body"><LinkedText text={CHRISTS_KINGDOM.sealed.why} /></p>
                     <ol class="doc-ov__points">
                         {#each CHRISTS_KINGDOM.sealed.points as point, i}
                             <li>
                                 <span class="doc-ov__num">{String(i + 1).padStart(2, '0')}</span>
-                                <h4 class="doc-ov__point-title">{point.title}</h4>
+                                <h4 class="doc-ov__point-title"><LinkedText text={point.title} /></h4>
                                 <p class="doc-ov__body"><LinkedText text={point.body} /></p>
                             </li>
                         {/each}
@@ -392,13 +392,13 @@
             </div>
 
             <div class="doc-ov__phaseblock" data-phase="cosmic">
-                <p class="doc-ov__phaselabel">{CHRISTS_KINGDOM.future.label}</p>
-                <h3 class="doc-ov__h3">{CHRISTS_KINGDOM.future.title}</h3>
+                <p class="doc-ov__phaselabel"><LinkedText text={CHRISTS_KINGDOM.future.label} /></p>
+                <h3 class="doc-ov__h3"><LinkedText text={CHRISTS_KINGDOM.future.title} /></h3>
                 <dl class="doc-ov__seals">
                     {#each CHRISTS_KINGDOM.future.items as item}
                         <div>
-                            <dt>{item.name}</dt>
-                            <dd>{item.body}</dd>
+                            <dt><LinkedText text={item.name} /></dt>
+                            <dd><LinkedText text={item.body} /></dd>
                         </div>
                     {/each}
                 </dl>
@@ -413,15 +413,15 @@
         <!-- ===================== III · THE BEAST'S KINGDOM ================== -->
         <section class="doc-ov__sec" id={BEASTS_KINGDOM.id} use:reveal>
             <header class="doc-ov__sec-head">
-                <p class="doc-ov__eyebrow">{BEASTS_KINGDOM.numeral} · {BEASTS_KINGDOM.eyebrow}</p>
-                <h2 class="doc-ov__h2">The beast’s kingdom,<br /><span class="doc-ov__em">{BEASTS_KINGDOM.title}</span></h2>
+                <p class="doc-ov__eyebrow"><LinkedText text={BEASTS_KINGDOM.numeral} /> · <LinkedText text={BEASTS_KINGDOM.eyebrow} /></p>
+                <h2 class="doc-ov__h2">The beast’s kingdom,<br /><span class="doc-ov__em"><LinkedText text={BEASTS_KINGDOM.title} /></span></h2>
                 <p class="doc-ov__lede"><LinkedText text={BEASTS_KINGDOM.lede} /></p>
             </header>
 
             <ol class="doc-ov__movements">
                 {#each BEASTS_KINGDOM.movements as movement}
                     <li class="doc-ov__movement" data-phase={movement.phase}>
-                        <span class="doc-ov__movement-label">{movement.label}</span>
+                        <span class="doc-ov__movement-label"><LinkedText text={movement.label} /></span>
                         <p class="doc-ov__ref"><LinkedText text={movement.refs} /></p>
                         <p class="doc-ov__body"><LinkedText text={movement.body} /></p>
                     </li>
@@ -440,9 +440,9 @@
                 <thead>
                     <tr>
                         <th scope="col">Moment</th>
-                        <th scope="col">Daniel 7</th>
-                        <th scope="col">Christ’s kingdom · Rev 5–11</th>
-                        <th scope="col">Beast’s kingdom · Rev 12–19</th>
+                        <th scope="col"><LinkedText text="Daniel 7" /></th>
+                        <th scope="col">Christ’s kingdom · <LinkedText text="Rev 5" />–11</th>
+                        <th scope="col">Beast’s kingdom · <LinkedText text="Rev 12" />–19</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -450,11 +450,11 @@
                         <tr data-phase={row.phase}>
                             <th scope="row">
                                 <span class="doc-ov__swatch" data-phase={row.phase} aria-hidden="true"></span>
-                                {row.label}
+                                <LinkedText text={row.label} />
                             </th>
-                            <td data-label="Daniel 7" class:is-blank={row.danielBlank}>{row.daniel}</td>
-                            <td data-label="Christ’s kingdom · Rev 5–11">{row.christ}</td>
-                            <td data-label="Beast’s kingdom · Rev 12–19">{row.beast}</td>
+                            <td data-label="Daniel 7" class:is-blank={row.danielBlank}><LinkedText text={row.daniel} /></td>
+                            <td data-label="Christ’s kingdom · Rev 5–11"><LinkedText text={row.christ} /></td>
+                            <td data-label="Beast’s kingdom · Rev 12–19"><LinkedText text={row.beast} /></td>
                         </tr>
                     {/each}
                 </tbody>
@@ -479,7 +479,7 @@
                     <li>
                         <span class="doc-ov__num">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-ov__note-title">{note.title}</h3>
+                            <h3 class="doc-ov__note-title"><LinkedText text={note.title} /></h3>
                             <p class="doc-ov__body"><LinkedText text={note.body} /></p>
                         </div>
                     </li>

@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
@@ -39,26 +40,26 @@
             />
 
             <div class="doc-sd__hero-text">
-                <p class="doc-sd__eyebrow">Revelation 12 · The other kingdom goes on trial</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 12" /> · The other kingdom goes on trial</p>
                 <TitleLockup lead="The Woman and the" word="Dragon" photo />
-                <p class="doc-sd__lede">{SUBTITLE}</p>
+                <p class="doc-sd__lede"><LinkedText text={SUBTITLE} /></p>
             </div>
         </section>
 
         <!-- ============================== PART TWO ============================== -->
         <section class="doc-sd__band doc-sd__band--alt" id="where-the-book-turns" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 4 - 12</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 4" /> - 12</p>
                 <h2 class="doc-sd__h2">One case has just closed. This is the other one opening.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{PART_TWO.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={PART_TWO.lede} /></p>
 
                 <dl class="doc-sd__keys doc-sd__keys--pair">
                     {#each PART_TWO.items as item}
                         <div class="doc-sd__key">
-                            <dt>{item.term}</dt>
+                            <dt><LinkedText text={item.term} /></dt>
                             <dd>
-                                {item.meaning}
-                                <span class="doc-sd__key-refs">{item.refs}</span>
+                                <LinkedText text={item.meaning} />
+                                <span class="doc-sd__key-refs"><LinkedText text={item.refs} /></span>
                             </dd>
                         </div>
                     {/each}
@@ -66,11 +67,11 @@
 
                 <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
                     {#each PART_TWO.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
 
-                <p class="doc-sd__note">{PART_TWO.note}</p>
+                <p class="doc-sd__note"><LinkedText text={PART_TWO.note} /></p>
             </div>
         </section>
 
@@ -105,23 +106,23 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow">What the judgment is settling</p>
                 <h2 class="doc-sd__h2">One judgment. Three findings.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{THREE_ISSUES.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THREE_ISSUES.lede} /></p>
 
                 <ol class="doc-sd__reasons doc-sd__reasons--3">
                     {#each THREE_ISSUES.points as point, i}
                         <li class="doc-sd__reason">
                             <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                            <p class="doc-sd__body">{point}</p>
+                            <p class="doc-sd__body"><LinkedText text={point} /></p>
                         </li>
                     {/each}
                 </ol>
 
                 <div class="doc-sd__turn">
                     <blockquote class="doc-sd__pull doc-sd__pull--quiet">
-                        {THREE_ISSUES.quote}
-                        <cite>{THREE_ISSUES.refs}</cite>
+                        <LinkedText text={THREE_ISSUES.quote} />
+                        <cite><LinkedText text={THREE_ISSUES.refs} /></cite>
                     </blockquote>
-                    <p class="doc-sd__body">{THREE_ISSUES.note}</p>
+                    <p class="doc-sd__body"><LinkedText text={THREE_ISSUES.note} /></p>
                 </div>
             </div>
         </section>
@@ -135,11 +136,11 @@
                 <ol class="doc-sd__track">
                     {#each TIMELINE as stop}
                         <li class="doc-sd__stop" class:doc-sd__stop--here={stop.here}>
-                            <span class="doc-sd__stop-era">{stop.era}</span>
-                            <h3 class="doc-sd__stop-title">{stop.title}</h3>
-                            <p class="doc-sd__stop-note">{stop.note}</p>
+                            <span class="doc-sd__stop-era"><LinkedText text={stop.era} /></span>
+                            <h3 class="doc-sd__stop-title"><LinkedText text={stop.title} /></h3>
+                            <p class="doc-sd__stop-note"><LinkedText text={stop.note} /></p>
                             {#if stop.here}
-                                <p class="doc-sd__flag">{stop.here}</p>
+                                <p class="doc-sd__flag"><LinkedText text={stop.here} /></p>
                             {/if}
                         </li>
                     {/each}
@@ -151,7 +152,7 @@
         <section class="doc-sd__close" id="what-the-chapter-is-for" use:reveal>
             <p class="doc-sd__eyebrow">What the chapter is for</p>
             <h2 class="doc-sd__close-title">An opening statement, and a record already entered.</h2>
-            <p class="doc-sd__lede">{VERDICT.lede}</p>
+            <p class="doc-sd__lede"><LinkedText text={VERDICT.lede} /></p>
 
             <div class="doc-sd__actions">
                 <a href={DRAGON_PARTS[0].href} class="doc-sd__btn">

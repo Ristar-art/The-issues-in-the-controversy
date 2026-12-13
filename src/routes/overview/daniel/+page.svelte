@@ -130,7 +130,7 @@
     <main>
         <!-- ============================ HEADER ============================ -->
         <section class="doc-dn__head">
-            <p class="doc-dn__eyebrow">{INTRO.eyebrow}</p>
+            <p class="doc-dn__eyebrow"><LinkedText text={INTRO.eyebrow} /></p>
             <!-- Title lockup, as "The Endgame of / Heaven" on the landing hero:
                  "The Restoration of the" is the tracked gold line, "Kingdom"
                  the heavy extruded wordmark. The stacked copies are paint
@@ -151,7 +151,7 @@
         <!-- ======================== WHY DANIEL MATTERS ===================== -->
         <section class="doc-dn__why" use:reveal>
             <div class="doc-dn__stack">
-                <p class="doc-dn__eyebrow">{WHY_DANIEL.eyebrow}</p>
+                <p class="doc-dn__eyebrow"><LinkedText text={WHY_DANIEL.eyebrow} /></p>
                 <blockquote class="doc-dn__quote">
                     <p>“<LinkedText text={WHY_DANIEL.quote} />”</p>
                     <cite><LinkedText text={WHY_DANIEL.reference} /></cite>
@@ -164,8 +164,8 @@
             <dl class="doc-dn__halves">
                 {#each WHY_DANIEL.halves as half}
                     <div>
-                        <dt>{half.label}</dt>
-                        <dd>{half.chapters}</dd>
+                        <dt><LinkedText text={half.label} /></dt>
+                        <dd><LinkedText text={half.chapters} /></dd>
                     </div>
                 {/each}
             </dl>
@@ -174,7 +174,7 @@
         <!-- ========================== JUDAH AS A TYPE ====================== -->
         <section class="doc-dn__judah" use:reveal>
             <div class="doc-dn__sec-head">
-                <p class="doc-dn__eyebrow">{JUDAH.eyebrow}</p>
+                <p class="doc-dn__eyebrow"><LinkedText text={JUDAH.eyebrow} /></p>
                 <h2 class="doc-dn__h2">
                     What happened to the Jews<br /><span class="doc-dn__em">illustrates what happens to the church.</span>
                 </h2>
@@ -185,7 +185,7 @@
                 <div class="doc-dn__stack">
                     <p class="doc-dn__body">
                         <span class="doc-dn__ref"><LinkedText text={JUDAH.fall.reference} /></span>
-                        {JUDAH.fall.body}
+                        <LinkedText text={JUDAH.fall.body} />
                     </p>
                     <p class="doc-dn__body doc-dn__body--ink"><LinkedText text={JUDAH.spiritual} /></p>
                 </div>
@@ -208,12 +208,12 @@
             <ol class="doc-dn__marklist">
                 {#each MARKS as mark}
                     <li class="doc-dn__mark">
-                        <span class="doc-dn__num">{mark.num}</span>
-                        <h3 class="doc-dn__h3">{mark.name}</h3>
+                        <span class="doc-dn__num"><LinkedText text={mark.num} /></span>
+                        <h3 class="doc-dn__h3"><LinkedText text={mark.name} /></h3>
                         <p class="doc-dn__body"><LinkedText text={mark.what} /></p>
                         <p class="doc-dn__lost">
                             <span class="doc-dn__lost-label">Now</span>
-                            {mark.now}
+                            <LinkedText text={mark.now} />
                         </p>
                     </li>
                 {/each}
@@ -228,8 +228,8 @@
                 <p class="doc-dn__eyebrow">Four prophecies, four restorations</p>
                 <h2 class="doc-dn__h2">One march of empires, <span class="doc-dn__em">seen four times.</span></h2>
                 <p class="doc-dn__lede">
-                    Daniel 2 gives the whole of it in a single figure; Daniel 7 gives it again in
-                    beasts; Daniel 8 and Daniel 11 each begin one kingdom later and go further into
+                    <LinkedText text="Daniel 2" /> gives the whole of it in a single figure; <LinkedText text="Daniel 7" /> gives it again in
+                    beasts; <LinkedText text="Daniel 8" /> and <LinkedText text="Daniel 11" /> each begin one kingdom later and go further into
                     detail. Read across a row and you are looking at one empire seen four times over.
                 </p>
             </div>
@@ -362,27 +362,27 @@
             <div class="doc-dn__panel" aria-live="polite">
                 {#if activeCell}
                     <p class="doc-dn__meta">
-                        <span class="doc-dn__meta-row">{activeCell.empire}</span>
+                        <span class="doc-dn__meta-row"><LinkedText text={activeCell.empire} /></span>
                         <span class="doc-dn__dot" aria-hidden="true">·</span>
                         <span class="doc-dn__meta-col">
                             {VISION_COLUMNS.find((column) => column.id === activeCell?.columnId)?.label}
                         </span>
                     </p>
-                    <h2 class="doc-dn__panel-title">{activeCell.caption}</h2>
+                    <h2 class="doc-dn__panel-title"><LinkedText text={activeCell.caption} /></h2>
                     <p class="doc-dn__refs"><LinkedText text={activeCell.refs} /></p>
-                    <p class="doc-dn__note">{activeCell.note}</p>
+                    <p class="doc-dn__note"><LinkedText text={activeCell.note} /></p>
                     {#if pinned === activeCell.id}
                         <button type="button" class="doc-dn__unpin" onclick={() => (pinned = null)}>Unpin</button>
                     {/if}
                 {:else if activeRowInfo}
                     <p class="doc-dn__meta">
-                        <span class="doc-dn__meta-row">{activeRowInfo.empire}</span>
+                        <span class="doc-dn__meta-row"><LinkedText text={activeRowInfo.empire} /></span>
                         <span class="doc-dn__dot" aria-hidden="true">·</span>
-                        <span class="doc-dn__meta-col">{activeRowInfo.era}</span>
+                        <span class="doc-dn__meta-col"><LinkedText text={activeRowInfo.era} /></span>
                     </p>
-                    <h2 class="doc-dn__panel-title">{rowTitle}</h2>
+                    <h2 class="doc-dn__panel-title"><LinkedText text={rowTitle} /></h2>
                     <p class="doc-dn__refs"><LinkedText text={activeRowInfo.statue.refs} /></p>
-                    <p class="doc-dn__note">{activeRowInfo.statue.note}</p>
+                    <p class="doc-dn__note"><LinkedText text={activeRowInfo.statue.note} /></p>
                     <p class="doc-dn__seenin">
                         <span class="doc-dn__seenin-label">Seen in</span>
                         <span>{rowVisions.join(' · ')}</span>
@@ -391,8 +391,8 @@
                         <button type="button" class="doc-dn__unpin" onclick={() => (pinnedRow = null)}>Unpin</button>
                     {/if}
                 {:else if activeColumnInfo}
-                    <p class="doc-dn__meta"><span class="doc-dn__meta-col">{activeColumnInfo.label}</span></p>
-                    <h2 class="doc-dn__panel-title">{activeColumnInfo.sub}</h2>
+                    <p class="doc-dn__meta"><span class="doc-dn__meta-col"><LinkedText text={activeColumnInfo.label} /></span></p>
+                    <h2 class="doc-dn__panel-title"><LinkedText text={activeColumnInfo.sub} /></h2>
                     {#if activeColumnInfo.refs}
                         <p class="doc-dn__refs"><LinkedText text={activeColumnInfo.refs} /></p>
                     {/if}
@@ -429,13 +429,13 @@
                 {#each VISIONS as vision}
                     <li class="doc-dn__vision">
                         <div class="doc-dn__vision-head">
-                            <span class="doc-dn__num">{vision.vision}</span>
-                            <h3 class="doc-dn__h3">{vision.aspect}</h3>
+                            <span class="doc-dn__num"><LinkedText text={vision.vision} /></span>
+                            <h3 class="doc-dn__h3"><LinkedText text={vision.aspect} /></h3>
                         </div>
                         <p class="doc-dn__body"><LinkedText text={vision.body} /></p>
                         <p class="doc-dn__ends">
                             <span class="doc-dn__ends-label">How it ends</span>
-                            {vision.ends}
+                            <LinkedText text={vision.ends} />
                         </p>
                         <!-- Each card is the doorway into that vision's own study. -->
                         <a class="doc-dn__vision-link" href={vision.href}>
@@ -452,18 +452,18 @@
         <!-- ===================== DANIEL 7 IS THE KEY ======================= -->
         <section class="doc-dn__key" use:reveal>
             <div class="doc-dn__sec-head">
-                <p class="doc-dn__eyebrow">Daniel 7 is the key to Revelation</p>
+                <p class="doc-dn__eyebrow"><LinkedText text="Daniel 7" /> is the key to Revelation</p>
                 <h2 class="doc-dn__h2">Revelation is that judgment, <span class="doc-dn__em">opened at length.</span></h2>
             </div>
 
             <div class="doc-dn__split">
                 <div class="doc-dn__stack">
-                    <p class="doc-dn__label">The order in Daniel 7</p>
+                    <p class="doc-dn__label">The order in <LinkedText text="Daniel 7" /></p>
                     <ol class="doc-dn__order">
                         {#each KEY_ORDER as step, i}
                             <li>
                                 <span class="doc-dn__num">{String(i + 1).padStart(2, '0')}</span>
-                                <span>{step}</span>
+                                <span><LinkedText text={step} /></span>
                             </li>
                         {/each}
                     </ol>
@@ -480,7 +480,7 @@
                 <ol class="doc-dn__points">
                     {#each KEY_POINTS as point}
                         <li>
-                            <h3 class="doc-dn__point-title">{point.title}</h3>
+                            <h3 class="doc-dn__point-title"><LinkedText text={point.title} /></h3>
                             <p class="doc-dn__body"><LinkedText text={point.body} /></p>
                         </li>
                     {/each}
@@ -504,7 +504,7 @@
             <div class="doc-dn__examplelist">
                 {#each EXAMPLES as example}
                     <article class="doc-dn__example">
-                        <h3 class="doc-dn__h3">{example.name}</h3>
+                        <h3 class="doc-dn__h3"><LinkedText text={example.name} /></h3>
                         <blockquote class="doc-dn__quote">
                             <p>“<LinkedText text={example.quote} />”</p>
                             <cite><LinkedText text={example.reference} /></cite>
@@ -518,7 +518,7 @@
         <!-- ====================== WHY CHRIST IS JUDGED ===================== -->
         <section class="doc-dn__trial" use:reveal>
             <div class="doc-dn__sec-head">
-                <p class="doc-dn__eyebrow">{WHY_JUDGED.eyebrow}</p>
+                <p class="doc-dn__eyebrow"><LinkedText text={WHY_JUDGED.eyebrow} /></p>
                 <h2 class="doc-dn__h2">The charge is not what most readers <span class="doc-dn__em">assume.</span></h2>
             </div>
 
@@ -526,10 +526,10 @@
                 <div class="doc-dn__stack">
                     <ul class="doc-dn__notthis">
                         {#each WHY_JUDGED.notThis as line}
-                            <li>{line}</li>
+                            <li><LinkedText text={line} /></li>
                         {/each}
                     </ul>
-                    <p class="doc-dn__charge">{WHY_JUDGED.charge}</p>
+                    <p class="doc-dn__charge"><LinkedText text={WHY_JUDGED.charge} /></p>
                 </div>
 
                 <div class="doc-dn__stack">

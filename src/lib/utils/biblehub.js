@@ -10,7 +10,8 @@
 export function biblehubUrl(reference) {
 	const match = reference.trim().match(/^((?:[1-3]\s)?[A-Za-z ]+?)\s+(\d+)(?::(\d+))?/);
 	if (!match) return null;
-	const [, book, chapter, verse] = match;
+	const [, rawBook, chapter, verse] = match;
+	const book = rawBook === 'Rev' ? 'Revelation' : rawBook;
 	const slug = book.toLowerCase().replace(/\s+/g, '_');
 	return verse
 		? `https://biblehub.com/${slug}/${chapter}-${verse}.htm`
@@ -36,7 +37,7 @@ export function biblehubParts(refs) {
 }
 
 const BOOKS =
-	'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|(?:1|2) Samuel|(?:1|2) Kings|(?:1|2) Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|(?:1|2) Corinthians|Galatians|Ephesians|Philippians|Colossians|(?:1|2) Thessalonians|(?:1|2) Timothy|Titus|Philemon|Hebrews|James|(?:1|2) Peter|(?:1|2|3) John|Jude|Revelation';
+	'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|(?:1|2) Samuel|(?:1|2) Kings|(?:1|2) Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|(?:1|2) Corinthians|Galatians|Ephesians|Philippians|Colossians|(?:1|2) Thessalonians|(?:1|2) Timothy|Titus|Philemon|Hebrews|James|(?:1|2) Peter|(?:1|2|3) John|Jude|Revelation|Rev';
 const REF = new RegExp(`\\b(?:${BOOKS}) \\d+(?::\\d+(?:[–-]\\d+)?(?:, ?\\d+(?:[–-]\\d+)?)*)?`, 'g');
 
 /**

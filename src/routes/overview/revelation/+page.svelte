@@ -113,7 +113,7 @@
     <main>
         <!-- ============================ HEADER ============================ -->
         <section class="doc-rv__head">
-            <p class="doc-rv__eyebrow">{INTRO.eyebrow}</p>
+            <p class="doc-rv__eyebrow"><LinkedText text={INTRO.eyebrow} /></p>
             <!-- Title lockup, as "The Endgame of / Heaven" on the landing hero:
                  "The Day of the" is the tracked gold line, "Lord" the heavy
                  extruded wordmark. The stacked copies are paint layers only;
@@ -129,13 +129,13 @@
                 </span>
             </h1>
             <p class="doc-rv__lede"><LinkedText text={INTRO.lede} /></p>
-            <p class="doc-rv__caveat">{INTRO.caveat}</p>
+            <p class="doc-rv__caveat"><LinkedText text={INTRO.caveat} /></p>
         </section>
 
         <!-- ====================== PREMISE 01 · THE DAY ====================== -->
         <section class="doc-rv__day" use:reveal>
             <div class="doc-rv__day-text">
-                <p class="doc-rv__eyebrow">{DAY_OF_THE_LORD.eyebrow}</p>
+                <p class="doc-rv__eyebrow"><LinkedText text={DAY_OF_THE_LORD.eyebrow} /></p>
                 <h2 class="doc-rv__h2">Revelation is <span class="doc-rv__em">the day of the Lord.</span></h2>
 
                 <div class="doc-rv__verses">
@@ -156,13 +156,13 @@
                     {#each DAY_OF_THE_LORD.span as step, i}
                         <li>
                             <span class="doc-rv__num">{String(i + 1).padStart(2, '0')}</span>
-                            <span>{step}</span>
+                            <span><LinkedText text={step} /></span>
                         </li>
                     {/each}
                 </ol>
                 <p class="doc-rv__body">
                     <span class="doc-rv__ref"><LinkedText text={DAY_OF_THE_LORD.spanNoteRef} /></span>
-                    {DAY_OF_THE_LORD.spanNote}
+                    <LinkedText text={DAY_OF_THE_LORD.spanNote} />
                 </p>
                 <p class="doc-rv__statement"><LinkedText text={DAY_OF_THE_LORD.turn} /></p>
 
@@ -188,7 +188,7 @@
                 {#each PREMISES as premise}
                     <li>
                         <span class="doc-rv__num">{String(premise.num).padStart(2, '0')}</span>
-                        <span class="doc-rv__premise-text">{premise.body}</span>
+                        <span class="doc-rv__premise-text"><LinkedText text={premise.body} /></span>
                     </li>
                 {/each}
             </ol>
@@ -222,7 +222,7 @@
                         {#each DIVISIONS as division}
                             <div class="doc-rv__chips" data-division={division.id} data-state={divisionState(division.id)}>
                                 {#each division.chapters as chapter}
-                                    <span class="doc-rv__chip" data-division={division.id}>{chapter}</span>
+                                    <span class="doc-rv__chip" data-division={division.id}><LinkedText text={chapter} /></span>
                                 {/each}
                             </div>
                         {/each}
@@ -240,7 +240,7 @@
                                 onmouseleave={() => (hoveredDivision = null)}
                             >
                                 {#if division.title}
-                                    <h2 class="doc-rv__panel-title">{division.title}</h2>
+                                    <h2 class="doc-rv__panel-title"><LinkedText text={division.title} /></h2>
                                 {/if}
 
                                 <ol class="doc-rv__list">
@@ -295,18 +295,18 @@
                 {#if activeItem}
                     <p class="doc-rv__meta">
                         <span class="doc-rv__meta-div" data-division={activeItem.divisionId}>
-                            Division {activeItem.divisionNum} · {activeItem.range}
+                            Division <LinkedText text={activeItem.divisionNum} /> · <LinkedText text={activeItem.range} />
                         </span>
                     </p>
-                    <h2 class="doc-rv__out-title">{activeItem.label}</h2>
+                    <h2 class="doc-rv__out-title"><LinkedText text={activeItem.label} /></h2>
                     <p class="doc-rv__refs"><LinkedText text={activeItem.refs} /></p>
-                    <p class="doc-rv__note">{activeItem.note}</p>
+                    <p class="doc-rv__note"><LinkedText text={activeItem.note} /></p>
 
                     {#if counterpart}
                         <p class="doc-rv__counter">
                             <span class="doc-rv__counter-label">Its counterpart</span>
                             <span class="doc-rv__counter-text">
-                                {counterpart.label} - {counterpart.refs}
+                                <LinkedText text={counterpart.label} /> - <LinkedText text={counterpart.refs} />
                             </span>
                         </p>
                     {/if}
@@ -317,13 +317,13 @@
                 {:else if activeDivisionInfo}
                     <p class="doc-rv__meta">
                         <span class="doc-rv__meta-div" data-division={activeDivisionInfo.id}>
-                            Division {activeDivisionInfo.num} · {activeDivisionInfo.range}
+                            Division <LinkedText text={activeDivisionInfo.num} /> · <LinkedText text={activeDivisionInfo.range} />
                         </span>
                     </p>
                     {#if activeDivisionInfo.title}
-                        <h2 class="doc-rv__out-title">{activeDivisionInfo.title}</h2>
+                        <h2 class="doc-rv__out-title"><LinkedText text={activeDivisionInfo.title} /></h2>
                     {/if}
-                    <p class="doc-rv__note doc-rv__note--lead">{activeDivisionInfo.blurb}</p>
+                    <p class="doc-rv__note doc-rv__note--lead"><LinkedText text={activeDivisionInfo.blurb} /></p>
                 {:else}
                     <p class="doc-rv__note doc-rv__note--lead">
                         Two kingdoms, one trial apiece. Take any step in either and the chart shows
@@ -343,8 +343,8 @@
             <div class="doc-rv__sides">
                 {#each STORY as side}
                     <article class="doc-rv__side" data-division={side.division}>
-                        <p class="doc-rv__side-label">{side.label}</p>
-                        <h3 class="doc-rv__h3">{side.title}</h3>
+                        <p class="doc-rv__side-label"><LinkedText text={side.label} /></p>
+                        <h3 class="doc-rv__h3"><LinkedText text={side.title} /></h3>
                         <p class="doc-rv__body"><LinkedText text={side.body} /></p>
                     </article>
                 {/each}
@@ -354,7 +354,7 @@
         <!-- ========================= THE MIDNIGHT CRY ======================= -->
         <section class="doc-rv__wake" use:reveal>
             <div class="doc-rv__sec-head">
-                <p class="doc-rv__eyebrow">{AWAKENING.eyebrow}</p>
+                <p class="doc-rv__eyebrow"><LinkedText text={AWAKENING.eyebrow} /></p>
                 <h2 class="doc-rv__h2">The crisis does not only threaten. <span class="doc-rv__em">It wakes.</span></h2>
             </div>
 
@@ -368,7 +368,7 @@
                     <!-- The caution the study keeps beside the midnight cry:
                          the awakening is made in heaven, not announced here. -->
                     <div class="doc-rv__warning">
-                        <p class="doc-rv__warning-title">{AWAKENING.warning.title}</p>
+                        <p class="doc-rv__warning-title"><LinkedText text={AWAKENING.warning.title} /></p>
                         <p class="doc-rv__body"><LinkedText text={AWAKENING.warning.body} /></p>
                     </div>
                     <blockquote class="doc-rv__quote doc-rv__quote--loud">
@@ -383,7 +383,7 @@
         <!-- ==================== HARVEST, PLAGUES, THE PAUSE ================= -->
         <section class="doc-rv__harvest" use:reveal>
             <div class="doc-rv__sec-head">
-                <p class="doc-rv__eyebrow">{HARVEST.eyebrow}</p>
+                <p class="doc-rv__eyebrow"><LinkedText text={HARVEST.eyebrow} /></p>
                 <h2 class="doc-rv__h2">Then the narrative <span class="doc-rv__em">stops.</span></h2>
             </div>
 
@@ -428,9 +428,9 @@
                 <tbody>
                     {#each PATTERN as row}
                         <tr>
-                            <th scope="row">{row.stage}</th>
-                            <td data-label="Christ’s kingdom" data-division="christ">{row.christ}</td>
-                            <td data-label="Beast’s kingdom" data-division="beast">{row.beast}</td>
+                            <th scope="row"><LinkedText text={row.stage} /></th>
+                            <td data-label="Christ’s kingdom" data-division="christ"><LinkedText text={row.christ} /></td>
+                            <td data-label="Beast’s kingdom" data-division="beast"><LinkedText text={row.beast} /></td>
                         </tr>
                     {/each}
                 </tbody>

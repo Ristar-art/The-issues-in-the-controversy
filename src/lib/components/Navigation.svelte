@@ -15,7 +15,7 @@
     // covers `/seals/<slug>`.
     const HERO_ROUTES = [
         '/faoundations', '/the-kingdom', '/the-beast', '/the-false-prophet',
-        '/the-dragon', '/the-little-book', '/the-144000', '/the-two-witnesses',
+        '/the-dragon', '/the-little-book', '/the-144000', '/temple-measured', '/the-two-witnesses',
         '/seals', '/seventh-seal', '/beast', '/videos'
     ];
     let heroPage = $derived(
@@ -58,6 +58,7 @@
                         { href: '/flashbacks', label: 'Flashbacks' },
                         { href: '/the-144000', label: 'The 144,000' },
                         { href: '/the-little-book', label: 'The Little Book' },
+                        { href: '/temple-measured', label: 'The Temple Measured' },
                         { href: '/the-two-witnesses', label: 'The Two Witnesses' },
                     ]
                 },
@@ -65,9 +66,9 @@
                     title: "Beast's Kingdom",
                     items: [
                         { href: '/the-dragon', label: 'The Dragon' },
-                        { href: '/the-beast', label: 'The Beast' },
-                        { href: '/the-false-prophet', label: 'The False Prophet'},
-                        { href: '/666', label: '666'}
+                        // { href: '/the-beast', label: 'The Beast' },
+                        // { href: '/the-false-prophet', label: 'The False Prophet'},
+                        // { href: '/666', label: '666'}
 
                     ]
                 }

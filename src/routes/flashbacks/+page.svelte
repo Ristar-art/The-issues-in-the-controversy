@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import SealsFlashback from '$lib/components/SealsFlashback.svelte';
@@ -53,7 +54,7 @@
             <!-- Text first, chart second — the stacked order and the two-column
                  order (text left, chart right from 900px) are the same. -->
             <div class="doc-fb__head-text">
-                <p class="doc-fb__eyebrow">Study · Revelation 6 – 11</p>
+                <p class="doc-fb__eyebrow">Study · <LinkedText text="Revelation 6" /> – 11</p>
                 <TitleLockup lead="The" word="Flashbacks" />
                 <p class="doc-fb__lede">
                     Twice in Revelation the same thing happens. A sequence of seven is running - the
@@ -91,21 +92,21 @@
         <!-- ============================ THE PRINCIPLE ========================= -->
         <section class="doc-fb__principle" use:reveal>
             <div class="doc-fb__principle-text">
-                <p class="doc-fb__eyebrow">{PRINCIPLE.eyebrow}</p>
-                <h2 class="doc-fb__h2">{PRINCIPLE.question}</h2>
-                <p class="doc-fb__statement">{PRINCIPLE.answer}</p>
+                <p class="doc-fb__eyebrow"><LinkedText text={PRINCIPLE.eyebrow} /></p>
+                <h2 class="doc-fb__h2"><LinkedText text={PRINCIPLE.question} /></h2>
+                <p class="doc-fb__statement"><LinkedText text={PRINCIPLE.answer} /></p>
             </div>
 
             <div class="doc-fb__noah">
-                <p class="doc-fb__noah-title">{PRINCIPLE.noah.title}</p>
-                <p class="doc-fb__body">{PRINCIPLE.noah.body}</p>
+                <p class="doc-fb__noah-title"><LinkedText text={PRINCIPLE.noah.title} /></p>
+                <p class="doc-fb__body"><LinkedText text={PRINCIPLE.noah.body} /></p>
             </div>
         </section>
 
         <!-- ======================= FLASHBACK ONE · SEALS ======================= -->
         <section class="doc-fb__act" id="seals">
             <div class="doc-fb__act-head">
-                <p class="doc-fb__eyebrow">Flashback One · Revelation 6 – 8:1</p>
+                <p class="doc-fb__eyebrow">Flashback One · <LinkedText text="Revelation 6" /> – 8:1</p>
                 <h2 class="doc-fb__act-title">The seals do not stop for the sealing.</h2>
                 <p class="doc-fb__lede">
                     The sixth seal ends with the kings of the earth hiding in the rocks and asking a
@@ -123,13 +124,13 @@
             <div class="doc-fb__qa">
                 <blockquote class="doc-fb__quote">
                     <p class="doc-fb__quote-tag">The question</p>
-                    <p>{QUESTION.text}</p>
-                    <cite>{QUESTION.ref}</cite>
+                    <p><LinkedText text={QUESTION.text} /></p>
+                    <cite><LinkedText text={QUESTION.ref} /></cite>
                 </blockquote>
                 <blockquote class="doc-fb__quote doc-fb__quote--answer">
                     <p class="doc-fb__quote-tag">The answer, in the very next words</p>
-                    <p>{ANSWER.text}</p>
-                    <cite>{ANSWER.ref}</cite>
+                    <p><LinkedText text={ANSWER.text} /></p>
+                    <cite><LinkedText text={ANSWER.ref} /></cite>
                 </blockquote>
             </div>
 
@@ -139,9 +140,9 @@
                 <ol class="doc-fb__readlist">
                     {#each SEAL_READING as seal}
                         <li>
-                            <span class="doc-fb__read-label">{seal.label}</span>
-                            <span class="doc-fb__ref">{seal.refs}</span>
-                            <p class="doc-fb__body">{seal.body}</p>
+                            <span class="doc-fb__read-label"><LinkedText text={seal.label} /></span>
+                            <span class="doc-fb__ref"><LinkedText text={seal.refs} /></span>
+                            <p class="doc-fb__body"><LinkedText text={seal.body} /></p>
                         </li>
                     {/each}
                 </ol>
@@ -149,21 +150,21 @@
 
             <div class="doc-fb__case">
                 <div class="doc-fb__case-head">
-                    <p class="doc-fb__eyebrow">{SEALING_CASE.eyebrow}</p>
-                    <h3 class="doc-fb__h3">{SEALING_CASE.title}</h3>
+                    <p class="doc-fb__eyebrow"><LinkedText text={SEALING_CASE.eyebrow} /></p>
+                    <h3 class="doc-fb__h3"><LinkedText text={SEALING_CASE.title} /></h3>
                 </div>
                 <div class="doc-fb__case-body">
-                    <p class="doc-fb__body">{SEALING_CASE.body}</p>
-                    <p class="doc-fb__body">{SEALING_CASE.why}</p>
+                    <p class="doc-fb__body"><LinkedText text={SEALING_CASE.body} /></p>
+                    <p class="doc-fb__body"><LinkedText text={SEALING_CASE.why} /></p>
                 </div>
             </div>
 
             <div class="doc-fb__argument">
                 {#each SEALS_ARGUMENT as move}
                     <article class="doc-fb__move">
-                        <p class="doc-fb__move-kicker">{move.kicker}</p>
-                        <h3 class="doc-fb__move-title">{move.title}</h3>
-                        <p class="doc-fb__move-body">{move.body}</p>
+                        <p class="doc-fb__move-kicker"><LinkedText text={move.kicker} /></p>
+                        <h3 class="doc-fb__move-title"><LinkedText text={move.title} /></h3>
+                        <p class="doc-fb__move-body"><LinkedText text={move.body} /></p>
                     </article>
                 {/each}
             </div>
@@ -172,7 +173,7 @@
         <!-- ====================== FLASHBACK TWO · TRUMPETS ====================== -->
         <section class="doc-fb__act" id="trumpets">
             <div class="doc-fb__act-head">
-                <p class="doc-fb__eyebrow">Flashback Two · Revelation 8 – 11</p>
+                <p class="doc-fb__eyebrow">Flashback Two · <LinkedText text="Revelation 8" /> – 11</p>
                 <h2 class="doc-fb__act-title">The trumpets do the same thing again.</h2>
                 <p class="doc-fb__lede">
                     The sixth angel sounds in chapter 9 - and then the vision stops. Two whole
@@ -187,23 +188,23 @@
                  that put them after the close of probation. -->
             <div class="doc-fb__case">
                 <div class="doc-fb__case-head">
-                    <p class="doc-fb__eyebrow">{TRUMPETS_CASE.eyebrow}</p>
-                    <h3 class="doc-fb__h3">{TRUMPETS_CASE.title}</h3>
-                    <p class="doc-fb__body">{TRUMPETS_CASE.lede}</p>
+                    <p class="doc-fb__eyebrow"><LinkedText text={TRUMPETS_CASE.eyebrow} /></p>
+                    <h3 class="doc-fb__h3"><LinkedText text={TRUMPETS_CASE.title} /></h3>
+                    <p class="doc-fb__body"><LinkedText text={TRUMPETS_CASE.lede} /></p>
                 </div>
                 <ol class="doc-fb__proofs">
                     {#each TRUMPETS_CASE.proofs as proof}
                         <li>
-                            <span class="doc-fb__num">{proof.num}</span>
-                            <h4 class="doc-fb__proof-title">{proof.title}</h4>
-                            <span class="doc-fb__ref">{proof.refs}</span>
-                            <p class="doc-fb__body">{proof.body}</p>
+                            <span class="doc-fb__num"><LinkedText text={proof.num} /></span>
+                            <h4 class="doc-fb__proof-title"><LinkedText text={proof.title} /></h4>
+                            <span class="doc-fb__ref"><LinkedText text={proof.refs} /></span>
+                            <p class="doc-fb__body"><LinkedText text={proof.body} /></p>
                         </li>
                     {/each}
                 </ol>
             </div>
 
-            <p class="doc-fb__aside">{TRUMPETS_CASE.traditional}</p>
+            <p class="doc-fb__aside"><LinkedText text={TRUMPETS_CASE.traditional} /></p>
 
             <div class="doc-fb__chartwrap">
                 <TrumpetsFlashback />
@@ -215,10 +216,10 @@
                 <ol class="doc-fb__parts">
                     {#each INTERLUDE_PARTS as part}
                         <li>
-                            <span class="doc-fb__num">{part.num}</span>
-                            <h4 class="doc-fb__part-title">{part.name}</h4>
-                            <span class="doc-fb__ref">{part.refs}</span>
-                            <p class="doc-fb__body">{part.body}</p>
+                            <span class="doc-fb__num"><LinkedText text={part.num} /></span>
+                            <h4 class="doc-fb__part-title"><LinkedText text={part.name} /></h4>
+                            <span class="doc-fb__ref"><LinkedText text={part.refs} /></span>
+                            <p class="doc-fb__body"><LinkedText text={part.body} /></p>
                         </li>
                     {/each}
                 </ol>
@@ -227,8 +228,8 @@
             <div class="doc-fb__seamnote">
                 <blockquote class="doc-fb__quote">
                     <p class="doc-fb__quote-tag">The seam</p>
-                    <p>{SEAM.text}</p>
-                    <cite>{SEAM.ref}</cite>
+                    <p><LinkedText text={SEAM.text} /></p>
+                    <cite><LinkedText text={SEAM.ref} /></cite>
                 </blockquote>
                 <p class="doc-fb__lede">
                     That verse is the stitch. The second woe was the sixth trumpet, sounded back in
@@ -241,31 +242,31 @@
             <div class="doc-fb__argument">
                 {#each ARGUMENT as move}
                     <article class="doc-fb__move">
-                        <p class="doc-fb__move-kicker">{move.kicker}</p>
-                        <h3 class="doc-fb__move-title">{move.title}</h3>
-                        <p class="doc-fb__move-body">{move.body}</p>
+                        <p class="doc-fb__move-kicker"><LinkedText text={move.kicker} /></p>
+                        <h3 class="doc-fb__move-title"><LinkedText text={move.title} /></h3>
+                        <p class="doc-fb__move-body"><LinkedText text={move.body} /></p>
                     </article>
                 {/each}
             </div>
 
             <blockquote class="doc-fb__quote doc-fb__quote--wide">
                 <p class="doc-fb__quote-tag">Why the seventh angel is held</p>
-                <p>{OATH.text}</p>
-                <cite>{OATH.ref}</cite>
+                <p><LinkedText text={OATH.text} /></p>
+                <cite><LinkedText text={OATH.ref} /></cite>
             </blockquote>
 
             <!-- One word in 11:14 closes the gap the middle would otherwise need. -->
             <div class="doc-fb__case">
                 <div class="doc-fb__case-head">
-                    <p class="doc-fb__eyebrow">{QUICKLY.eyebrow}</p>
+                    <p class="doc-fb__eyebrow"><LinkedText text={QUICKLY.eyebrow} /></p>
                     <h3 class="doc-fb__h3">“Quickly” leaves no room.</h3>
                     <!-- The verse itself is already printed above, as the seam. -->
-                    <p class="doc-fb__label">{QUICKLY.reference}, the seam above</p>
+                    <p class="doc-fb__label"><LinkedText text={QUICKLY.reference} />, the seam above</p>
                 </div>
                 <div class="doc-fb__case-body">
-                    <p class="doc-fb__body">{QUICKLY.body}</p>
-                    <p class="doc-fb__body">{QUICKLY.why}</p>
-                    <p class="doc-fb__aside doc-fb__aside--flush">{QUICKLY.concurrent}</p>
+                    <p class="doc-fb__body"><LinkedText text={QUICKLY.body} /></p>
+                    <p class="doc-fb__body"><LinkedText text={QUICKLY.why} /></p>
+                    <p class="doc-fb__aside doc-fb__aside--flush"><LinkedText text={QUICKLY.concurrent} /></p>
                 </div>
             </div>
         </section>
@@ -273,20 +274,20 @@
         <!-- ========================= WHAT THE MYSTERY IS ====================== -->
         <section class="doc-fb__mystery" use:reveal>
             <div class="doc-fb__mystery-text">
-                <p class="doc-fb__eyebrow">{MYSTERY.eyebrow}</p>
+                <p class="doc-fb__eyebrow"><LinkedText text={MYSTERY.eyebrow} /></p>
                 <h2 class="doc-fb__h2">More than <span class="doc-fb__em">“Christ in you.”</span></h2>
                 <blockquote class="doc-fb__quote doc-fb__quote--tight">
-                    <p>{MYSTERY.quote}</p>
-                    <cite>{MYSTERY.reference}</cite>
+                    <p><LinkedText text={MYSTERY.quote} /></p>
+                    <cite><LinkedText text={MYSTERY.reference} /></cite>
                 </blockquote>
-                <p class="doc-fb__body">{MYSTERY.close}</p>
+                <p class="doc-fb__body"><LinkedText text={MYSTERY.close} /></p>
             </div>
 
             <ol class="doc-fb__steps">
                 {#each MYSTERY.steps as step}
                     <li>
-                        <span class="doc-fb__step-label">{step.label}</span>
-                        <p class="doc-fb__step-body">{step.body}</p>
+                        <span class="doc-fb__step-label"><LinkedText text={step.label} /></span>
+                        <p class="doc-fb__step-body"><LinkedText text={step.body} /></p>
                     </li>
                 {/each}
             </ol>
@@ -295,61 +296,61 @@
         <!-- =================== WHY THE TRADITIONAL READING AROSE ============== -->
         <section class="doc-fb__tradition" use:reveal>
             <div class="doc-fb__sec-head">
-                <p class="doc-fb__eyebrow">{TRADITION.eyebrow}</p>
+                <p class="doc-fb__eyebrow"><LinkedText text={TRADITION.eyebrow} /></p>
                 <h2 class="doc-fb__h2">A straight timeline, <span class="doc-fb__em">read backwards from 1844.</span></h2>
-                <p class="doc-fb__body">{TRADITION.body}</p>
+                <p class="doc-fb__body"><LinkedText text={TRADITION.body} /></p>
             </div>
 
             <div class="doc-fb__break">
-                <p class="doc-fb__break-title">{TRADITION.inconsistency.title}</p>
-                <p class="doc-fb__body">{TRADITION.inconsistency.body}</p>
+                <p class="doc-fb__break-title"><LinkedText text={TRADITION.inconsistency.title} /></p>
+                <p class="doc-fb__body"><LinkedText text={TRADITION.inconsistency.body} /></p>
             </div>
         </section>
 
         <!-- ========================== CONTEXT IS KING ========================= -->
         <section class="doc-fb__context" use:reveal>
             <div class="doc-fb__sec-head">
-                <p class="doc-fb__eyebrow">{CONTEXT.eyebrow}</p>
-                <h2 class="doc-fb__h2">{CONTEXT.title}</h2>
+                <p class="doc-fb__eyebrow"><LinkedText text={CONTEXT.eyebrow} /></p>
+                <h2 class="doc-fb__h2"><LinkedText text={CONTEXT.title} /></h2>
             </div>
 
             <div class="doc-fb__cases">
                 {#each CONTEXT.cases as item}
                     <article class="doc-fb__casecard">
-                        <span class="doc-fb__case-label">{item.label}</span>
-                        <span class="doc-fb__ref">{item.refs}</span>
-                        <p class="doc-fb__body">{item.body}</p>
+                        <span class="doc-fb__case-label"><LinkedText text={item.label} /></span>
+                        <span class="doc-fb__ref"><LinkedText text={item.refs} /></span>
+                        <p class="doc-fb__body"><LinkedText text={item.body} /></p>
                     </article>
                 {/each}
             </div>
 
-            <p class="doc-fb__body doc-fb__body--wide">{CONTEXT.hint}</p>
+            <p class="doc-fb__body doc-fb__body--wide"><LinkedText text={CONTEXT.hint} /></p>
         </section>
 
         <!-- ========================== HOW THIS IS STUDIED ===================== -->
         <section class="doc-fb__approach" use:reveal>
             <div class="doc-fb__sec-head">
-                <p class="doc-fb__eyebrow">{APPROACH.eyebrow}</p>
-                <h2 class="doc-fb__h2">{APPROACH.title}</h2>
+                <p class="doc-fb__eyebrow"><LinkedText text={APPROACH.eyebrow} /></p>
+                <h2 class="doc-fb__h2"><LinkedText text={APPROACH.title} /></h2>
             </div>
 
             <ol class="doc-fb__approachlist">
                 {#each APPROACH.points as point, i}
                     <li>
                         <span class="doc-fb__num">{String(i + 1).padStart(2, '0')}</span>
-                        <span>{point}</span>
+                        <span><LinkedText text={point} /></span>
                     </li>
                 {/each}
             </ol>
 
-            <p class="doc-fb__statement">{APPROACH.close}</p>
+            <p class="doc-fb__statement"><LinkedText text={APPROACH.close} /></p>
         </section>
 
         <!-- ============================= CLOSING ============================= -->
         <section class="doc-fb__close">
             <p class="doc-fb__eyebrow">Reading them</p>
             <h2 class="doc-fb__close-title">A gap is not a break. It is an explanation.</h2>
-            <p class="doc-fb__lede">{IN_SHORT}</p>
+            <p class="doc-fb__lede"><LinkedText text={IN_SHORT} /></p>
             <div class="doc-fb__actions">
                 <a href="/overview" class="doc-fb__btn">
                     The parallel chart

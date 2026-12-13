@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import VerseRefs from '$lib/components/VerseRefs.svelte';
@@ -97,11 +98,11 @@
                     <span aria-hidden="true">·</span>
                     <span>Seal 07 / 07</span>
                 </nav>
-                <p class="doc-ss__eyebrow">Act III · Revelation 8 – 11</p>
+                <p class="doc-ss__eyebrow">Act III · <LinkedText text="Revelation 8" /> – 11</p>
                 <TitleLockup lead="The Seventh" word="Seal" photo />
                 <p class="doc-ss__lede">
-                    {SEVENTH_SEAL_SUBTITLE} {SEVENTH_SEAL.body} Everything that follows in
-                    Revelation 8 – 11 is held inside this one seal.
+                    <LinkedText text={SEVENTH_SEAL_SUBTITLE} /> <LinkedText text={SEVENTH_SEAL.body} /> Everything that follows in
+                    <LinkedText text="Revelation 8" /> – 11 is held inside this one seal.
                 </p>
             </div>
         </section>
@@ -118,7 +119,7 @@
                             Six seals have been opened, and at each one the court has been invited to
                             come and see. The sixth ends with the kings of the earth hiding in the dens
                             and rocks of the mountains and asking a single question: who shall be able
-                            to stand? Between the sixth seal and the seventh, Revelation 7 is printed —
+                            to stand? Between the sixth seal and the seventh, <LinkedText text="Revelation 7" /> is printed —
                             a <a href="/flashbacks">flashback</a> that answers that question before the
                             count goes on.
                         </p>
@@ -132,7 +133,7 @@
                     </div>
 
                     <blockquote class="doc-ss__pull">
-                        <p>{SILENCE.text}</p>
+                        <p><LinkedText text={SILENCE.text} /></p>
                         <cite><VerseRefs refs={SILENCE.ref} /></cite>
                     </blockquote>
                 </div>
@@ -156,16 +157,16 @@
                     <li class="doc-ss__key" id={key.id}>
                         <span class="doc-ss__key-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-ss__key-title">{key.title}</h3>
+                            <h3 class="doc-ss__key-title"><LinkedText text={key.title} /></h3>
                             <p class="doc-ss__key-ref"><VerseRefs refs={key.reference} /></p>
-                            <p>{key.body}</p>
+                            <p><LinkedText text={key.body} /></p>
                         </div>
                     </li>
                 {/each}
             </ol>
 
             <blockquote class="doc-ss__pull doc-ss__pull--wide">
-                <p>{CENSER.text}</p>
+                <p><LinkedText text={CENSER.text} /></p>
                 <cite><VerseRefs refs={CENSER.ref} /></cite>
             </blockquote>
         </section>
@@ -177,7 +178,7 @@
             <p class="doc-ss__eyebrow">Out of the seventh seal</p>
             <h2 class="doc-ss__section-title">The seven trumpets.</h2>
             <p class="doc-ss__lede doc-ss__lede--body">
-                {TRUMPETS_GIVEN.text} Six sound one after another; then the vision turns back
+                <LinkedText text={TRUMPETS_GIVEN.text} /> Six sound one after another; then the vision turns back
                 before the seventh is allowed to sound. Open any trumpet for its own study.
             </p>
 
@@ -227,7 +228,7 @@
                 no eighth seal, no eighth trumpet, no second throne.
             </p>
             <blockquote class="doc-ss__pull">
-                <p>{REIGN_VERSE.text}</p>
+                <p><LinkedText text={REIGN_VERSE.text} /></p>
                 <cite><VerseRefs refs={REIGN_VERSE.ref} /></cite>
             </blockquote>
             <div class="doc-ss__actions">

@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import { SEALS, JUDGEMENT, REIGN } from '$lib/data/seals.js';
     // The trumpet names come from the canonical list, so the seventh seal opens
     // on the same seven blasts everywhere on the site.
@@ -75,7 +76,7 @@
                             <path d="M18 13a2.5 2.5 0 0 0 5 0" />
                         </svg>
                     </span>
-                    <span class="ov__node-cap">{JUDGEMENT.short}</span>
+                    <span class="ov__node-cap"><LinkedText text={JUDGEMENT.short} /></span>
                 </div>
 
                 <span class="ov__link" aria-hidden="true"></span>
@@ -106,7 +107,7 @@
                      its seventh, which is exactly where Revelation 7 is printed. -->
                 <span class="ov__descent" aria-hidden="true">
                     <span class="ov__seam"><span class="ov__seam-dot"></span></span>
-                    <span class="ov__descent-label">Within the seventh seal · Revelation 8 – 11</span>
+                    <span class="ov__descent-label">Within the seventh seal · <LinkedText text="Revelation 8" /> – 11</span>
                 </span>
 
                 <div class="ov__origin">
@@ -153,7 +154,7 @@
                      seventh — where Revelation 10:1 – 11:14 is printed. -->
                 <span class="ov__descent" aria-hidden="true">
                     <span class="ov__seam"><span class="ov__seam-dot"></span></span>
-                    <span class="ov__descent-label">Within the seventh trumpet · Revelation 11:15 – 19</span>
+                    <span class="ov__descent-label">Within the seventh trumpet · <LinkedText text="Revelation 11:15" /> – 19</span>
                 </span>
 
                 <div class="ov__origin">
@@ -177,8 +178,8 @@
                 <div class="ov__band ov__band--reign">
                     {#each REIGN.cells as cell}
                         <div class="ov__cell ov__cell--reign" data-tone={cell.tone}>
-                            <span class="ov__label">{cell.label}</span>
-                            <span class="ov__ref">{cell.refs}</span>
+                            <span class="ov__label"><LinkedText text={cell.label} /></span>
+                            <span class="ov__ref"><LinkedText text={cell.refs} /></span>
                         </div>
                     {/each}
                 </div>

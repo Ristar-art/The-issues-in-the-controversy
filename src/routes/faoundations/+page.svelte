@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
         FOUNDATIONS_SUBTITLE,
@@ -67,7 +68,7 @@
     {#if href}
         <a class="doc-fd__verse-link" {href} target="_blank" rel="noopener noreferrer">{reference}</a>
     {:else}
-        {reference}
+        <LinkedText text={reference} />
     {/if}
 {/snippet}
 
@@ -102,7 +103,7 @@
                         <span class="doc-fd__wordmark-face">Foundations</span>
                     </span>
                 </h1>
-                <p class="doc-fd__lede">{FOUNDATIONS_SUBTITLE}</p>
+                <p class="doc-fd__lede"><LinkedText text={FOUNDATIONS_SUBTITLE} /></p>
                 <p class="doc-fd__credit">
                     An artist’s impression. The artist's makes this a war of swords, physical - Our study
                     argues it is fought with words, it is idiological.
@@ -120,16 +121,16 @@
         <section class="doc-fd__whole" use:reveal>
             <div>
                 <p class="doc-fd__eyebrow">Why the usual interpretaions fail</p>
-                <p class="doc-fd__body">{FRAGMENTS.body}</p>
+                <p class="doc-fd__body"><LinkedText text={FRAGMENTS.body} /></p>
                 <ul class="doc-fd__chips" aria-label="Fragments mistaken for the whole">
                     {#each FRAGMENTS.examples as fragment}
-                        <li>{fragment}</li>
+                        <li><LinkedText text={fragment} /></li>
                     {/each}
                 </ul>
             </div>
             <div class="doc-fd__thesis">
-                <p class="doc-fd__thesis-line">{FRAGMENTS.thesis}</p>
-                <p class="doc-fd__thesis-note">{FRAGMENTS.thesisNote}</p>
+                <p class="doc-fd__thesis-line"><LinkedText text={FRAGMENTS.thesis} /></p>
+                <p class="doc-fd__thesis-note"><LinkedText text={FRAGMENTS.thesisNote} /></p>
             </div>
         </section>
 
@@ -138,13 +139,13 @@
             <div class="doc-fd__frame-text">
                 <p class="doc-fd__eyebrow">The conflict is still ongoing</p>
                 <h2 class="doc-fd__h2">A war that spilled over <span class="doc-fd__em">to Earth.</span></h2>
-                <p class="doc-fd__body">{UNFINISHED.body}</p>
+                <p class="doc-fd__body"><LinkedText text={UNFINISHED.body} /></p>
                 <ul class="doc-fd__evidence">
                     {#each UNFINISHED.evidence as line}
-                        <li>{line}</li>
+                        <li><LinkedText text={line} /></li>
                     {/each}
                 </ul>
-                <p class="doc-fd__body">{UNFINISHED.close}</p>
+                <p class="doc-fd__body"><LinkedText text={UNFINISHED.close} /></p>
             </div>
 
             <nav class="doc-fd__questions" aria-label="The six questions">
@@ -168,38 +169,38 @@
         <!-- ========================= 01 · THE BASIS ========================= -->
         <section class="doc-fd__sec" id="basis" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q01 · {QUESTIONS[0].q}</p>
+                <p class="doc-fd__q">Q01 · <LinkedText text={QUESTIONS[0].q} /></p>
                 <h2 class="doc-fd__h2">God does not rule <span class="doc-fd__em">by force.</span></h2>
             </header>
 
             <div class="doc-fd__contrast">
                 <article class="doc-fd__side doc-fd__side--false">
-                    <p class="doc-fd__label">{BASIS.assumption.label}</p>
-                    <h3 class="doc-fd__side-title">{BASIS.assumption.title}</h3>
-                    <p class="doc-fd__body">{BASIS.assumption.body}</p>
+                    <p class="doc-fd__label"><LinkedText text={BASIS.assumption.label} /></p>
+                    <h3 class="doc-fd__side-title"><LinkedText text={BASIS.assumption.title} /></h3>
+                    <p class="doc-fd__body"><LinkedText text={BASIS.assumption.body} /></p>
                 </article>
                 <article class="doc-fd__side doc-fd__side--true">
-                    <p class="doc-fd__label">{BASIS.foundation.label}</p>
-                    <h3 class="doc-fd__side-title">{BASIS.foundation.title}</h3>
-                    <p class="doc-fd__body">{BASIS.foundation.body}</p>
+                    <p class="doc-fd__label"><LinkedText text={BASIS.foundation.label} /></p>
+                    <h3 class="doc-fd__side-title"><LinkedText text={BASIS.foundation.title} /></h3>
+                    <p class="doc-fd__body"><LinkedText text={BASIS.foundation.body} /></p>
                 </article>
             </div>
 
-            <p class="doc-fd__statement">{BASIS.close}</p>
+            <p class="doc-fd__statement"><LinkedText text={BASIS.close} /></p>
             <span class="doc-fd__ghost" aria-hidden="true">01</span>
         </section>
 
         <!-- ========================= 02 · THE METHOD ======================== -->
         <section class="doc-fd__sec doc-fd__sec--alt" id="method" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q02 · {QUESTIONS[1].q}</p>
+                <p class="doc-fd__q">Q02 · <LinkedText text={QUESTIONS[1].q} /></p>
                 <h2 class="doc-fd__h2">Satan’s weapon is <span class="doc-fd__em">propaganda.</span></h2>
             </header>
 
             <div class="doc-fd__split">
                 <div>
-                    <p class="doc-fd__body">{METHOD.body}</p>
-                    <p class="doc-fd__statement doc-fd__statement--tight">{METHOD.close}</p>
+                    <p class="doc-fd__body"><LinkedText text={METHOD.body} /></p>
+                    <p class="doc-fd__statement doc-fd__statement--tight"><LinkedText text={METHOD.close} /></p>
                 </div>
 
                 <div class="doc-fd__eden">
@@ -207,14 +208,14 @@
                     {#each METHOD.eden as step}
                         <div class="doc-fd__eden-step">
                             <blockquote class="doc-fd__pull">
-                                <p>“{step.line}”</p>
+                                <p>“<LinkedText text={step.line} />”</p>
                                 {#if step.reference}<cite>{@render verseLink(step.reference)}</cite>{/if}
                             </blockquote>
                             <p class="doc-fd__effect">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
                                 </svg>
-                                <span>{step.effect}</span>
+                                <span><LinkedText text={step.effect} /></span>
                             </p>
                         </div>
                     {/each}
@@ -226,7 +227,7 @@
         <!-- ======================== 03 · THE CHARGES ======================== -->
         <section class="doc-fd__sec" id="charges" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q03 · {QUESTIONS[2].q}</p>
+                <p class="doc-fd__q">Q03 · <LinkedText text={QUESTIONS[2].q} /></p>
                 <h2 class="doc-fd__h2">Three charges <span class="doc-fd__em">against God.</span></h2>
                 <p class="doc-fd__lede doc-fd__lede--page">
                     Satan, once a privileged angel with access to the throne (known to be close to God), attacked God on three
@@ -238,12 +239,12 @@
                 {#each CHARGES as charge, i}
                     <li class="doc-fd__charge">
                         <span class="doc-fd__num">{pad(i + 1)}</span>
-                        <h3 class="doc-fd__charge-title">{charge.name}</h3>
+                        <h3 class="doc-fd__charge-title"><LinkedText text={charge.name} /></h3>
                         <p class="doc-fd__ref">{@render verseLink(charge.refs)}</p>
                         {#if charge.quote}
-                            <blockquote class="doc-fd__inline-quote">“{charge.quote}”</blockquote>
+                            <blockquote class="doc-fd__inline-quote">“<LinkedText text={charge.quote} />”</blockquote>
                         {/if}
-                        <p class="doc-fd__body">{charge.body}</p>
+                        <p class="doc-fd__body"><LinkedText text={charge.body} /></p>
                     </li>
                 {/each}
             </ol>
@@ -257,29 +258,29 @@
         <!-- ======================= 04 · THE RESPONSE ======================== -->
         <section class="doc-fd__sec doc-fd__sec--alt" id="response" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q04 · {QUESTIONS[3].q}</p>
+                <p class="doc-fd__q">Q04 · <LinkedText text={QUESTIONS[3].q} /></p>
                 <h2 class="doc-fd__h2">God answers with truth - <span class="doc-fd__em">and with His Son.</span></h2>
             </header>
 
             <div class="doc-fd__split">
                 <div class="doc-fd__stack">
-                    <p class="doc-fd__body doc-fd__body--ink">{RESPONSE.body}</p>
+                    <p class="doc-fd__body doc-fd__body--ink"><LinkedText text={RESPONSE.body} /></p>
                     <blockquote class="doc-fd__pull">
-                        <p>“{RESPONSE.weapon.quote}”</p>
+                        <p>“<LinkedText text={RESPONSE.weapon.quote} />”</p>
                         <cite>{@render verseLink(RESPONSE.weapon.reference)}</cite>
                     </blockquote>
-                    <p class="doc-fd__body">{RESPONSE.weapon.note}</p>
+                    <p class="doc-fd__body"><LinkedText text={RESPONSE.weapon.note} /></p>
                 </div>
 
                 <div class="doc-fd__stack">
                     <p class="doc-fd__label">Christ is the answer to the first charge</p>
                     {#each RESPONSE.verses as verse}
                         <blockquote class="doc-fd__verse">
-                            <p>“{verse.quote}”</p>
+                            <p>“<LinkedText text={verse.quote} />”</p>
                             <cite>{@render verseLink(verse.reference)}</cite>
                         </blockquote>
                     {/each}
-                    <p class="doc-fd__body">{RESPONSE.calvary}</p>
+                    <p class="doc-fd__body"><LinkedText text={RESPONSE.calvary} /></p>
                 </div>
             </div>
 
@@ -296,21 +297,21 @@
                                     </svg>
                                 {/if}
                             </span>
-                            <span class="doc-fd__ledger-name">{charge.name}</span>
-                            <span class="doc-fd__ledger-status">{charge.status}</span>
+                            <span class="doc-fd__ledger-name"><LinkedText text={charge.name} /></span>
+                            <span class="doc-fd__ledger-status"><LinkedText text={charge.status} /></span>
                         </li>
                     {/each}
                 </ul>
-                <p class="doc-fd__body">{RESPONSE.open}</p>
+                <p class="doc-fd__body"><LinkedText text={RESPONSE.open} /></p>
             </div>
 
             <div class="doc-fd__church">
                 <blockquote class="doc-fd__quote">
-                    <p>“{RESPONSE.church.quote}”</p>
+                    <p>“<LinkedText text={RESPONSE.church.quote} />”</p>
                     <cite>{@render verseLink(RESPONSE.church.reference)}</cite>
                 </blockquote>
                 <div>
-                    <p class="doc-fd__body">{RESPONSE.church.note}</p>
+                    <p class="doc-fd__body"><LinkedText text={RESPONSE.church.note} /></p>
                     <p class="doc-fd__statement doc-fd__statement--tight">That is what Revelation is about.</p>
                 </div>
             </div>
@@ -320,7 +321,7 @@
         <!-- ======================= 05 · THE JUDGMENTS ======================= -->
         <section class="doc-fd__sec" id="judgment" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q05 · {QUESTIONS[4].q}</p>
+                <p class="doc-fd__q">Q05 · <LinkedText text={QUESTIONS[4].q} /></p>
                 <h2 class="doc-fd__h2">The issues are settled <span class="doc-fd__em">by judgment.</span></h2>
                 <p class="doc-fd__lede doc-fd__lede--page">
                     Everything in this conflict is settled by judgment. Not one judgment, but three.
@@ -328,24 +329,24 @@
             </header>
 
             <div class="doc-fd__progress" id="progress">
-                <p class="doc-fd__q">Q06 · {QUESTIONS[5].q}</p>
+                <p class="doc-fd__q">Q06 · <LinkedText text={QUESTIONS[5].q} /></p>
                 <ol class="doc-fd__timeline">
                     {#each JUDGMENTS as judgment}
                         <li class="doc-fd__judgment" data-phase={judgment.phase}>
-                            <span class="doc-fd__node" aria-hidden="true">{judgment.numeral}</span>
-                            <p class="doc-fd__phase">{judgment.phaseLabel}</p>
-                            <h3 class="doc-fd__judgment-title">{judgment.name}</h3>
+                            <span class="doc-fd__node" aria-hidden="true"><LinkedText text={judgment.numeral} /></span>
+                            <p class="doc-fd__phase"><LinkedText text={judgment.phaseLabel} /></p>
+                            <h3 class="doc-fd__judgment-title"><LinkedText text={judgment.name} /></h3>
                             <blockquote class="doc-fd__verse">
-                                <p>“{judgment.quote}”</p>
+                                <p>“<LinkedText text={judgment.quote} />”</p>
                                 <cite>{@render verseLink(judgment.reference)}</cite>
                             </blockquote>
-                            <p class="doc-fd__body">{judgment.body}</p>
+                            <p class="doc-fd__body"><LinkedText text={judgment.body} /></p>
                         </li>
                     {/each}
                 </ol>
                 <p class="doc-fd__timeline-note">
                     <span class="doc-fd__ref">{@render verseLink(TIMELINE.reference)}</span>
-                    {TIMELINE.body}
+                    <LinkedText text={TIMELINE.body} />
                 </p>
             </div>
             <span class="doc-fd__ghost" aria-hidden="true">05</span>
@@ -355,15 +356,15 @@
         <section class="doc-fd__trial" id="on-trial" use:reveal>
             <p class="doc-fd__eyebrow">Who is on trial?</p>
             <p class="doc-fd__trial-assume">
-                {ON_TRIAL.assumption} <em>{ON_TRIAL.question}</em>
-                <span>{ON_TRIAL.correction}</span>
+                <LinkedText text={ON_TRIAL.assumption} /> <em><LinkedText text={ON_TRIAL.question} /></em>
+                <span><LinkedText text={ON_TRIAL.correction} /></span>
             </p>
             <blockquote class="doc-fd__trial-quote">
-                <p>“{ON_TRIAL.quote}”</p>
+                <p>“<LinkedText text={ON_TRIAL.quote} />”</p>
                 <cite>{@render verseLink(ON_TRIAL.reference)}</cite>
             </blockquote>
-            <p class="doc-fd__body">{ON_TRIAL.body}</p>
-            <p class="doc-fd__trial-close">{ON_TRIAL.close}</p>
+            <p class="doc-fd__body"><LinkedText text={ON_TRIAL.body} /></p>
+            <p class="doc-fd__trial-close"><LinkedText text={ON_TRIAL.close} /></p>
         </section>
 
         <!-- ========================== 06 · DANIEL =========================== -->
@@ -376,32 +377,32 @@
             <div class="doc-fd__split">
                 <p class="doc-fd__body">
                     <span class="doc-fd__ref">{@render verseLink(DANIEL.sealedRef)}</span>
-                    {DANIEL.sealed}
+                    <LinkedText text={DANIEL.sealed} />
                 </p>
-                <p class="doc-fd__statement doc-fd__statement--tight">{DANIEL.conclusion}</p>
+                <p class="doc-fd__statement doc-fd__statement--tight"><LinkedText text={DANIEL.conclusion} /></p>
             </div>
 
             <div class="doc-fd__kingdoms-wrap">
-                <p class="doc-fd__label">Daniel 7 · Five kingdoms, not four</p>
+                <p class="doc-fd__label"><LinkedText text="Daniel 7" /> · Five kingdoms, not four</p>
                 <ol class="doc-fd__kingdoms">
                     {#each DANIEL.kingdoms as kingdom, i}
                         <li class="doc-fd__kingdom" class:is-fifth={kingdom.fifth}>
                             <span class="doc-fd__num">{pad(i + 1)}</span>
-                            <span class="doc-fd__kingdom-beast">{kingdom.beast}</span>
-                            <span class="doc-fd__kingdom-name">{kingdom.empire}</span>
+                            <span class="doc-fd__kingdom-beast"><LinkedText text={kingdom.beast} /></span>
+                            <span class="doc-fd__kingdom-name"><LinkedText text={kingdom.empire} /></span>
                         </li>
                     {/each}
                 </ol>
             </div>
 
             <div class="doc-fd__court">
-                <p class="doc-fd__body">{DANIEL.court}</p>
+                <p class="doc-fd__body"><LinkedText text={DANIEL.court} /></p>
                 <ol class="doc-fd__verdicts">
                     {#each DANIEL.verdicts as verdict, i}
                         <li>
                             <span class="doc-fd__num">Verdict {pad(i + 1)}</span>
                             <p class="doc-fd__ref">{@render verseLink(verdict.reference)}</p>
-                            <p class="doc-fd__body doc-fd__body--ink">{verdict.body}</p>
+                            <p class="doc-fd__body doc-fd__body--ink"><LinkedText text={verdict.body} /></p>
                         </li>
                     {/each}
                 </ol>
@@ -412,29 +413,29 @@
         <!-- ======================= THE SAME COURTROOM ======================= -->
         <section class="doc-fd__parallel" use:reveal>
             <div class="doc-fd__parallel-head">
-                <p class="doc-fd__eyebrow">Revelation 4–5 is the same scene</p>
+                <p class="doc-fd__eyebrow"><LinkedText text="Revelation 4" />–5 is the same scene</p>
                 <h2 class="doc-fd__h2">What John sees is what <span class="doc-fd__em">Daniel saw.</span></h2>
             </div>
 
             <table class="doc-fd__table">
                 <thead>
                     <tr>
-                        <th scope="col">Daniel 7</th>
-                        <th scope="col">Revelation 4–5</th>
+                        <th scope="col"><LinkedText text="Daniel 7" /></th>
+                        <th scope="col"><LinkedText text="Revelation 4" />–5</th>
                     </tr>
                 </thead>
                 <tbody>
                     {#each PARALLEL as row}
                         <tr>
-                            <td data-label="Daniel 7">{row.daniel}</td>
-                            <td data-label="Revelation 4–5">{row.revelation}</td>
+                            <td data-label="Daniel 7"><LinkedText text={row.daniel} /></td>
+                            <td data-label="Revelation 4–5"><LinkedText text={row.revelation} /></td>
                         </tr>
                     {/each}
                 </tbody>
             </table>
 
             <p class="doc-fd__statement">
-                Revelation is Daniel 7 in close-up: the judgment between the beast and the kingdom
+                Revelation is <LinkedText text="Daniel 7" /> in close-up: the judgment between the beast and the kingdom
                 of Christ, given in greater detail.
             </p>
         </section>
@@ -451,7 +452,7 @@
                 {#each CARRY_FORWARD as point, i}
                     <li>
                         <span class="doc-fd__num">{pad(i + 1)}</span>
-                        <span>{point}</span>
+                        <span><LinkedText text={point} /></span>
                     </li>
                 {/each}
             </ol>

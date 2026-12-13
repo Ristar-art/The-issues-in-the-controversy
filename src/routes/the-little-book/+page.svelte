@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
@@ -69,28 +70,28 @@
             />
 
             <div class="doc-sd__hero-text">
-                <p class="doc-sd__eyebrow">Revelation 10 · Where the seventh trumpet should sound</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 10" /> · Where the seventh trumpet should sound</p>
                 <TitleLockup lead="The" word="Little Book" photo />
-                <p class="doc-sd__lede">{SUBTITLE}</p>
+                <p class="doc-sd__lede"><LinkedText text={SUBTITLE} /></p>
             </div>
         </section>
 
         <!-- ============================== THE BREAK ============================== -->
         <section class="doc-sd__band doc-sd__band--alt" id="the-break" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 8 - 11</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 8" /> - 11</p>
                 <h2 class="doc-sd__h2">Six trumpets, and then the story stops.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{THE_BREAK.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_BREAK.lede} /></p>
 
                 <!-- The sequence, with the interruption marked where it falls. -->
                 <ol class="doc-sd__track">
                     {#each THE_BREAK.steps as step}
                         <li class="doc-sd__stop" class:doc-sd__stop--here={step.here}>
-                            <span class="doc-sd__stop-era">{step.era}</span>
-                            <h3 class="doc-sd__stop-title">{step.title}</h3>
-                            <p class="doc-sd__stop-note">{step.note}</p>
+                            <span class="doc-sd__stop-era"><LinkedText text={step.era} /></span>
+                            <h3 class="doc-sd__stop-title"><LinkedText text={step.title} /></h3>
+                            <p class="doc-sd__stop-note"><LinkedText text={step.note} /></p>
                             {#if step.here}
-                                <p class="doc-sd__flag">{step.here}</p>
+                                <p class="doc-sd__flag"><LinkedText text={step.here} /></p>
                             {/if}
                         </li>
                     {/each}
@@ -98,11 +99,11 @@
 
                 <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
                     {#each THE_BREAK.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
 
-                <p class="doc-sd__note">{THE_BREAK.pivot}</p>
+                <p class="doc-sd__note"><LinkedText text={THE_BREAK.pivot} /></p>
             </div>
         </section>
 
@@ -113,17 +114,17 @@
                 <h2 class="doc-sd__h2">The third woe cometh quickly.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {QUICKLY.quote}
-                    <cite>{QUICKLY.refs}</cite>
+                    <LinkedText text={QUICKLY.quote} />
+                    <cite><LinkedText text={QUICKLY.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__cols">
                     {#each QUICKLY.notes as note}
-                        <p class="doc-sd__body">{note}</p>
+                        <p class="doc-sd__body"><LinkedText text={note} /></p>
                     {/each}
                 </div>
 
-                <p class="doc-sd__note">{QUICKLY.conclusion}</p>
+                <p class="doc-sd__note"><LinkedText text={QUICKLY.conclusion} /></p>
             </div>
         </section>
 
@@ -136,9 +137,9 @@
                 <div class="doc-sd__grid doc-sd__grid--2">
                     {#each NOT_A_WOE as item}
                         <article class="doc-sd__card doc-sd__card--face">
-                            <h3 class="doc-sd__card-title">{item.term}</h3>
-                            <p class="doc-sd__body">{item.meaning}</p>
-                            <p class="doc-sd__refs">{item.refs}</p>
+                            <h3 class="doc-sd__card-title"><LinkedText text={item.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
                         </article>
                     {/each}
                 </div>
@@ -150,21 +151,21 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow">A device the book has used before</p>
                 <h2 class="doc-sd__h2">The narrative reaches a crisis, then turns back.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{FLASHBACK.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={FLASHBACK.lede} /></p>
 
                 <dl class="doc-sd__keys doc-sd__keys--pair">
                     {#each FLASHBACK.cases as item}
                         <div class="doc-sd__key">
-                            <dt>{item.term}</dt>
+                            <dt><LinkedText text={item.term} /></dt>
                             <dd>
-                                {item.meaning}
-                                <span class="doc-sd__key-refs">{item.refs}</span>
+                                <LinkedText text={item.meaning} />
+                                <span class="doc-sd__key-refs"><LinkedText text={item.refs} /></span>
                             </dd>
                         </div>
                     {/each}
                 </dl>
 
-                <p class="doc-sd__note">{FLASHBACK.note}</p>
+                <p class="doc-sd__note"><LinkedText text={FLASHBACK.note} /></p>
             </div>
         </section>
 
@@ -175,16 +176,16 @@
                 <h2 class="doc-sd__h2">Bigger than the saving of a world.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {THE_MYSTERY.quote}
-                    <cite>{THE_MYSTERY.refs}</cite>
+                    <LinkedText text={THE_MYSTERY.quote} />
+                    <cite><LinkedText text={THE_MYSTERY.refs} /></cite>
                 </blockquote>
 
-                <p class="doc-sd__lede doc-sd__lede--tight">{THE_MYSTERY.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_MYSTERY.lede} /></p>
 
                 <div class="doc-sd__split">
                     <div class="doc-sd__prose">
                         {#each THE_MYSTERY.reading as para}
-                            <p class="doc-sd__body">{para}</p>
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
                     </div>
 
@@ -192,8 +193,8 @@
                         <p class="doc-sd__aside-k">Where Paul states it</p>
                         {#each THE_MYSTERY.witnesses as w}
                             <blockquote class="doc-sd__quote">
-                                {w.quote}
-                                <cite>{w.refs}</cite>
+                                <LinkedText text={w.quote} />
+                                <cite><LinkedText text={w.refs} /></cite>
                             </blockquote>
                         {/each}
                     </aside>
@@ -201,10 +202,10 @@
 
                 <div class="doc-sd__turn">
                     <blockquote class="doc-sd__pull doc-sd__pull--quiet">
-                        {THE_MYSTERY.kingdom.quote}
-                        <cite>{THE_MYSTERY.kingdom.refs}</cite>
+                        <LinkedText text={THE_MYSTERY.kingdom.quote} />
+                        <cite><LinkedText text={THE_MYSTERY.kingdom.refs} /></cite>
                     </blockquote>
-                    <p class="doc-sd__body">{THE_MYSTERY.kingdom.note}</p>
+                    <p class="doc-sd__body"><LinkedText text={THE_MYSTERY.kingdom.note} /></p>
                 </div>
             </div>
         </section>
@@ -212,20 +213,20 @@
         <!-- =============================== THE SCENE =============================== -->
         <section class="doc-sd__band" id="the-scene" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 10:1-11</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 10:1-11" /></p>
                 <h2 class="doc-sd__h2">Eight things John is made to notice.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {THE_SCENE.quote}
-                    <cite>{THE_SCENE.refs}</cite>
+                    <LinkedText text={THE_SCENE.quote} />
+                    <cite><LinkedText text={THE_SCENE.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__grid doc-sd__grid--4">
                     {#each THE_SCENE.marks as mark}
                         <article class="doc-sd__card doc-sd__card--slim">
-                            <h3 class="doc-sd__card-title doc-sd__card-title--sm">{mark.term}</h3>
-                            <p class="doc-sd__body">{mark.meaning}</p>
-                            <p class="doc-sd__refs">{mark.refs}</p>
+                            <h3 class="doc-sd__card-title doc-sd__card-title--sm"><LinkedText text={mark.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={mark.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={mark.refs} /></p>
                         </article>
                     {/each}
                 </div>
@@ -235,18 +236,18 @@
         <!-- ============================== WHICH BOOK ============================== -->
         <section class="doc-sd__band doc-sd__band--alt" id="which-book" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Daniel 12 and Revelation 10</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Daniel 12" /> and <LinkedText text="Revelation 10" /></p>
                 <h2 class="doc-sd__h2">One angel seals it. The other swears the waiting is over.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{WHICH_BOOK.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={WHICH_BOOK.lede} /></p>
 
                 <div class="doc-sd__chain">
                     <blockquote class="doc-sd__quote doc-sd__quote--chain">
-                        {WHICH_BOOK.daniel.quote}
-                        <cite>{WHICH_BOOK.daniel.refs}</cite>
+                        <LinkedText text={WHICH_BOOK.daniel.quote} />
+                        <cite><LinkedText text={WHICH_BOOK.daniel.refs} /></cite>
                     </blockquote>
                     <blockquote class="doc-sd__quote doc-sd__quote--chain">
-                        {WHICH_BOOK.second.quote}
-                        <cite>{WHICH_BOOK.second.refs}</cite>
+                        <LinkedText text={WHICH_BOOK.second.quote} />
+                        <cite><LinkedText text={WHICH_BOOK.second.refs} /></cite>
                     </blockquote>
                 </div>
 
@@ -254,18 +255,18 @@
                      the second scene is built out of the first. -->
                 <div class="doc-sd__pairs">
                     <div class="doc-sd__pairs-head">
-                        <span>Daniel 12 · sealed</span>
-                        <span>Revelation 10 · opened</span>
+                        <span><LinkedText text="Daniel 12" /> · sealed</span>
+                        <span><LinkedText text="Revelation 10" /> · opened</span>
                     </div>
                     {#each WHICH_BOOK.pairs as pair}
                         <div class="doc-sd__pair">
                             <p class="doc-sd__pair-side">
-                                <span class="doc-sd__pair-k">Daniel 12</span>
-                                {pair.daniel}
+                                <span class="doc-sd__pair-k"><LinkedText text="Daniel 12" /></span>
+                                <LinkedText text={pair.daniel} />
                             </p>
                             <p class="doc-sd__pair-side doc-sd__pair-side--answer">
-                                <span class="doc-sd__pair-k">Revelation 10</span>
-                                {pair.revelation}
+                                <span class="doc-sd__pair-k"><LinkedText text="Revelation 10" /></span>
+                                <LinkedText text={pair.revelation} />
                             </p>
                         </div>
                     {/each}
@@ -273,11 +274,11 @@
 
                 <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
                     {#each WHICH_BOOK.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
 
-                <p class="doc-sd__note">{WHICH_BOOK.note}</p>
+                <p class="doc-sd__note"><LinkedText text={WHICH_BOOK.note} /></p>
             </div>
         </section>
 
@@ -286,20 +287,20 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow">The one difference between the scenes</p>
                 <h2 class="doc-sd__h2">Water only, then water and land.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{SEA_AND_EARTH.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={SEA_AND_EARTH.lede} /></p>
 
                 <div class="doc-sd__grid doc-sd__grid--2">
                     {#each SEA_AND_EARTH.pair as item}
                         <article class="doc-sd__card doc-sd__card--face">
-                            <p class="doc-sd__card-k">{item.who}</p>
-                            <h3 class="doc-sd__card-title">{item.term}</h3>
-                            <p class="doc-sd__body">{item.meaning}</p>
-                            <p class="doc-sd__refs">{item.refs}</p>
+                            <p class="doc-sd__card-k"><LinkedText text={item.who} /></p>
+                            <h3 class="doc-sd__card-title"><LinkedText text={item.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
                         </article>
                     {/each}
                 </div>
 
-                <p class="doc-sd__note">{SEA_AND_EARTH.note}</p>
+                <p class="doc-sd__note"><LinkedText text={SEA_AND_EARTH.note} /></p>
             </div>
         </section>
 
@@ -310,13 +311,13 @@
                 <h2 class="doc-sd__h2">Not the end of time - the end of the waiting.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {TIME_NO_LONGER.quote}
-                    <cite>{TIME_NO_LONGER.refs}</cite>
+                    <LinkedText text={TIME_NO_LONGER.quote} />
+                    <cite><LinkedText text={TIME_NO_LONGER.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__prose doc-sd__prose--wide">
                     {#each TIME_NO_LONGER.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
             </div>
@@ -325,52 +326,52 @@
         <!-- =============================== THUNDERS =============================== -->
         <section class="doc-sd__band" id="the-seven-thunders" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 10:3-4</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 10:3-4" /></p>
                 <h2 class="doc-sd__h2">Seven thunders, and two sons of thunder.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {THUNDERS.quote}
-                    <cite>{THUNDERS.refs}</cite>
+                    <LinkedText text={THUNDERS.quote} />
+                    <cite><LinkedText text={THUNDERS.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__split">
                     <div class="doc-sd__prose">
                         {#each THUNDERS.reading as para}
-                            <p class="doc-sd__body">{para}</p>
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
                     </div>
 
                     <dl class="doc-sd__keys">
                         {#each THUNDERS.keys as key}
                             <div class="doc-sd__key">
-                                <dt>{key.term}</dt>
+                                <dt><LinkedText text={key.term} /></dt>
                                 <dd>
-                                    {key.meaning}
-                                    <span class="doc-sd__key-refs">{key.refs}</span>
+                                    <LinkedText text={key.meaning} />
+                                    <span class="doc-sd__key-refs"><LinkedText text={key.refs} /></span>
                                 </dd>
                             </div>
                         {/each}
                     </dl>
                 </div>
 
-                <p class="doc-sd__note">{THUNDERS.note}</p>
+                <p class="doc-sd__note"><LinkedText text={THUNDERS.note} /></p>
             </div>
         </section>
 
         <!-- =========================== SWEET AND BITTER =========================== -->
         <section class="doc-sd__band doc-sd__band--alt" id="sweet-and-bitter" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 10:9-10</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 10:9-10" /></p>
                 <h2 class="doc-sd__h2">Sweet in the mouth. Bitter in the belly.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {SWEET_AND_BITTER.quote}
-                    <cite>{SWEET_AND_BITTER.refs}</cite>
+                    <LinkedText text={SWEET_AND_BITTER.quote} />
+                    <cite><LinkedText text={SWEET_AND_BITTER.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__prose doc-sd__prose--wide">
                     {#each SWEET_AND_BITTER.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
 
@@ -378,19 +379,19 @@
                      the objections to it - raised in the study itself. -->
                 <div class="doc-sd__turn">
                     <p class="doc-sd__eyebrow">The only fit anyone has produced</p>
-                    <p class="doc-sd__lede doc-sd__lede--tight">{SWEET_AND_BITTER.fit.lede}</p>
+                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={SWEET_AND_BITTER.fit.lede} /></p>
 
                     <div class="doc-sd__prose doc-sd__prose--wide">
                         {#each SWEET_AND_BITTER.fit.points as point}
-                            <p class="doc-sd__body">{point}</p>
+                            <p class="doc-sd__body"><LinkedText text={point} /></p>
                         {/each}
                     </div>
 
                     <div class="doc-sd__grid doc-sd__grid--2">
                         {#each SWEET_AND_BITTER.fit.fruits as fruit}
                             <article class="doc-sd__card doc-sd__card--face">
-                                <h3 class="doc-sd__card-title">{fruit.term}</h3>
-                                <p class="doc-sd__body">{fruit.meaning}</p>
+                                <h3 class="doc-sd__card-title"><LinkedText text={fruit.term} /></h3>
+                                <p class="doc-sd__body"><LinkedText text={fruit.meaning} /></p>
                             </article>
                         {/each}
                     </div>
@@ -398,16 +399,16 @@
 
                 <div class="doc-sd__turn">
                     <p class="doc-sd__eyebrow">And what is still open</p>
-                    <p class="doc-sd__lede doc-sd__lede--tight">{SWEET_AND_BITTER.objections.lede}</p>
+                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={SWEET_AND_BITTER.objections.lede} /></p>
 
                     <div class="doc-sd__claims">
                         {#each SWEET_AND_BITTER.objections.items as item}
                             <article class="doc-sd__claim">
-                                <p class="doc-sd__claim-text">“{item.claim}”</p>
+                                <p class="doc-sd__claim-text">“<LinkedText text={item.claim} />”</p>
                                 <div class="doc-sd__claim-ans">
                                     <span class="doc-sd__claim-k">Where it stands</span>
-                                    <p class="doc-sd__body">{item.answer}</p>
-                                    {#if item.refs}<p class="doc-sd__refs">{item.refs}</p>{/if}
+                                    <p class="doc-sd__body"><LinkedText text={item.answer} /></p>
+                                    {#if item.refs}<p class="doc-sd__refs"><LinkedText text={item.refs} /></p>{/if}
                                 </div>
                             </article>
                         {/each}
@@ -421,37 +422,37 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow">What was shut up inside the book</p>
                 <h2 class="doc-sd__h2">Not all of Daniel was dark.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{WHAT_WAS_SEALED.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={WHAT_WAS_SEALED.lede} /></p>
 
                 <ol class="doc-sd__reasons">
                     {#each WHAT_WAS_SEALED.items as item, i}
                         <li class="doc-sd__reason">
                             <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                            <h3 class="doc-sd__reason-title">{item.term}</h3>
-                            <p class="doc-sd__body">{item.meaning}</p>
-                            <p class="doc-sd__refs">{item.refs}</p>
+                            <h3 class="doc-sd__reason-title"><LinkedText text={item.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
                         </li>
                     {/each}
                 </ol>
 
-                <p class="doc-sd__note">{WHAT_WAS_SEALED.verdict}</p>
+                <p class="doc-sd__note"><LinkedText text={WHAT_WAS_SEALED.verdict} /></p>
             </div>
         </section>
 
         <!-- ============================= WHAT FOLLOWS ============================= -->
         <section class="doc-sd__band doc-sd__band--alt" id="what-follows" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 10:11 - 11:3</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 10:11" /> - 11:3</p>
                 <h2 class="doc-sd__h2">An open book, and four things that come out of it.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{WHAT_FOLLOWS.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={WHAT_FOLLOWS.lede} /></p>
 
                 <dl class="doc-sd__keys doc-sd__keys--pair">
                     {#each WHAT_FOLLOWS.steps as step}
                         <div class="doc-sd__key">
-                            <dt>{step.term}</dt>
+                            <dt><LinkedText text={step.term} /></dt>
                             <dd>
-                                {step.meaning}
-                                <span class="doc-sd__key-refs">{step.refs}</span>
+                                <LinkedText text={step.meaning} />
+                                <span class="doc-sd__key-refs"><LinkedText text={step.refs} /></span>
                             </dd>
                         </div>
                     {/each}
@@ -459,18 +460,18 @@
 
                 <div class="doc-sd__turn">
                     <p class="doc-sd__eyebrow">The two witnesses, in short</p>
-                    <p class="doc-sd__lede doc-sd__lede--tight">{WHAT_FOLLOWS.witnesses.lede}</p>
+                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={WHAT_FOLLOWS.witnesses.lede} /></p>
 
                     <div class="doc-sd__prose doc-sd__prose--wide">
                         {#each WHAT_FOLLOWS.witnesses.points as point}
-                            <p class="doc-sd__body">{point}</p>
+                            <p class="doc-sd__body"><LinkedText text={point} /></p>
                         {/each}
-                        <p class="doc-sd__refs">{WHAT_FOLLOWS.witnesses.refs}</p>
+                        <p class="doc-sd__refs"><LinkedText text={WHAT_FOLLOWS.witnesses.refs} /></p>
                     </div>
 
                     <div class="doc-sd__actions doc-sd__actions--inline">
-                        <a href="/the-two-witnesses" class="doc-sd__btn">
-                            The two witnesses
+                        <a href="/temple-measured" class="doc-sd__btn">
+                            The temple measured
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
                             </svg>
@@ -483,24 +484,24 @@
         <!-- =============================== TIMELINE =============================== -->
         <section class="doc-sd__band" id="where-it-sits" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Daniel 7, enlarged into two histories</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Daniel 7" />, enlarged into two histories</p>
                 <h2 class="doc-sd__h2">Where the ministry actually belongs.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{TIMELINE.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={TIMELINE.lede} /></p>
 
                 <div class="doc-sd__grid doc-sd__grid--2">
                     {#each TIMELINE.tracks as track}
                         <article class="doc-sd__card doc-sd__card--face">
-                            <p class="doc-sd__card-k">{track.who}</p>
-                            <h3 class="doc-sd__card-title">{track.term}</h3>
-                            <p class="doc-sd__body">{track.meaning}</p>
-                            <p class="doc-sd__refs">{track.refs}</p>
+                            <p class="doc-sd__card-k"><LinkedText text={track.who} /></p>
+                            <h3 class="doc-sd__card-title"><LinkedText text={track.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={track.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={track.refs} /></p>
                         </article>
                     {/each}
                 </div>
 
                 <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
                     {#each TIMELINE.placement as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
             </div>
@@ -510,11 +511,11 @@
         <section class="doc-sd__close" id="the-verdict" use:reveal>
             <p class="doc-sd__eyebrow">What the chapter is for</p>
             <h2 class="doc-sd__close-title">The key to the finishing of the mystery.</h2>
-            <p class="doc-sd__lede">{VERDICT.lede}</p>
+            <p class="doc-sd__lede"><LinkedText text={VERDICT.lede} /></p>
 
             <div class="doc-sd__prose doc-sd__prose--wide">
                 {#each VERDICT.points as point}
-                    <p class="doc-sd__body">{point}</p>
+                    <p class="doc-sd__body"><LinkedText text={point} /></p>
                 {/each}
             </div>
 

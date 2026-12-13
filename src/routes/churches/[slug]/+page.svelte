@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import VerseRefs from '$lib/components/VerseRefs.svelte';
@@ -57,14 +58,14 @@
             <nav class="doc-cd__crumbs" aria-label="Breadcrumb">
                 <a href="/churches">The Seven Churches</a>
                 <span aria-hidden="true">·</span>
-                <span>Letter {num} / {total}</span>
+                <span>Letter <LinkedText text={num} /> / <LinkedText text={total} /></span>
             </nav>
 
             <p class="doc-cd__eyebrow"><VerseRefs refs={church.reference} /></p>
-            <h1 class="doc-cd__title">{church.name}</h1>
-            <p class="doc-cd__meaning">{church.meaning}</p>
+            <h1 class="doc-cd__title"><LinkedText text={church.name} /></h1>
+            <p class="doc-cd__meaning"><LinkedText text={church.meaning} /></p>
             <p class="doc-cd__lede">
-                Christianity under <span class="doc-cd__env">{church.under}</span>
+                Christianity under <span class="doc-cd__env"><LinkedText text={church.under} /></span>
             </p>
         </header>
 
@@ -84,15 +85,15 @@
                 </div>
                 <div class="doc-cd__meta">
                     <p class="doc-cd__meta-label">Began</p>
-                    <p class="doc-cd__meta-value">{church.began} <span class="doc-cd__open">→ the end</span></p>
+                    <p class="doc-cd__meta-value"><LinkedText text={church.began} /> <span class="doc-cd__open">→ the end</span></p>
                 </div>
                 <div class="doc-cd__meta">
                     <p class="doc-cd__meta-label">Size</p>
-                    <p class="doc-cd__meta-value">{church.size}</p>
+                    <p class="doc-cd__meta-value"><LinkedText text={church.size} /></p>
                 </div>
                 <div class="doc-cd__meta">
                     <p class="doc-cd__meta-label">Position</p>
-                    <p class="doc-cd__meta-value">Church {num} of {total}</p>
+                    <p class="doc-cd__meta-value">Church <LinkedText text={num} /> of <LinkedText text={total} /></p>
                 </div>
 
                 <nav class="doc-cd__contents" aria-label="Further reading">
@@ -105,20 +106,20 @@
             <div class="doc-cd__main">
                 <blockquote class="doc-cd__state">
                     <span class="doc-cd__state-k">The state it is found in</span>
-                    <p>“{church.condition}”</p>
+                    <p>“<LinkedText text={church.condition} />”</p>
                     <cite><VerseRefs refs={church.reference} /></cite>
                 </blockquote>
 
                 {#if data.detail}
-    <p class="doc-cd__lead">{data.detail.intro}</p>
+    <p class="doc-cd__lead"><LinkedText text={data.detail.intro} /></p>
                 {/if}
 
                 <section class="doc-cd__section">
                     <h2 class="doc-cd__heading">The condition</h2>
-                    <p class="doc-cd__p">{church.body}</p>
+                    <p class="doc-cd__p"><LinkedText text={church.body} /></p>
                     <p class="doc-cd__p doc-cd__p--note">
                         <span class="doc-cd__k">Where it began</span>
-                        {church.beganNote}
+                        <LinkedText text={church.beganNote} />
                     </p>
                 </section>
 
@@ -127,28 +128,28 @@
                          people, and something standing among them that is not. -->
                     <section class="doc-cd__section">
                         <h2 class="doc-cd__heading">The other party addressed</h2>
-                        <p class="doc-cd__p">{church.second}</p>
+                        <p class="doc-cd__p"><LinkedText text={church.second} /></p>
                     </section>
                 {/if}
 
                 {#if church.today}
                     <section class="doc-cd__section">
                         <h2 class="doc-cd__heading">Where it is found now</h2>
-                        <p class="doc-cd__p">{church.today}</p>
+                        <p class="doc-cd__p"><LinkedText text={church.today} /></p>
                     </section>
                 {/if}
 
                 {#if data.detail}
                     {#each data.detail.sections as section}
                         <section class="doc-cd__section">
-                            <h2 class="doc-cd__heading">{section.heading}</h2>
+                            <h2 class="doc-cd__heading"><LinkedText text={section.heading} /></h2>
                             {#each section.paragraphs as para}
-                                <p class="doc-cd__p">{para}</p>
+                                <p class="doc-cd__p"><LinkedText text={para} /></p>
                             {/each}
                             {#if section.verses?.length}
                                 {#each section.verses as v}
                                     <blockquote class="doc-cd__verse">
-                                        {#if v.text}<p>“{v.text}”</p>{/if}
+                                        {#if v.text}<p>“<LinkedText text={v.text} />”</p>{/if}
                                         <cite><VerseRefs refs={v.ref} /></cite>
                                     </blockquote>
                                 {/each}
@@ -158,13 +159,13 @@
 
                     <blockquote class="doc-cd__state">
                         <span class="doc-cd__state-k">In one line</span>
-                        <p>{data.detail.pullQuote}</p>
+                        <p><LinkedText text={data.detail.pullQuote} /></p>
                     </blockquote>
 
                     <section class="doc-cd__section">
                         <h2 class="doc-cd__heading">What to take from it</h2>
                         <ul class="doc-cd__take">
-                            {#each data.detail.takeaways as t}<li>{t}</li>{/each}
+                            {#each data.detail.takeaways as t}<li><LinkedText text={t} /></li>{/each}
                         </ul>
                         <p class="doc-cd__refs">
                             <span class="doc-cd__k">Key verses</span>
@@ -178,15 +179,15 @@
                     <dl class="doc-cd__lines">
                         <div>
                             <dt>The verdict</dt>
-                            <dd>{church.verdict}</dd>
+                            <dd><LinkedText text={church.verdict} /></dd>
                         </div>
                         <div>
                             <dt>The counsel</dt>
-                            <dd class="doc-cd__scripture">“{church.counsel}”</dd>
+                            <dd class="doc-cd__scripture">“<LinkedText text={church.counsel} />”</dd>
                         </div>
                         <div>
                             <dt>To him that overcometh</dt>
-                            <dd class="doc-cd__scripture">{church.promise}</dd>
+                            <dd class="doc-cd__scripture"><LinkedText text={church.promise} /></dd>
                         </div>
                     </dl>
                 </section>

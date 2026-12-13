@@ -16,7 +16,8 @@
      *   section?: string,
      *   within?: { href: string, label: string },
      *   walk?: { back?: WalkLink | null, next?: WalkLink | null },
-     *   pending?: string
+     *   pending?: string,
+     *   book?: { title: string, author: string, href: string } | null
      * }}
      */
     let {
@@ -25,7 +26,8 @@
         section = "Christ's Kingdom",
         within = { href: '/the-kingdom', label: 'The kingdom of God' },
         walk = {},
-        pending = ''
+        pending = '',
+        book = null
     } = $props();
 
     const sections = $derived(study.sections ?? []);
@@ -106,12 +108,12 @@
                 <nav class="doc-sd__crumbs" aria-label="Breadcrumb">
                     <a href="/the-kingdom">The Kingdom</a>
                     <span aria-hidden="true">·</span>
-                    <span>{study.eyebrow}</span>
+                    <span><LinkedText text={study.eyebrow} /></span>
                 </nav>
 
                 <p class="doc-sd__eyebrow"><VerseRefs refs={study.reference} /></p>
-                <h1 class="doc-sd__title">{study.question}</h1>
-                <p class="doc-sd__lede">{study.subtitle}</p>
+                <h1 class="doc-sd__title"><LinkedText text={study.question} /></h1>
+                <p class="doc-sd__lede"><LinkedText text={study.subtitle} /></p>
             </div>
         </header>
 
@@ -125,7 +127,7 @@
                 {#if study.answerShort}
                     <div class="doc-sd__meta">
                         <p class="doc-sd__meta-label">{study.answerLabel ?? 'The answer, in short'}</p>
-                        <p class="doc-sd__meta-value">{study.answerShort}</p>
+                        <p class="doc-sd__meta-value"><LinkedText text={study.answerShort} /></p>
                     </div>
                 {/if}
                 {#if within}
@@ -161,7 +163,7 @@
             <div class="doc-sd__main">
                 {#if study.passage}
                     <blockquote class="doc-sd__passage">
-                        <p>{study.passage}</p>
+                        <p><LinkedText text={study.passage} /></p>
                         <cite><VerseRefs refs={study.passageCite ?? study.reference} /></cite>
                     </blockquote>
                 {/if}
@@ -171,7 +173,7 @@
                 {/if}
 
                 {#if pending && !sections.length}
-                    <p class="doc-sd__pending">{pending}</p>
+                    <p class="doc-sd__pending"><LinkedText text={pending} /></p>
                 {/if}
 
                 {#each sections as section}
@@ -180,7 +182,7 @@
                         id={section.heading ? anchor(section.heading) : undefined}
                     >
                         {#if section.heading}
-                            <h2 class="doc-sd__heading">{section.heading}</h2>
+                            <h2 class="doc-sd__heading"><LinkedText text={section.heading} /></h2>
                         {/if}
                         {#each section.paragraphs ?? [] as paragraph}
                             <p class="doc-sd__p"><LinkedText text={paragraph} /></p>
@@ -195,6 +197,14 @@
                         {/if}
                     </section>
                 {/each}
+
+                {#if book}
+                    <a class="doc-sd__book" href={book.href}>
+                        <span class="doc-sd__walk-dir">Read the book →</span>
+                        <span class="doc-sd__book-title">{book.title}</span>
+                        <span class="doc-sd__book-by">by {book.author}</span>
+                    </a>
+                {/if}
 
                 {#if study.keyPoints?.length}
                     <section class="doc-sd__section">
@@ -541,6 +551,29 @@
         font-family: 'JetBrains Mono', ui-monospace, monospace;
         font-size: 0.8rem;
     }
+
+    /* A book that carries the study further, opened in the reader. */
+    .doc-sd__book {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+        padding: clamp(1.5rem, 3vw, 2rem);
+        border: 1px solid var(--doc-line);
+        border-left: 2px solid var(--doc-ember);
+        text-decoration: none;
+        transition: background 0.3s ease;
+    }
+    .doc-sd__book:hover { background: var(--doc-line-soft); }
+    .doc-sd__book-title {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+        color: var(--doc-ink);
+        line-height: 1.2;
+        transition: color 0.3s ease;
+    }
+    .doc-sd__book:hover .doc-sd__book-title { color: var(--doc-ember-soft); }
+    .doc-sd__book-by { font-size: 0.95rem; color: var(--doc-muted); }
 
     /* --------------------------- Walk-through --------------------------- */
     .doc-sd__walk {

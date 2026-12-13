@@ -109,7 +109,7 @@
             <span class="doc-kd__hero-veil" aria-hidden="true"></span>
 
             <div class="doc-kd__hero-text">
-                <p class="doc-kd__eyebrow">{study.eyebrow}</p>
+                <p class="doc-kd__eyebrow"><LinkedText text={study.eyebrow} /></p>
                 <h1 class="doc-kd__title" aria-label="The Kingdom">
                     <span class="doc-kd__title-the" aria-hidden="true">The</span>
                     <span class="doc-kd__wordmark" aria-hidden="true">
@@ -120,7 +120,7 @@
                         <span class="doc-kd__wordmark-face">Kingdom</span>
                     </span>
                 </h1>
-                <p class="doc-kd__lede">{study.subtitle}</p>
+                <p class="doc-kd__lede"><LinkedText text={study.subtitle} /></p>
             </div>
 
             <HeroExpand src={study.hero.src} alt={study.hero.alt} caption={study.hero.caption} />
@@ -130,17 +130,17 @@
         <section class="doc-kd__whole" use:reveal>
             <div>
                 <p class="doc-kd__eyebrow">The question</p>
-                <h2 class="doc-kd__h2">{study.question}</h2>
+                <h2 class="doc-kd__h2"><LinkedText text={study.question} /></h2>
                 <p class="doc-kd__body doc-kd__body--gap"><LinkedText text={study.summary} /></p>
                 <ul class="doc-kd__chips" aria-label="What the kingdom has been mistaken for">
                     {#each study.misreadings ?? [] as item}
-                        <li>{item}</li>
+                        <li><LinkedText text={item} /></li>
                     {/each}
                 </ul>
             </div>
             <div class="doc-kd__thesis">
-                <p class="doc-kd__thesis-line">{study.thesis}</p>
-                <p class="doc-kd__thesis-note">{study.thesisNote}</p>
+                <p class="doc-kd__thesis-line"><LinkedText text={study.thesis} /></p>
+                <p class="doc-kd__thesis-note"><LinkedText text={study.thesisNote} /></p>
             </div>
         </section>
 
@@ -149,7 +149,7 @@
             <div class="doc-kd__frame-text">
                 <p class="doc-kd__eyebrow">The answer Jesus gave</p>
                 <blockquote class="doc-kd__quote">
-                    <p>“{study.passage}”</p>
+                    <p>“<LinkedText text={study.passage} />”</p>
                     <cite><VerseRefs refs={study.passageCite} /></cite>
                 </blockquote>
                 <p class="doc-kd__body"><LinkedText text={study.answer} /></p>
@@ -192,7 +192,7 @@
             >
                 <header class="doc-kd__sec-head">
                     <p class="doc-kd__q">{pad(i + 1)} · The kingdom</p>
-                    <h2 class="doc-kd__h2">{section.heading}</h2>
+                    <h2 class="doc-kd__h2"><LinkedText text={section.heading} /></h2>
                 </header>
 
                 <div class:doc-kd__split={!!section.quote}>
@@ -229,8 +229,8 @@
                 <div class="doc-kd__aspect" id={aspect.id}>
                     <div class="doc-kd__aspect-head">
                         <span class="doc-kd__num">Aspect {pad(a + 1)}</span>
-                        <h3 class="doc-kd__aspect-title">{aspect.title}</h3>
-                        <p class="doc-kd__body">{aspect.lede}</p>
+                        <h3 class="doc-kd__aspect-title"><LinkedText text={aspect.title} /></h3>
+                        <p class="doc-kd__body"><LinkedText text={aspect.lede} /></p>
                     </div>
                     <ul class="doc-kd__cards">
                         {#each parablesFor(aspect.id) as parable}
@@ -257,7 +257,7 @@
         <section class="doc-kd__gospel" use:reveal>
             <p class="doc-kd__eyebrow">The message before the end</p>
             <blockquote class="doc-kd__gospel-quote">
-                <p>“{GOSPEL_OF_THE_KINGDOM.passage}”</p>
+                <p>“<LinkedText text={GOSPEL_OF_THE_KINGDOM.passage} />”</p>
                 <cite><VerseRefs refs={GOSPEL_OF_THE_KINGDOM.passageCite} /></cite>
             </blockquote>
             <p class="doc-kd__body">

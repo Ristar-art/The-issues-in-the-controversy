@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import { onMount } from 'svelte';
     import { THRONE_ELEMENTS } from '$lib/data/revelation-4.js';
 
@@ -62,7 +63,7 @@
             <p class="scene__fallback-title">This scene needs WebGL.</p>
             <p class="scene__fallback-note">
                 Your browser could not open a 3D context. The chapter itself is the better source:
-                Revelation 4.
+                <LinkedText text="Revelation 4" />.
             </p>
         </div>
     {:else if !ready}

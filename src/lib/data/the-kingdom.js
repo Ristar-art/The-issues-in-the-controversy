@@ -179,6 +179,15 @@ export const KINGDOM_STUDY = {
 export const KINGDOM_HREF = '/the-kingdom';
 export const GOSPEL_HREF = '/the-kingdom/the-gospel-of-the-kingdom';
 
+// The book that sets the gospel of the kingdom out at length, read as a book
+// at /the-kingdom/the-gospel-of-the-kingdom/the-good-news-is-better-than-you-think.
+export const GOOD_NEWS_BOOK = {
+	title: 'The Good News Is Better Than You Think',
+	author: 'David Clayton',
+	pdf: '/pdfs/the-good-news-is-better-than-you-think.pdf',
+	href: `${GOSPEL_HREF}/the-good-news-is-better-than-you-think`
+};
+
 // /the-kingdom/the-gospel-of-the-kingdom — the good news itself, read in the
 // article layout. For now it holds the one section the hub used to end on.
 export const GOSPEL_OF_THE_KINGDOM = {
@@ -223,6 +232,7 @@ export const GOSPEL_OF_THE_KINGDOM = {
 	],
 
 	related: [
+		{ label: `Read the book: ${GOOD_NEWS_BOOK.title}`, href: GOOD_NEWS_BOOK.href },
 		{ label: 'The kingdom of God', href: KINGDOM_HREF },
 		{ label: 'The parables of the kingdom', href: `${KINGDOM_HREF}#parables` },
 		{ label: 'The overview and the chart', href: '/overview' }

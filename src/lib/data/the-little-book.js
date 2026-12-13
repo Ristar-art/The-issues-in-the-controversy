@@ -40,7 +40,7 @@ export const THE_BREAK = {
 	],
 	reading: [
 		'The question is not whether the break is there. Anyone reading the chapters straight through meets it. The question is what the break means, and there are only two answers available. Either the little book and the two witnesses belong in time where they stand in the text - somewhere between the sixth trumpet and the seventh - or they belong somewhere else, and God has placed the record of them here for a reason.',
-		'This study takes the second answer. The trumpets are not past history; they are the seven last plagues, told from the side of apostate Christendom. Nothing in Revelation 10 and 11 can be happening in the middle of the plagues: an angel stands with a book of invitation open in his hand, and a man is told he must prophesy again before many peoples and nations and tongues and kings. That is mercy, and mercy is over before the first plague falls.',
+		'The obviouse choice here is the second option. The trumpets are not past history; they are the seven last plagues, told from the side of apostate Christendom. Nothing in Revelation 10 and 11 can be happening in the middle of the plagues: an angel stands with a book of invitation open in his hand, and a man is told he must prophesy again before many peoples and nations and tongues and kings. That is mercy, and mercy is over before the first plague falls.',
 		'So the record is out of its chronological place, and placed where it is on purpose. The reason is given in the chapter itself. In the days of the voice of the seventh angel the mystery of God is to be finished - and before the greatest event of the ages, God stops the clock and shows what leads up to it.'
 	],
 	pivot:
@@ -126,7 +126,7 @@ export const THE_MYSTERY = {
 	kingdom: {
 		quote: 'The kingdoms of this world are become the kingdoms of our Lord, and of his Christ; and he shall reign for ever and ever.',
 		refs: 'Revelation 11:15',
-		note: 'Christ has reigned in a sense since the cross - Revelation 12 has the voice in heaven saying now is come salvation and strength and the kingdom of our God, when the dragon was cast out. That was the beginning. This is the end of it. The nations are not yet under the dominion of Christ; when the seventh angel sounds, they are.'
+		note: 'Christ has reigned in a sense since the pentecost - Revelation 12 has the voice in heaven saying now is come salvation and strength and the kingdom of our God, when the dragon was cast out. That was the beginning. This is the end of it. The nations are not yet under the dominion of Christ; when the seventh angel sounds, they are.'
 	}
 };
 
@@ -382,7 +382,7 @@ export const WHAT_FOLLOWS = {
 		points: [
 			'They are not the Old and New Testaments. They appear in Zechariah as the two olive trees and the two candlesticks that stand before the God of the whole earth, and when Zechariah wrote there was no New Testament for them to be.',
 			'They carry the marks of two men. Power to shut heaven and to call fire down is Elijah. Power to smite the earth with plagues and to turn waters to blood is Moses. And Malachi puts those two names together at the end of time - remember the law of Moses my servant, and I will send you Elijah the prophet before the great and dreadful day of the Lord.',
-			'Neither is to come in person. When God promised Elijah, Luke explains the promise: John went before in the spirit and power of Elijah. So ask what spirit stood behind each man. Elijah left no sermon and no prophecy; what he left was power. Moses is the word - the law, the book, a whole religion built on did not Moses say. One witness is the power of the Spirit and the other the authority of the word, and they are the two Christ named as testifying of him: the scriptures testify of me, and when the Comforter is come, he shall testify of me.',
+			'Neither is to come in person. When God promised Elijah, Luke explains the promise: John went before in the spirit and power of Elijah. So ask what spirit stood behind each man. Elijah left no sermon and no prophecy; what he left was power. Moses is the word - the law, the book, a whole religion built on "did not Moses say?". One witness is the power of the Spirit and the other the authority of the word, and they are the two Christ named as testifying of him: the scriptures testify of me, and when the Comforter is come, he shall testify of me.',
 			'They prophesy through a people. The two witnesses are the work of the sealed company - but God names the witnesses as the word and the Spirit, and not the company, because the power is not theirs.'
 		],
 		refs: 'Zechariah 4:3, 11-14; Malachi 4:4-5; Luke 1:17; John 5:39; 15:26'

@@ -24,78 +24,6 @@ export const TITLE = 'The Two Witnesses';
 export const SUBTITLE =
 	'Not two men, and not two Testaments. The word of God and the Spirit of God, given power again, prophesying through a people in the time when the kingdom of Christ is being examined.';
 
-/** Why the chapter is where it is, and what it is answering. */
-export const CONTINUITY = {
-	lede: 'John never wrote a chapter eleven. The division is ours, and reading across it is what keeps the argument whole.',
-	quote: 'And he said unto me, Thou must prophesy again before many peoples, and nations, and tongues, and kings.',
-	refs: 'Revelation 10:11',
-	reading: [
-		'That is the last sentence before the break. An angel has come down with a book that was sealed and is now open, a man has eaten it and found it sweet and then bitter, and he is told he must prophesy again. Ask what the reader should expect to see next, and there is only one answer: somebody prophesying.',
-		'And that is exactly what comes. A reed is given, the temple is measured, and then - I will give power unto my two witnesses, and they shall prophesy. The commission in chapter 10 and the power in chapter 11 are one movement. The witnesses prophesy because the little book has been opened.',
-		'This is why the common reading breaks down. It takes the first half of verse 2 as the judgment, agrees that the judgment is modern, and then, at the second half of the same verse, jumps back fifteen hundred years to the Dark Ages - in the middle of a sentence, with nothing in the text asking for it. Ask what the Dark Ages have to do with the opening of the little book, and no reason is offered. There is none. The narrative is going forward, not backward.'
-	],
-	note:
-		'Keep the larger frame in view as well. Revelation is the judgment of two kingdoms, and chapters 5 to 11 examine the kingdom of Christ. Satan accused God\'s government; God is putting that government on display. When he wanted to show his character he needed one man, his Son. To show his government he needed a kingdom - a whole people - and that is what the church is for.'
-};
-
-/** Revelation 11:1-2 - the reed, the temple, the court left out. */
-export const THE_TEMPLE = {
-	quote: 'And there was given me a reed like unto a rod: and the angel stood, saying, Rise, and measure the temple of God, and the altar, and them that worship therein.',
-	refs: 'Revelation 11:1',
-	lede: 'A temple is named, and in the New Testament the word has only three possible referents. Which one is meant settles what the measuring is.',
-	candidates: [
-		{
-			term: 'The temple in heaven',
-			meaning: 'Real, and present throughout the book - but it is not the thing under assessment here. A sanctuary God built needs no measuring.',
-			refs: 'Revelation 11:19'
-		},
-		{
-			term: 'The body of the believer',
-			meaning: 'Know ye not that your body is the temple of the Holy Ghost? True, and included in the third sense rather than standing apart from it.',
-			refs: '1 Corinthians 6:19'
-		},
-		{
-			term: 'The church',
-			meaning: 'Builded together for an habitation of God through the Spirit - a temple not made with hands, every believer a stone in it. This is the one being measured.',
-			refs: 'Ephesians 2:21-22'
-		}
-	],
-	reading: [
-		'To measure is to assess. Stand a child against the wall and run a rule over his head and you are not decorating him, you are forming a judgment about him. Set him a paper and give him seven out of ten and you have placed a value. Measuring is examination, and the examination of the church is the judgment of the kingdom of Christ.',
-		'So the measuring in Revelation 11 is the same work as the opening of the seals and the sealing of the hundred and forty-four thousand. One period, described three ways. That is the window the witnesses prophesy in.',
-		'The altar is measured too, and the altar is the place of prayer - where fire is taken for the incense that goes up with the prayers of the saints, and where the souls of the slain are seen lying. So it is not only a people that is assessed but their communion with God. There are many who carry the name and have little connection behind it, and the altar is where that shows.'
-	],
-	court: {
-		quote: 'But the court which is without the temple leave out, and measure it not; for it is given unto the Gentiles.',
-		refs: 'Revelation 11:2',
-		note:
-			'There could be no plainer statement of whose judgment this is. The outer court - the part of the precinct where the Gentiles were allowed - is left out by command. God is not examining the nations at this point. He is examining his own kingdom. Judgment begins at the house of God, and this is that house.'
-	}
-};
-
-/** Who is really on trial, and the motive that follows from it. */
-export const THE_GOVERNMENT = {
-	lede: 'Almost everything turns on getting this right, because the common version of the judgment puts the wrong party in the dock.',
-	pair: [
-		{
-			who: 'The common emphasis',
-			term: 'Your salvation is in jeopardy',
-			meaning: 'Your name comes up, your record is read, and you had better be striving. It makes the judgment a threat hanging over the believer, and it makes the striving a work done out of fear for oneself. That is an unworthy motive, and it produces exactly the religion it deserves.'
-		},
-		{
-			who: 'What the chapter is doing',
-			term: 'God\'s government is on trial',
-			meaning: 'The question before the universe is whether Christ living inside a people produces the best kind of kingdom. It is not what you can do; it is what Jesus can do through you. The accused is the government of God, and the evidence is his people.'
-		}
-	],
-	reading: [
-		'Every other government in the universe runs the same way: a set of rules outside a man, and force enough to hold him to them. Much of Christianity runs that way too. People will say amen to Christ our righteousness and then go about establishing righteousness by conformity to a list - human effort, propped up with divine help, aimed at a standard.',
-		'God\'s system is not that. It is Christ in you, the hope of glory - righteousness from the inside, because the Lawgiver himself is living in the man. The 144,000 are the demonstration that it works: the best people who have ever lived on this planet, produced by that principle and no other.',
-		'Change the defendant and the motive changes with it. The judgment stops being a threat and becomes a work worth doing. I am not labouring to secure myself - that was settled at the cross. I am labouring because I want my Father\'s government vindicated before the universe.'
-	],
-	refs: 'Colossians 1:27; Revelation 11:1'
-};
-
 /** Revelation 11:3 - power given, and what sackcloth says. */
 export const THE_COMMISSION = {
 	quote: 'And I will give power unto my two witnesses, and they shall prophesy a thousand two hundred and threescore days, clothed in sackcloth.',
@@ -186,7 +114,7 @@ export const TWO_PROPHETS = {
 		points: [
 			'Christ said of John the Baptist: if ye will receive it, this is Elias, which was for to come. John was not Elijah. The angel had told his father what he would be - he shall go before him in the spirit and power of Elias.',
 			'So when God promises to send Elijah, he does not mean the man. He means the spirit and the power that rested on the man, coming again on someone else. And if that is how Elijah comes, that is how Moses comes.',
-			'Which turns the question into a better one. Not who are these two men, but what spirit stood behind each of them? Ask that, and the answer is not hard. Moses is remembered for the law - the word, the book, a whole religion built on did not Moses say. Elijah left no book and, so far as the record goes, no sermon and no prophecy; what he left was power. One is the word of God. The other is the Spirit of God.'
+			'Which turns the question into a better one. Not who are these two men, but what spirit stood behind each of them? Ask that, and the answer is not hard. Moses is remembered for the law - the word, the book, a whole religion built on "did not Moses say". Elijah left no book and, so far as the record goes, no sermon and no prophecy; what he left was power. One is the word of God. The other is the Spirit of God.'
 		],
 		refs: 'Matthew 11:13-14; Luke 1:17'
 	}
@@ -208,7 +136,7 @@ export const WORD_AND_SPIRIT = {
 	reading: [
 		'Testify is the word. These are the two that bear witness of Christ, and apart from them there is only one other witness he ever spoke of - ye shall be witnesses unto me. But people are not a third witness standing beside the other two. People are the channel the other two work through. The scriptures do not hold meetings; the Spirit does not preach without a voice.',
 		'So the two anointed ones standing before the Lord of the whole earth are the word of God and the Spirit of God, and they have been standing there since the beginning - through Zechariah\'s builders, through Pentecost, through every work God has ever done. Two witnesses, one channel, and the channel is a people.',
-		'It is the parable of the virgins in another form. The lamp is the word and the oil is the Spirit, and a lamp without oil lights nothing. Here the olive trees supply the candlestick directly - which is what I will give power means. Not better preaching. The word carried with the power of the Spirit behind it.'
+		'It is the parable of the virgins in another form. The lamp is the word and the oil is the Spirit, and a lamp without oil lights nothing. Here the olive trees supply the candlestick directly - which is what "I will give power" means. Not better preaching. The word carried with the power of the Spirit behind it.'
 	],
 	note:
 		'And it stays the Spirit\'s work and the word\'s work, not the people\'s. That is precisely why God names the witnesses as he does, rather than naming the company he works through. The witnesses prophesy; the 144,000 are where they prophesy from.',
@@ -276,7 +204,7 @@ export const THE_BEAST = {
 		},
 		{
 			term: 'A condition of hopelessness',
-			meaning: 'Fall into a pit with no bottom and you never come out. That is what the figure says: the ultimate in darkness, with nothing to look forward to. It is where Satan spends the thousand years, contemplating what he has done.',
+			meaning: 'Fall into a pit with no bottom and you never come out. That is what the figure says: the ultimate in darkness, with nothing to look forward to. It is where Satan spends the thousand years.',
 			refs: 'Revelation 20:3'
 		},
 		{
@@ -297,23 +225,11 @@ export const THE_BEAST = {
 	}
 };
 
-/** The beast is not the woman. */
-export const NOT_THE_WOMAN = {
-	lede: 'This is where the study parts company with the scenario most of its readers were raised on.',
-	reading: [
-		'The expected ending is a religious power compelling worship, with a day as the point at issue, and the final enemy a church. The chapter here describes something else: a power out of the bottomless pit making war on the word of God and the Spirit of God.',
-		'Revelation 17 settles the relation between the two. A woman rides the beast - an alliance, and a long one, and her false teaching has made the nations drunk. But the ride ends. The ten horns upon the beast hate the whore, and make her desolate and naked, and eat her flesh, and burn her with fire.',
-		'A system does not destroy itself. If the beast destroys the woman, the beast is not the woman - and a power that turns on false religion and on the people of God alike is not defending religion. It is against it.',
-		'The practical lesson is to hold expectations loosely. We are tested by what we did not see coming; a crisis anticipated in every detail would test nobody. Whatever everyone has been taught to watch for, it is safe to assume there are surprises in store.'
-	],
-	refs: 'Revelation 17:3, 16; 13:1'
-};
-
 /** Revelation 11:8 - one city, three names. */
 export const THE_CITY = {
 	quote: 'And their dead bodies shall lie in the street of the great city, which spiritually is called Sodom and Egypt, where also our Lord was crucified.',
 	refs: 'Revelation 11:8',
-	lede: 'Spiritually is the word that tells you how to read it. This is not an address. It is three names for one condition of the world at the moment mercy ends.',
+	lede: '"Spiritually" is the word that tells you how to read it. This is not an address. It is three names for one condition of the world at the moment mercy ends.',
 	names: [
 		{
 			term: 'Sodom',

@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
@@ -59,8 +60,8 @@
                         <img src={symbol.img} alt={symbol.alt} loading="lazy" />
                     </div>
                     <figcaption>
-                        <h2 class="doc-sy__card-title">{symbol.title}</h2>
-                        <p class="doc-sy__card-meaning">{symbol.description}</p>
+                        <h2 class="doc-sy__card-title"><LinkedText text={symbol.title} /></h2>
+                        <p class="doc-sy__card-meaning"><LinkedText text={symbol.description} /></p>
                     </figcaption>
                 </figure>
             {/each}
@@ -96,25 +97,25 @@
 
             {#if groups.length === 0}
                 <div class="doc-sy__state">
-                    <p class="doc-sy__muted">Nothing in the lexicon matches "{query}"</p>
+                    <p class="doc-sy__muted">Nothing in the lexicon matches "<LinkedText text={query} />"</p>
                     <button type="button" onclick={() => (query = '')} class="doc-sy__clear">Clear search</button>
                 </div>
             {:else}
                 {#each groups as group (group.id)}
                     <section class="doc-sy__group" id={group.id}>
                         <header class="doc-sy__group-head">
-                            <h2 class="doc-sy__group-title">{group.title}</h2>
-                            <p class="doc-sy__group-note">{group.note}</p>
+                            <h2 class="doc-sy__group-title"><LinkedText text={group.title} /></h2>
+                            <p class="doc-sy__group-note"><LinkedText text={group.note} /></p>
                         </header>
 
                         <dl class="doc-sy__glossary">
                             {#each group.items as item (item.term)}
                                 <div class="doc-sy__row">
-                                    <dt>{item.term}</dt>
+                                    <dt><LinkedText text={item.term} /></dt>
                                     <dd>
-                                        <p class="doc-sy__meaning">{item.meaning}</p>
+                                        <p class="doc-sy__meaning"><LinkedText text={item.meaning} /></p>
                                         <p class="doc-sy__refs">
-                                            {#each item.refs as ref, i}<span>{ref}</span>{#if i < item.refs.length - 1}<span class="doc-sy__dot" aria-hidden="true">·</span>{/if}{/each}
+                                            {#each item.refs as ref, i}<span><LinkedText text={ref} /></span>{#if i < item.refs.length - 1}<span class="doc-sy__dot" aria-hidden="true">·</span>{/if}{/each}
                                         </p>
                                     </dd>
                                 </div>
@@ -130,7 +131,7 @@
             <p class="doc-sy__eyebrow">How to use it</p>
             <h2 class="doc-sy__close-title">A symbol means what the Bible says it means.</h2>
             <p class="doc-sy__lede">
-                {SYMBOLS_TITLE} is groundwork, not the study itself. Carry these definitions into the
+                <LinkedText text={SYMBOLS_TITLE} /> is groundwork, not the study itself. Carry these definitions into the
                 the prophecies of Daniel and Revelation, and the prophetic pictures start fitting into a shape.
             </p>
             <div class="doc-sy__actions">

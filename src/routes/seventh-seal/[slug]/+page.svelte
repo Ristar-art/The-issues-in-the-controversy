@@ -77,15 +77,15 @@
                     <span aria-hidden="true">·</span>
                     <a href={SEVENTH_SEAL_HREF}>{SEVENTH_SEAL_TITLE}</a>
                     <span aria-hidden="true">·</span>
-                    <span>Trumpet {num} / {total}</span>
+                    <span>Trumpet <LinkedText text={num} /> / <LinkedText text={total} /></span>
                 </nav>
 
-                <p class="doc-sd__eyebrow">{trumpet.era} · <VerseRefs refs={trumpet.reference} />{#if trumpet.woe} · {trumpet.woe}{/if}</p>
-                <h1 class="doc-sd__title">{trumpet.title}</h1>
+                <p class="doc-sd__eyebrow"><LinkedText text={trumpet.era} /> · <VerseRefs refs={trumpet.reference} />{#if trumpet.woe} · <LinkedText text={trumpet.woe} />{/if}</p>
+                <h1 class="doc-sd__title"><LinkedText text={trumpet.title} /></h1>
                 {#if detail.subtitle}
-                    <p class="doc-sd__lede">{detail.subtitle}</p>
+                    <p class="doc-sd__lede"><LinkedText text={detail.subtitle} /></p>
                 {:else}
-                    <p class="doc-sd__lede">{trumpet.body}</p>
+                    <p class="doc-sd__lede"><LinkedText text={trumpet.body} /></p>
                 {/if}
             </div>
         </header>
@@ -99,7 +99,7 @@
                 </div>
                 <div class="doc-sd__meta">
                     <p class="doc-sd__meta-label">Position</p>
-                    <p class="doc-sd__meta-value">Trumpet {num} of {total}</p>
+                    <p class="doc-sd__meta-value">Trumpet <LinkedText text={num} /> of <LinkedText text={total} /></p>
                 </div>
                 <div class="doc-sd__meta">
                     <p class="doc-sd__meta-label">Within</p>
@@ -131,7 +131,7 @@
                 {#if data.written}
                     {#if detail.passage}
                         <blockquote class="doc-sd__passage">
-                            <p>{detail.passage}</p>
+                            <p><LinkedText text={detail.passage} /></p>
                             <cite><VerseRefs refs={trumpet.reference} /></cite>
                         </blockquote>
                     {/if}
@@ -143,7 +143,7 @@
                     {#each sections as section}
                         <section class="doc-sd__section" id={section.heading ? anchor(section.heading) : undefined}>
                             {#if section.heading}
-                                <h2 class="doc-sd__heading">{section.heading}</h2>
+                                <h2 class="doc-sd__heading"><LinkedText text={section.heading} /></h2>
                             {/if}
                             {#each section.paragraphs ?? [] as paragraph}
                                 <p class="doc-sd__p"><LinkedText text={paragraph} /></p>
@@ -184,7 +184,7 @@
                     <div class="doc-sd__pending">
                         <p class="doc-sd__eyebrow doc-sd__eyebrow--dim">In preparation</p>
                         <h2 class="doc-sd__heading">The fuller study on this trumpet is still being written.</h2>
-                        <p class="doc-sd__p">{trumpet.body}</p>
+                        <p class="doc-sd__p"><LinkedText text={trumpet.body} /></p>
                         <p class="doc-sd__p">
                             Until it is here, the introduction to the seventh seal sets out all seven
                             trumpets together, and the series covers the same ground on film.

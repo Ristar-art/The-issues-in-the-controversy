@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
@@ -77,9 +78,9 @@
             />
 
             <div class="doc-sd__hero-text">
-                <p class="doc-sd__eyebrow">Revelation 7 · Between the fifth seal and the sixth</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 7" /> · Between the fifth seal and the sixth</p>
                 <TitleLockup lead="The" word="144,000" photo />
-                <p class="doc-sd__lede">{SUBTITLE}</p>
+                <p class="doc-sd__lede"><LinkedText text={SUBTITLE} /></p>
             </div>
         </section>
 
@@ -90,35 +91,35 @@
                 <h2 class="doc-sd__h2">God asks, because he means to answer.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {QUESTION.quote}
-                    <cite>{QUESTION.refs}</cite>
+                    <LinkedText text={QUESTION.quote} />
+                    <cite><LinkedText text={QUESTION.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__cols">
                     {#each QUESTION.notes as note}
-                        <p class="doc-sd__body">{note}</p>
+                        <p class="doc-sd__body"><LinkedText text={note} /></p>
                     {/each}
                 </div>
 
-                <p class="doc-sd__note">{QUESTION.pivot}</p>
+                <p class="doc-sd__note"><LinkedText text={QUESTION.pivot} /></p>
             </div>
         </section>
 
         <!-- ============================== THE WINDS ============================== -->
         <section class="doc-sd__band" id="the-winds" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 7:1–3</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 7:1–3" /></p>
                 <h2 class="doc-sd__h2">Four angels, holding four winds.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {WINDS.quote}
-                    <cite>{WINDS.refs}</cite>
+                    <LinkedText text={WINDS.quote} />
+                    <cite><LinkedText text={WINDS.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__split">
                     <div class="doc-sd__prose">
                         {#each WINDS.reading as para}
-                            <p class="doc-sd__body">{para}</p>
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
                     </div>
 
@@ -126,8 +127,8 @@
                         <p class="doc-sd__aside-k">What a wind is, in the prophets</p>
                         {#each WINDS.witnesses as w}
                             <blockquote class="doc-sd__quote">
-                                {w.quote}
-                                <cite>{w.refs}</cite>
+                                <LinkedText text={w.quote} />
+                                <cite><LinkedText text={w.refs} /></cite>
                             </blockquote>
                         {/each}
                     </aside>
@@ -140,30 +141,30 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow">When the sealing happens</p>
                 <h2 class="doc-sd__h2">One window, and no other.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{PLACEMENT.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={PLACEMENT.lede} /></p>
 
                 <!-- The sequence, with the one slot the sealing occupies marked.
                      Everything the page later rules out is ruled out here. -->
                 <ol class="doc-sd__track">
                     {#each PLACEMENT.steps as step}
                         <li class="doc-sd__stop" class:doc-sd__stop--here={step.here}>
-                            <span class="doc-sd__stop-era">{step.era} seal</span>
-                            <h3 class="doc-sd__stop-title">{step.title}</h3>
-                            <p class="doc-sd__stop-note">{step.note}</p>
+                            <span class="doc-sd__stop-era"><LinkedText text={step.era} /> seal</span>
+                            <h3 class="doc-sd__stop-title"><LinkedText text={step.title} /></h3>
+                            <p class="doc-sd__stop-note"><LinkedText text={step.note} /></p>
                             {#if step.here}
-                                <p class="doc-sd__flag">{step.here}</p>
+                                <p class="doc-sd__flag"><LinkedText text={step.here} /></p>
                             {/if}
                         </li>
                     {/each}
                 </ol>
 
-                <p class="doc-sd__note">{PLACEMENT.flashback}</p>
+                <p class="doc-sd__note"><LinkedText text={PLACEMENT.flashback} /></p>
 
                 <dl class="doc-sd__keys">
                     {#each PLACEMENT.consequences as item}
                         <div class="doc-sd__key">
-                            <dt>{item.term}</dt>
-                            <dd>{item.meaning}</dd>
+                            <dt><LinkedText text={item.term} /></dt>
+                            <dd><LinkedText text={item.meaning} /></dd>
                         </div>
                     {/each}
                 </dl>
@@ -179,22 +180,22 @@
                 <div class="doc-sd__grid doc-sd__grid--3">
                     {#each SEAL_SENSES as sense}
                         <article class="doc-sd__card">
-                            <h3 class="doc-sd__card-title">{sense.term}</h3>
-                            <p class="doc-sd__body">{sense.meaning}</p>
-                            <p class="doc-sd__refs">{sense.refs}</p>
+                            <h3 class="doc-sd__card-title"><LinkedText text={sense.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={sense.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={sense.refs} /></p>
                         </article>
                     {/each}
                 </div>
 
                 <div class="doc-sd__turn">
                     <p class="doc-sd__eyebrow">And which seal this is not</p>
-                    <p class="doc-sd__lede doc-sd__lede--tight">{SECOND_SEAL.lede}</p>
+                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={SECOND_SEAL.lede} /></p>
 
                     <dl class="doc-sd__keys">
                         {#each SECOND_SEAL.reasons as item}
                             <div class="doc-sd__key">
-                                <dt>{item.term}</dt>
-                                <dd>{item.meaning}</dd>
+                                <dt><LinkedText text={item.term} /></dt>
+                                <dd><LinkedText text={item.meaning} /></dd>
                             </div>
                         {/each}
                     </dl>
@@ -209,13 +210,13 @@
                 <h2 class="doc-sd__h2">A character, not a stamp.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {THE_MARK.quote}
-                    <cite>{THE_MARK.refs}</cite>
+                    <LinkedText text={THE_MARK.quote} />
+                    <cite><LinkedText text={THE_MARK.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__prose doc-sd__prose--wide">
                     {#each THE_MARK.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
 
@@ -223,9 +224,9 @@
                 <div class="doc-sd__grid doc-sd__grid--2">
                     {#each THE_MARK.pair as item}
                         <article class="doc-sd__card doc-sd__card--face">
-                            <h3 class="doc-sd__card-title">{item.term}</h3>
-                            <p class="doc-sd__body">{item.meaning}</p>
-                            <p class="doc-sd__refs">{item.refs}</p>
+                            <h3 class="doc-sd__card-title"><LinkedText text={item.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
                         </article>
                     {/each}
                 </div>
@@ -249,43 +250,43 @@
                     {#each PRINCIPLE as step, i}
                         <li class="doc-sd__reason">
                             <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                            <h3 class="doc-sd__reason-title">{step.step}</h3>
-                            <p class="doc-sd__body">{step.note}</p>
+                            <h3 class="doc-sd__reason-title"><LinkedText text={step.step} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={step.note} /></p>
                         </li>
                     {/each}
                 </ol>
 
                 {#if precedent}
                     <div class="doc-sd__case">
-                        <p class="doc-sd__eyebrow">The precedent · Revelation 5</p>
-                        <h3 class="doc-sd__h3">{precedent.label}</h3>
-                        <p class="doc-sd__body doc-sd__body--intro">{precedent.intro}</p>
+                        <p class="doc-sd__eyebrow">The precedent · <LinkedText text="Revelation 5" /></p>
+                        <h3 class="doc-sd__h3"><LinkedText text={precedent.label} /></h3>
+                        <p class="doc-sd__body doc-sd__body--intro"><LinkedText text={precedent.intro} /></p>
                         <HeardSeen item={precedent} />
                     </div>
                 {/if}
 
                 {#if application}
                     <div class="doc-sd__case">
-                        <p class="doc-sd__eyebrow">The same turn · Revelation 7</p>
-                        <h3 class="doc-sd__h3">{application.label}</h3>
-                        <p class="doc-sd__body doc-sd__body--intro">{application.intro}</p>
+                        <p class="doc-sd__eyebrow">The same turn · <LinkedText text="Revelation 7" /></p>
+                        <h3 class="doc-sd__h3"><LinkedText text={application.label} /></h3>
+                        <p class="doc-sd__body doc-sd__body--intro"><LinkedText text={application.intro} /></p>
                         <HeardSeen item={application} />
 
                         <div class="doc-sd__split doc-sd__split--reading">
                             <div class="doc-sd__prose">
                                 <p class="doc-sd__eyebrow">What it means</p>
                                 {#each application.reading as para}
-                                    <p class="doc-sd__body">{para}</p>
+                                    <p class="doc-sd__body"><LinkedText text={para} /></p>
                                 {/each}
                             </div>
 
                             <dl class="doc-sd__keys">
                                 {#each application.keys as key}
                                     <div class="doc-sd__key">
-                                        <dt>{key.term}</dt>
+                                        <dt><LinkedText text={key.term} /></dt>
                                         <dd>
-                                            {key.meaning}
-                                            <span class="doc-sd__key-refs">{key.refs}</span>
+                                            <LinkedText text={key.meaning} />
+                                            <span class="doc-sd__key-refs"><LinkedText text={key.refs} /></span>
                                         </dd>
                                     </div>
                                 {/each}
@@ -330,9 +331,9 @@
                     {#each NOT_A_NUMBER as item, i}
                         <li class="doc-sd__reason">
                             <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                            <h3 class="doc-sd__reason-title">{item.term}</h3>
-                            <p class="doc-sd__body">{item.meaning}</p>
-                            {#if item.refs}<p class="doc-sd__refs">{item.refs}</p>{/if}
+                            <h3 class="doc-sd__reason-title"><LinkedText text={item.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
+                            {#if item.refs}<p class="doc-sd__refs"><LinkedText text={item.refs} /></p>{/if}
                         </li>
                     {/each}
                 </ol>
@@ -342,9 +343,9 @@
         <!-- =============================== THE TRIBES =============================== -->
         <section class="doc-sd__band" id="the-tribes" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 7:5–8</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 7:5–8" /></p>
                 <h2 class="doc-sd__h2">Twelve tribes - but not Israel’s twelve.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{TRIBES.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={TRIBES.lede} /></p>
 
                 <div class="doc-sd__split doc-sd__split--roll">
                     <div>
@@ -353,8 +354,8 @@
                             {#each TRIBES.list as tribe, i}
                                 <li class="doc-sd__tribe">
                                     <span class="doc-sd__tribe-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                                    <span class="doc-sd__tribe-name">{tribe.name}</span>
-                                    {#if tribe.note}<span class="doc-sd__tribe-note">{tribe.note}</span>{/if}
+                                    <span class="doc-sd__tribe-name"><LinkedText text={tribe.name} /></span>
+                                    {#if tribe.note}<span class="doc-sd__tribe-note"><LinkedText text={tribe.note} /></span>{/if}
                                 </li>
                             {/each}
                         </ol>
@@ -364,8 +365,8 @@
                         <p class="doc-sd__aside-k">Not on the list</p>
                         {#each TRIBES.absent as tribe}
                             <div class="doc-sd__absent">
-                                <h3 class="doc-sd__absent-name">{tribe.name}</h3>
-                                <p class="doc-sd__body">{tribe.note}</p>
+                                <h3 class="doc-sd__absent-name"><LinkedText text={tribe.name} /></h3>
+                                <p class="doc-sd__body"><LinkedText text={tribe.note} /></p>
                             </div>
                         {/each}
                     </aside>
@@ -373,7 +374,7 @@
 
                 <div class="doc-sd__prose doc-sd__prose--wide">
                     {#each TRIBES.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
             </div>
@@ -388,10 +389,10 @@
                 <dl class="doc-sd__keys doc-sd__keys--pair">
                     {#each NOT_JEWS as item}
                         <div class="doc-sd__key">
-                            <dt>{item.term}</dt>
+                            <dt><LinkedText text={item.term} /></dt>
                             <dd>
-                                {item.meaning}
-                                {#if item.refs}<span class="doc-sd__key-refs">{item.refs}</span>{/if}
+                                <LinkedText text={item.meaning} />
+                                {#if item.refs}<span class="doc-sd__key-refs"><LinkedText text={item.refs} /></span>{/if}
                             </dd>
                         </div>
                     {/each}
@@ -408,10 +409,10 @@
                 <div class="doc-sd__claims">
                     {#each MISREADINGS as item}
                         <article class="doc-sd__claim">
-                            <p class="doc-sd__claim-text">“{item.claim}”</p>
+                            <p class="doc-sd__claim-text">“<LinkedText text={item.claim} />”</p>
                             <div class="doc-sd__claim-ans">
                                 <span class="doc-sd__claim-k">Why not</span>
-                                <p class="doc-sd__body">{item.fails}</p>
+                                <p class="doc-sd__body"><LinkedText text={item.fails} /></p>
                             </div>
                         </article>
                     {/each}
@@ -422,20 +423,20 @@
         <!-- ============================ THE TRIBULATION ============================ -->
         <section class="doc-sd__band doc-sd__band--alt" id="the-great-tribulation" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 7:14</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 7:14" /></p>
                 <h2 class="doc-sd__h2">The great tribulation - with the article.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {TRIBULATION.quote}
-                    <cite>{TRIBULATION.refs}</cite>
+                    <LinkedText text={TRIBULATION.quote} />
+                    <cite><LinkedText text={TRIBULATION.refs} /></cite>
                 </blockquote>
 
-                <p class="doc-sd__note">{TRIBULATION.article}</p>
+                <p class="doc-sd__note"><LinkedText text={TRIBULATION.article} /></p>
 
                 <div class="doc-sd__split">
                     <div class="doc-sd__prose">
                         {#each TRIBULATION.reading as para}
-                            <p class="doc-sd__body">{para}</p>
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
                     </div>
 
@@ -443,8 +444,8 @@
                         <p class="doc-sd__aside-k">The time it names</p>
                         {#each TRIBULATION.witnesses as w}
                             <blockquote class="doc-sd__quote">
-                                {w.quote}
-                                <cite>{w.refs}</cite>
+                                <LinkedText text={w.quote} />
+                                <cite><LinkedText text={w.refs} /></cite>
                             </blockquote>
                         {/each}
                     </aside>
@@ -457,22 +458,22 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow">Two companies, two verbs</p>
                 <h2 class="doc-sd__h2">Given, and washed.</h2>
-                <p class="doc-sd__lede doc-sd__lede--tight">{ROBES.lede}</p>
+                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={ROBES.lede} /></p>
 
                 <div class="doc-sd__grid doc-sd__grid--2">
                     {#each ROBES.pair as item}
                         <article class="doc-sd__card doc-sd__card--face">
-                            <p class="doc-sd__card-k">{item.who}</p>
-                            <h3 class="doc-sd__card-title">{item.term}</h3>
-                            <p class="doc-sd__body">{item.meaning}</p>
-                            <p class="doc-sd__refs">{item.refs}</p>
+                            <p class="doc-sd__card-k"><LinkedText text={item.who} /></p>
+                            <h3 class="doc-sd__card-title"><LinkedText text={item.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
                         </article>
                     {/each}
                 </div>
 
                 <div class="doc-sd__prose doc-sd__prose--wide">
                     {#each ROBES.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
             </div>
@@ -485,13 +486,13 @@
                 <h2 class="doc-sd__h2">The pollution of sin, and the day it is dealt with.</h2>
 
                 <blockquote class="doc-sd__pull">
-                    {BLOTTING.quote}
-                    <cite>{BLOTTING.refs}</cite>
+                    <LinkedText text={BLOTTING.quote} />
+                    <cite><LinkedText text={BLOTTING.refs} /></cite>
                 </blockquote>
 
                 <div class="doc-sd__prose doc-sd__prose--wide">
                     {#each BLOTTING.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
 
@@ -499,44 +500,44 @@
                 <div class="doc-sd__grid doc-sd__grid--4">
                     {#each BLOTTING.feasts as feast}
                         <article class="doc-sd__card doc-sd__card--slim">
-                            <h3 class="doc-sd__card-title doc-sd__card-title--sm">{feast.term}</h3>
-                            <p class="doc-sd__body">{feast.meaning}</p>
-                            <p class="doc-sd__refs">{feast.refs}</p>
+                            <h3 class="doc-sd__card-title doc-sd__card-title--sm"><LinkedText text={feast.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={feast.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={feast.refs} /></p>
                         </article>
                     {/each}
                 </div>
 
-                <p class="doc-sd__note">{BLOTTING.closing}</p>
+                <p class="doc-sd__note"><LinkedText text={BLOTTING.closing} /></p>
             </div>
         </section>
 
         <!-- =============================== THE TEMPLE =============================== -->
         <section class="doc-sd__band" id="the-temple" use:reveal>
             <div class="doc-sd__wrap">
-                <p class="doc-sd__eyebrow">Revelation 7:15</p>
+                <p class="doc-sd__eyebrow"><LinkedText text="Revelation 7:15" /></p>
                 <h2 class="doc-sd__h2">Day and night in his temple.</h2>
 
                 <div class="doc-sd__chain">
                     {#each TEMPLE.chain as link}
                         <blockquote class="doc-sd__quote doc-sd__quote--chain">
-                            {link.quote}
-                            <cite>{link.refs}</cite>
+                            <LinkedText text={link.quote} />
+                            <cite><LinkedText text={link.refs} /></cite>
                         </blockquote>
                     {/each}
                 </div>
 
                 <div class="doc-sd__prose doc-sd__prose--wide">
                     {#each TEMPLE.reading as para}
-                        <p class="doc-sd__body">{para}</p>
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
                     {/each}
                 </div>
 
                 <div class="doc-sd__turn">
                     <blockquote class="doc-sd__pull doc-sd__pull--quiet">
-                        {TEMPLE.promises.quote}
-                        <cite>{TEMPLE.promises.refs}</cite>
+                        <LinkedText text={TEMPLE.promises.quote} />
+                        <cite><LinkedText text={TEMPLE.promises.refs} /></cite>
                     </blockquote>
-                    <p class="doc-sd__body">{TEMPLE.promises.note}</p>
+                    <p class="doc-sd__body"><LinkedText text={TEMPLE.promises.note} /></p>
                 </div>
             </div>
         </section>
@@ -545,11 +546,11 @@
         <section class="doc-sd__close" id="who-they-are" use:reveal>
             <p class="doc-sd__eyebrow">Who they are</p>
             <h2 class="doc-sd__close-title">The kingdom of God, perfected.</h2>
-            <p class="doc-sd__lede">{VERDICT.lede}</p>
+            <p class="doc-sd__lede"><LinkedText text={VERDICT.lede} /></p>
 
             <div class="doc-sd__prose doc-sd__prose--wide">
                 {#each VERDICT.points as point}
-                    <p class="doc-sd__body">{point}</p>
+                    <p class="doc-sd__body"><LinkedText text={point} /></p>
                 {/each}
             </div>
 

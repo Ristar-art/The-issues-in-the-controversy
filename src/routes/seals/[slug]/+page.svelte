@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import { SITE_URL, absolute } from '$lib/seo';
@@ -71,15 +72,15 @@
                 <nav class="doc-sd__crumbs" aria-label="Breadcrumb">
                     <a href="/seals">The Seven Seals</a>
                     <span aria-hidden="true">·</span>
-                    <span>Seal {num} / {total}</span>
+                    <span>Seal <LinkedText text={num} /> / <LinkedText text={total} /></span>
                 </nav>
 
-                <p class="doc-sd__eyebrow">{seal.era} · {seal.reference}</p>
-                <h1 class="doc-sd__title">{seal.title}</h1>
+                <p class="doc-sd__eyebrow"><LinkedText text={seal.era} /> · <LinkedText text={seal.reference} /></p>
+                <h1 class="doc-sd__title"><LinkedText text={seal.title} /></h1>
                 {#if detail.subtitle}
-                    <p class="doc-sd__lede">{detail.subtitle}</p>
+                    <p class="doc-sd__lede"><LinkedText text={detail.subtitle} /></p>
                 {:else}
-                    <p class="doc-sd__lede">{seal.body}</p>
+                    <p class="doc-sd__lede"><LinkedText text={seal.body} /></p>
                 {/if}
             </div>
         </header>
@@ -89,11 +90,11 @@
             <aside class="doc-sd__aside">
                 <div class="doc-sd__meta">
                     <p class="doc-sd__meta-label">Passage</p>
-                    <p class="doc-sd__meta-value">{seal.reference}</p>
+                    <p class="doc-sd__meta-value"><LinkedText text={seal.reference} /></p>
                 </div>
                 <div class="doc-sd__meta">
                     <p class="doc-sd__meta-label">Position</p>
-                    <p class="doc-sd__meta-value">Seal {num} of {total}</p>
+                    <p class="doc-sd__meta-value">Seal <LinkedText text={num} /> of <LinkedText text={total} /></p>
                 </div>
 
                 {#if sections.length}
@@ -121,27 +122,27 @@
                 {#if data.written}
                     {#if detail.passage}
                         <blockquote class="doc-sd__passage">
-                            <p>{detail.passage}</p>
-                            <cite>{seal.reference}</cite>
+                            <p><LinkedText text={detail.passage} /></p>
+                            <cite><LinkedText text={seal.reference} /></cite>
                         </blockquote>
                     {/if}
 
                     {#if detail.summary}
-                        <p class="doc-sd__summary">{detail.summary}</p>
+                        <p class="doc-sd__summary"><LinkedText text={detail.summary} /></p>
                     {/if}
 
                     {#each sections as section}
                         <section class="doc-sd__section" id={section.heading ? anchor(section.heading) : undefined}>
                             {#if section.heading}
-                                <h2 class="doc-sd__heading">{section.heading}</h2>
+                                <h2 class="doc-sd__heading"><LinkedText text={section.heading} /></h2>
                             {/if}
                             {#each section.paragraphs ?? [] as paragraph}
-                                <p class="doc-sd__p">{paragraph}</p>
+                                <p class="doc-sd__p"><LinkedText text={paragraph} /></p>
                             {/each}
                             {#if section.quote}
                                 <blockquote class="doc-sd__pull">
-                                    <p>{section.quote.text}</p>
-                                    {#if section.quote.cite}<cite>{section.quote.cite}</cite>{/if}
+                                    <p><LinkedText text={section.quote.text} /></p>
+                                    {#if section.quote.cite}<cite><LinkedText text={section.quote.cite} /></cite>{/if}
                                 </blockquote>
                             {/if}
                         </section>
@@ -152,7 +153,7 @@
                             <h2 class="doc-sd__heading">What this seal rests on</h2>
                             <ul class="doc-sd__points">
                                 {#each detail.keyPoints as point}
-                                    <li>{point}</li>
+                                    <li><LinkedText text={point} /></li>
                                 {/each}
                             </ul>
                         </section>
@@ -163,7 +164,7 @@
                             <h2 class="doc-sd__heading">Questions to carry further</h2>
                             <ol class="doc-sd__questions">
                                 {#each detail.questions as question}
-                                    <li>{question}</li>
+                                    <li><LinkedText text={question} /></li>
                                 {/each}
                             </ol>
                         </section>
@@ -174,7 +175,7 @@
                     <div class="doc-sd__pending">
                         <p class="doc-sd__eyebrow doc-sd__eyebrow--dim">In preparation</p>
                         <h2 class="doc-sd__heading">The fuller study on this seal is still being written.</h2>
-                        <p class="doc-sd__p">{seal.body}</p>
+                        <p class="doc-sd__p"><LinkedText text={seal.body} /></p>
                         <p class="doc-sd__p">
                             Until it is here, the overview of all seven stands on the index, and the
                             series covers the same ground on film.

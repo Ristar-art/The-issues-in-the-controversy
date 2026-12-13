@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import {
         TRUMPETS,
         INTERLUDE,
@@ -125,7 +126,7 @@
         >
             {#each beforeGap as trumpet}
                 <div class="fbt__col">
-                    <span class="fbt__badge" class:fbt__badge--woe={trumpet.woe}>{trumpet.n}</span>
+                    <span class="fbt__badge" class:fbt__badge--woe={trumpet.woe}><LinkedText text={trumpet.n} /></span>
                     <button
                         type="button"
                         class="fbt__bar"
@@ -146,7 +147,7 @@
 
             <!-- ============================ THE GAP ============================ -->
             <div class="fbt__gap" id="fbt-gap" data-open={open}>
-                <p class="fbt__gap-head" aria-hidden={!open}>Flashback · Revelation 10:1 – 11:14</p>
+                <p class="fbt__gap-head" aria-hidden={!open}>Flashback · <LinkedText text="Revelation 10:1" /> – 11:14</p>
 
                 <div class="fbt__gap-body">
                     <div
@@ -192,7 +193,7 @@
             </div>
 
             <div class="fbt__col">
-                <span class="fbt__badge fbt__badge--woe">{afterGap.n}</span>
+                <span class="fbt__badge fbt__badge--woe"><LinkedText text={afterGap.n} /></span>
                 <button
                     type="button"
                     class="fbt__bar fbt__bar--tall"
@@ -229,11 +230,11 @@
     <div class="fbt__panel" aria-live="polite">
         {#if activeCell}
             <p class="fbt__panel-meta">
-                <span class="fbt__panel-band" data-band={activeCell.band}>{activeCell.bandLabel}</span>
+                <span class="fbt__panel-band" data-band={activeCell.band}><LinkedText text={activeCell.bandLabel} /></span>
             </p>
-            <h3 class="fbt__panel-title">{activeCell.label}</h3>
-            <p class="fbt__panel-refs">{activeCell.refs}</p>
-            <p class="fbt__panel-note">{activeCell.note}</p>
+            <h3 class="fbt__panel-title"><LinkedText text={activeCell.label} /></h3>
+            <p class="fbt__panel-refs"><LinkedText text={activeCell.refs} /></p>
+            <p class="fbt__panel-note"><LinkedText text={activeCell.note} /></p>
             {#if pinned === activeCell.id}
                 <button type="button" class="fbt__unpin" onclick={() => (pinned = null)}>Unpin</button>
             {/if}

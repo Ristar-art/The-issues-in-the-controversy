@@ -23,6 +23,7 @@ const STATIC_PAGES = [
     { url: '/the-kingdom/the-gospel-of-the-kingdom', changefreq: 'monthly', priority: '0.8' },
     { url: '/the-144000', changefreq: 'monthly', priority: '0.9' },
     { url: '/the-little-book', changefreq: 'monthly', priority: '0.9' },
+    { url: '/temple-measured', changefreq: 'monthly', priority: '0.9' },
     { url: '/the-two-witnesses', changefreq: 'monthly', priority: '0.9' },
     { url: '/the-dragon', changefreq: 'monthly', priority: '0.9' },
     { url: '/the-beast', changefreq: 'monthly', priority: '0.9' },

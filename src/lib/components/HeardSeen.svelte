@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     /** @type {{ item: import('$lib/data/heard-seen.js').Case }} */
     let { item } = $props();
 </script>
@@ -17,9 +18,9 @@
                     <path d="M9 8.6a3 3 0 0 1 6 0" />
                     <path d="M14.4 18.4a2.4 2.4 0 0 1-4 1.4" />
                 </svg>
-                {item.heard.verb}
+                <LinkedText text={item.heard.verb} />
             </p>
-            <p class="hs__cue">“{item.heard.cue}…”</p>
+            <p class="hs__cue">“<LinkedText text={item.heard.cue} />…”</p>
 
             <div class="hs__frame" data-fit={item.heard.fit ?? 'cover'}>
                 <img
@@ -30,10 +31,10 @@
                 />
             </div>
 
-            <h3 class="hs__title">{item.heard.title}</h3>
-            <blockquote class="hs__quote">{item.heard.quote}</blockquote>
-            <p class="hs__refs">{item.heard.refs}</p>
-            <p class="hs__gloss">{item.heard.gloss}</p>
+            <h3 class="hs__title"><LinkedText text={item.heard.title} /></h3>
+            <blockquote class="hs__quote"><LinkedText text={item.heard.quote} /></blockquote>
+            <p class="hs__refs"><LinkedText text={item.heard.refs} /></p>
+            <p class="hs__gloss"><LinkedText text={item.heard.gloss} /></p>
         </div>
 
         <!-- =============================== TURN =============================== -->
@@ -57,9 +58,9 @@
                     <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" />
                     <circle cx="12" cy="12" r="2.6" />
                 </svg>
-                {item.saw.verb}
+                <LinkedText text={item.saw.verb} />
             </p>
-            <p class="hs__cue">“{item.saw.cue}…”</p>
+            <p class="hs__cue">“<LinkedText text={item.saw.cue} />…”</p>
 
             <div class="hs__frame" data-fit={item.saw.fit ?? 'cover'}>
                 <img
@@ -70,16 +71,16 @@
                 />
             </div>
 
-            <h3 class="hs__title">{item.saw.title}</h3>
-            <blockquote class="hs__quote">{item.saw.quote}</blockquote>
-            <p class="hs__refs">{item.saw.refs}</p>
-            <p class="hs__gloss">{item.saw.gloss}</p>
+            <h3 class="hs__title"><LinkedText text={item.saw.title} /></h3>
+            <blockquote class="hs__quote"><LinkedText text={item.saw.quote} /></blockquote>
+            <p class="hs__refs"><LinkedText text={item.saw.refs} /></p>
+            <p class="hs__gloss"><LinkedText text={item.saw.gloss} /></p>
         </div>
     </div>
 
     <figcaption class="hs__same">
         <span class="hs__same-k">One subject</span>
-        <p>{item.same}</p>
+        <p><LinkedText text={item.same} /></p>
     </figcaption>
 </figure>
 

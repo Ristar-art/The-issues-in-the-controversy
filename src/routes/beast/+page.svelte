@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
@@ -59,10 +60,10 @@
             <span class="doc-bs__hero-veil" aria-hidden="true"></span>
 
             <div class="doc-bs__hero-text">
-                <p class="doc-bs__eyebrow">Revelation 17</p>
+                <p class="doc-bs__eyebrow"><LinkedText text="Revelation 17" /></p>
                 <TitleLockup lead="The Beast and the" word="Woman" photo />
                 <p class="doc-bs__lede">
-                    {BEAST_SUBTITLE} The heads are the political powers the beast has ruled
+                    <LinkedText text={BEAST_SUBTITLE} /> The heads are the political powers the beast has ruled
                     through, each one in its turn at war with the people of God. The horns are not
                     on them. They are on the beast - and so is the woman.
                 </p>
@@ -85,8 +86,8 @@
         <!-- ============================= THE TEXT ============================ -->
         <section class="doc-bs__text">
             <blockquote class="doc-bs__quote">
-                <p>“{KEY_TEXT.quote}”</p>
-                <cite>{KEY_TEXT.reference}</cite>
+                <p>“<LinkedText text={KEY_TEXT.quote} />”</p>
+                <cite><LinkedText text={KEY_TEXT.reference} /></cite>
             </blockquote>
             <p class="doc-bs__body">
                 One sentence hands over the whole picture: a woman, sitting; a beast, carrying her;
@@ -120,8 +121,8 @@
                     The horns belong to the body,<br />not to the heads.
                 </h2>
                 <blockquote class="doc-bs__vantage">
-                    <p>“{VANTAGE.quote}”</p>
-                    <cite>{VANTAGE.reference}</cite>
+                    <p>“<LinkedText text={VANTAGE.quote} />”</p>
+                    <cite><LinkedText text={VANTAGE.reference} /></cite>
                 </blockquote>
             </div>
 
@@ -130,9 +131,9 @@
                     <li class="doc-bs__claim">
                         <span class="doc-bs__claim-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-bs__claim-title">{item.claim}</h3>
-                            <p class="doc-bs__ref">{item.refs}</p>
-                            <p class="doc-bs__body">{item.note}</p>
+                            <h3 class="doc-bs__claim-title"><LinkedText text={item.claim} /></h3>
+                            <p class="doc-bs__ref"><LinkedText text={item.refs} /></p>
+                            <p class="doc-bs__body"><LinkedText text={item.note} /></p>
                         </div>
                     </li>
                 {/each}
@@ -142,20 +143,20 @@
         <!-- ============================ THE HORNS ============================ -->
         <section class="doc-bs__horns" id="the-horns" use:reveal>
             <div class="doc-bs__horns-text">
-                <p class="doc-bs__eyebrow">{HORNS.title}</p>
+                <p class="doc-bs__eyebrow"><LinkedText text={HORNS.title} /></p>
                 <h2 class="doc-bs__horns-title">Ten kings, one hour, with the beast.</h2>
                 <blockquote class="doc-bs__pull">
-                    <p>“{HORNS.quote}”</p>
-                    <cite>{HORNS.reference}</cite>
+                    <p>“<LinkedText text={HORNS.quote} />”</p>
+                    <cite><LinkedText text={HORNS.reference} /></cite>
                 </blockquote>
 
                 <dl class="doc-bs__points">
                     {#each HORNS.points as point}
                         <div>
-                            <dt>{point.claim}</dt>
+                            <dt><LinkedText text={point.claim} /></dt>
                             <dd>
-                                <span class="doc-bs__ref">{point.refs}</span>
-                                {point.note}
+                                <span class="doc-bs__ref"><LinkedText text={point.refs} /></span>
+                                <LinkedText text={point.note} />
                             </dd>
                         </div>
                     {/each}
@@ -195,18 +196,18 @@
         {#each HEADS as head, i}
             <section class="doc-bs__head" id={head.id} data-status={head.status} use:reveal>
                 <div class="doc-bs__head-side">
-                    <span class="doc-bs__tc">HEAD {String(i + 1).padStart(2, '0')} / {total}</span>
-                    <span class="doc-bs__code" aria-hidden="true">{head.code}</span>
-                    <h3 class="doc-bs__head-title">{head.name}</h3>
-                    <p class="doc-bs__era">{head.era}</p>
-                    <p class="doc-bs__status">{head.statusLabel}</p>
-                    <p class="doc-bs__ref">{head.refs}</p>
+                    <span class="doc-bs__tc">HEAD {String(i + 1).padStart(2, '0')} / <LinkedText text={total} /></span>
+                    <span class="doc-bs__code" aria-hidden="true"><LinkedText text={head.code} /></span>
+                    <h3 class="doc-bs__head-title"><LinkedText text={head.name} /></h3>
+                    <p class="doc-bs__era"><LinkedText text={head.era} /></p>
+                    <p class="doc-bs__status"><LinkedText text={head.statusLabel} /></p>
+                    <p class="doc-bs__ref"><LinkedText text={head.refs} /></p>
                 </div>
 
                 <div class="doc-bs__head-main">
-                    <p class="doc-bs__charge">{head.charge}</p>
-                    <p class="doc-bs__body">{head.body}</p>
-                    <blockquote class="doc-bs__verse">{head.verse}</blockquote>
+                    <p class="doc-bs__charge"><LinkedText text={head.charge} /></p>
+                    <p class="doc-bs__body"><LinkedText text={head.body} /></p>
+                    <blockquote class="doc-bs__verse"><LinkedText text={head.verse} /></blockquote>
                 </div>
 
                 <span class="doc-bs__ghost" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -218,23 +219,23 @@
             <p class="doc-bs__eyebrow">And an eighth</p>
             <h2 class="doc-bs__eighth-title">Counted eighth. Never drawn as a head.</h2>
             <blockquote class="doc-bs__pull">
-                <p>“{EIGHTH.quote}”</p>
-                <cite>{EIGHTH.reference}</cite>
+                <p>“<LinkedText text={EIGHTH.quote} />”</p>
+                <cite><LinkedText text={EIGHTH.reference} /></cite>
             </blockquote>
-            <p class="doc-bs__body">{EIGHTH.note}</p>
+            <p class="doc-bs__body"><LinkedText text={EIGHTH.note} /></p>
         </section>
 
         <!-- ============================ THE WOMAN =========================== -->
         <section class="doc-bs__woman" id="the-woman" use:reveal>
             <div class="doc-bs__woman-head">
-                <p class="doc-bs__eyebrow">{WOMAN.title}</p>
+                <p class="doc-bs__eyebrow"><LinkedText text={WOMAN.title} /></p>
                 <h2 class="doc-bs__woman-title">
                     She has no horns of her own.<br />That is why she rides.
                 </h2>
-                <p class="doc-bs__lede">{WOMAN.lede}</p>
+                <p class="doc-bs__lede"><LinkedText text={WOMAN.lede} /></p>
                 <blockquote class="doc-bs__pull">
-                    <p>“{WOMAN.quote}”</p>
-                    <cite>{WOMAN.reference}</cite>
+                    <p>“<LinkedText text={WOMAN.quote} />”</p>
+                    <cite><LinkedText text={WOMAN.reference} /></cite>
                 </blockquote>
             </div>
 
@@ -243,9 +244,9 @@
                     <li class="doc-bs__trait">
                         <span class="doc-bs__claim-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-bs__claim-title">{trait.label}</h3>
-                            <p class="doc-bs__ref">{trait.refs}</p>
-                            <p class="doc-bs__body">{trait.note}</p>
+                            <h3 class="doc-bs__claim-title"><LinkedText text={trait.label} /></h3>
+                            <p class="doc-bs__ref"><LinkedText text={trait.refs} /></p>
+                            <p class="doc-bs__body"><LinkedText text={trait.note} /></p>
                         </div>
                     </li>
                 {/each}
@@ -254,10 +255,10 @@
             <div class="doc-bs__end">
                 <p class="doc-bs__eyebrow">How the ride ends</p>
                 <blockquote class="doc-bs__pull">
-                    <p>“{WOMAN.end.quote}”</p>
-                    <cite>{WOMAN.end.reference}</cite>
+                    <p>“<LinkedText text={WOMAN.end.quote} />”</p>
+                    <cite><LinkedText text={WOMAN.end.reference} /></cite>
                 </blockquote>
-                <p class="doc-bs__body">{WOMAN.end.note}</p>
+                <p class="doc-bs__body"><LinkedText text={WOMAN.end.note} /></p>
             </div>
         </section>
 
@@ -266,7 +267,7 @@
             <p class="doc-bs__eyebrow">Where this leads</p>
             <h2 class="doc-bs__close-title">One body, wearing one head at a time.</h2>
             <p class="doc-bs__lede">
-                {BEAST_TITLE} are the two oldest figures in the controversy: a power that rules,
+                <LinkedText text={BEAST_TITLE} /> are the two oldest figures in the controversy: a power that rules,
                 and a worship that should have belonged to God and went to the power instead. The
                 empires in the heads are the same ones Daniel watched come and go, and the same
                 history the seals and the churches read from the inside.

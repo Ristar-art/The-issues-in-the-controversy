@@ -66,7 +66,7 @@ export const PART_TWO = {
 		}
 	],
 	reading: [
-		'The book of Revelation is the last part of the ministry of Jesus Christ - the final conflict between two kingdoms, and the last great battle to be fought on this earth. Christ ministered three and a half years in the flesh. He has three and a half more to minister through a people, when he comes back to work in them and finish the vindication of the government of God. Seven years to the ministry of Jesus, taken together.',
+		'The book of Revelation is the last part of the ministry of Jesus Christ - the final conflict between two kingdoms, and the last great battle to be fought on this earth.',
 		'So one side of the case is the kingdom of Christ brought to perfection in the 144,000, and the other side is the kingdom of the beast brought to its own full development. Two governments at their furthest growth - what is perfectly good and what is perfectly evil, if the words can be used that way. That is the shape of the book, and chapter 12 is where it turns from the one to the other.'
 	],
 	note:
@@ -112,7 +112,7 @@ export const BACK_TO_EDEN = {
 export const THE_WOMAN = {
 	quote: 'And there appeared a great wonder in heaven; a woman clothed with the sun, and the moon under her feet, and upon her head a crown of twelve stars.',
 	refs: 'Revelation 12:1',
-	lede: 'Three marks, and each one is a statement. Taken together they do not describe a person at all - they date a kingdom.',
+	lede: 'Three marks, and each one is a statement. Taken together they do not describe a person at all - they discribe a kingdom that is in trasition from an old state to a new.',
 	marks: [
 		{
 			term: 'A crown of twelve stars',
@@ -139,7 +139,7 @@ export const THE_WOMAN = {
 		quote: 'Is the woman then the Old Testament church?',
 		refs: 'Revelation 12:1',
 		note:
-			'No - and the reason is in the picture. The Old Testament church was not wearing the sun. It was living in the reflected light, which is the moon she is standing on. One woman is shown, and she is shown at the exact moment the new era begins. Mary was offered as the answer too, and was allowed only as a type, with nothing resting on it.'
+			'No - and the reason is in the picture. The Old Testament church was not wearing the sun. It was living in the reflected light, which is the moon she is standing on. One woman is shown, and she is shown at the exact moment the new era begins.'
 	}
 };
 
@@ -180,7 +180,7 @@ export const THE_WAR = {
 		{
 			claim: 'The war in heaven took place before the creation of the world, and Satan was cast down to the earth before Eden.',
 			answer:
-				'Revelation 12 puts it after the man child is caught up to the throne, and there is nothing in the chapter that allows it earlier. The study was frank about where the other view comes from - it was read in the writings of Ellen White, taught, and held for years, and it does not survive the chapter. This is the only place in the Bible that says war in heaven, and it dates it.',
+				'Revelation 12 puts it after the man child is caught up to the throne, and there is nothing in the chapter that allows it earlier. As for the other view, it is worth being frank about where it comes from - it was read in the writings of Ellen White, taught, and held for years, and it does not survive the chapter. This is the only place in the Bible that says war in heaven, and it dates it.',
 			refs: 'Revelation 12:5-9'
 		},
 		{
@@ -283,7 +283,7 @@ export const THE_LAMB_SLAIN = {
 	reading: [
 		'Same book. Same writer. Same translation. The same sentence, said twice - and in chapter 17 the phrase from the foundation of the world attaches to the names in the book, not to the Lamb being slain. The New American Standard renders chapter 13 the same way: whose name has not been written from the foundation of the world in the book of the Lamb who has been slain.',
 		'So the clause is about when names were written, not about when Christ died. Put of the Lamb slain in parentheses in the King James and the two verses say one thing, plainly. Translators sometimes settle a meaning for us with a comma or a word order, and this is one of those places - which is why the comparison is worth making rather than taking.',
-		'And the study was careful about its own standing here. No gift of prophecy is claimed, and no inspiration. What is offered is evidence that anyone can lay side by side and look at.'
+		'It is important to be careful about what is being claimed here. No gift of prophecy is claimed, and no inspiration. What is offered is evidence that anyone can lay side by side and look at.'
 	],
 	why: {
 		k: 'Why it matters',
@@ -305,11 +305,11 @@ export const WOE_TO_THE_EARTH = {
 		'What the earth became in that moment is the proving ground of the greatest battle the universe has ever seen - the battle of that great day of God Almighty. And the uncomfortable part of understanding it is that everyone here is in it, and those who live through the last days most of all.'
 	],
 	refusal: {
-		k: 'A question the study would not answer the easy way',
+		k: 'A question that would not answered the easy way',
 		quote: 'Was this planet chosen for it?',
 		refs: 'Revelation 12:12',
 		note:
-			'The answer given was no, and the reason was careful. The moment you make the stage intentional you have made God the one who orchestrated the whole trouble - the sin, the failure, the suffering, all of it. Sin set events in motion and we are caught in them. What God does is intervene, and make the best that can be made of a bad situation. It happened to be this planet. It had to be somebody.'
+			'The answer is no, and this has to be stated carefuly. The moment you make the stage intentional you have made God the one who orchestrated the whole trouble - the sin, the failure, the suffering, all of it. Sin set events in motion and we are caught in them. What God does is intervene, and make the best that can be made of a bad situation. It happened to be this planet. It had to be somebody.'
 	},
 	note:
 		'What does stand, without having to be arranged, is the contrast. The largest conflict in the universe is being settled on the smallest speck in it. Not one iota of what he made will be handed over to the evil one - and that tells you something about him that a larger stage never could.'
@@ -413,7 +413,7 @@ export const DAYS_AND_TIMES = {
 	names: {
 		k: 'Left unanswered',
 		note:
-			'Three verses, three names. The devil in verse 9, the dragon in verse 13, the serpent in verse 14. On this page’s own principle that ought to mean something, and the study said so - and then declined to say what. A suggestion offered in the room, that the names track adversary, tempter, deceiver and persecutor, was called worth thinking about and nothing more. The same was said of the face of the serpent: why face, and not presence? Eve met him face to face. Worth following up. Not settled.'
+			'Three verses, three names. The devil in verse 9, the dragon in verse 13, the serpent in verse 14. On this page’s own principle that ought to mean something, and the study said so - and then declined to say what. A suggestion has been offered, that the names track adversary, tempter, deceiver and persecutor, was called worth thinking about and nothing more. The same could be said of the face of the serpent: why face, and not presence? Eve met him face to face. Worth following up. Not settled.'
 	}
 };
 
@@ -431,7 +431,7 @@ export const THE_FLOOD = {
 	earth: {
 		k: 'And the earth',
 		note:
-			'Earth is not defined anywhere in the book, so the study reasoned it out and said plainly that it was reasoning. If earth is deliberately set against water, and water is multitudes of people, then earth is the thinly peopled place - somewhere you do not find great populations. A deduction, offered as a deduction. And this chapter is not the only place the two stand opposite each other: the first beast rises out of the sea and the second out of the earth, and the angel with the little book sets one foot on the sea and one on the earth.'
+			'Earth is not defined anywhere in the book, so what follows is reasoning, not a stated definition. If earth is deliberately set against water, and water is multitudes of people, then earth is the thinly peopled place - somewhere you do not find great populations. A deduction, offered as a deduction. And this chapter is not the only place the two stand opposite each other: the first beast rises out of the sea and the second out of the earth, and the angel with the little book sets one foot on the sea and one on the earth.'
 	},
 	method: [
 		'Deception first. It is always the first move, and it is the cheapest.',
@@ -463,11 +463,6 @@ export const THE_REMNANT = {
 		k: 'And not the woman of Revelation 17',
 		note:
 			'Some make this woman into Babylon, on the reasoning that the pure church apostatised. It does not work, for one reason: the woman of Revelation 17 does not begin two thousand years ago. She sits on all seven heads, which reaches back into antiquity long before there was a Christian church. Two different symbols, saying two different things. What may well be true is that the churches that wear the name go into deep apostasy and become part of that other woman - but they are not the same figure, and one did not turn into the other.'
-	},
-	deferred: {
-		k: 'The clause that was held over',
-		note:
-			'The study stopped in the middle of the verse rather than rush the end of it at the end of an evening. Keep the commandments of God, and have the testimony of Jesus Christ - both halves need looking at closely, and those from an Adventist background are strongly convinced the testimony means the writings of Ellen White. It was taken up in the session after, and it closes this part.'
 	}
 };
 
@@ -583,7 +578,7 @@ export const THE_MAN_CHILD = {
 export const THE_TAIL = {
 	quote: 'And his tail drew the third part of the stars of heaven, and did cast them to the earth.',
 	refs: 'Revelation 12:4',
-	lede: 'The angels who went with him - which is how this page reads it, and how it is nearly always read. A question was put to it in the second series and it is worth hearing.',
+	lede: 'The angels who went with him - which is how this page reads it, and how it is nearly always read. There is  question has been put to it and it is worth hearing.',
 	reading: [
 		'The question is whether stars always mean angels. Revelation explains the word once, in the first chapter, and there the seven stars are the messengers of the seven churches. In Daniel 8 a horn - an earthly power, which cannot reach heaven - casts down some of the host and of the stars and tramples them, so those stars are people on the ground.',
 		'Read this way the verse would be describing a great falling away among those who were meant to give light, rather than a third of the angels. The reading taken here is still the angels, because the verse is about the dragon in heaven before it is about anything on earth, and because verse 9 has his angels cast out with him.'
@@ -702,8 +697,7 @@ export const THE_ACCUSER = {
 	],
 	reading: [
 		'Which raises the question the pre-creation view never has to answer: why was he allowed to stand there for four thousand years? Because there was still a case. He was making an accusation the universe had not yet seen answered, and a case is not closed by removing the one making it. God let him speak for exactly as long as letting him speak was the honest thing to do.',
-		'And then he killed the Son. There was nothing further to hear, and there was a ground that would hold. The parable of the householder in Matthew 21 is the same story told forward: they beat the servants, and then they said, this is the heir, come, let us kill him. After that the tenants have nothing more to say about the terms of their tenancy.'
-	]
+		"Then he killed the Son. That settled it. There was nothing left to argue, and now there was a solid reason to condemn him. Jesus tells the same story ahead of time in the parable of the householder in Matthew 21: the tenants beat the servants, then said, 'This is the heir. Come, let us kill him.' After doing that, they had no case left for keeping the vineyard."	]
 };
 
 /** Revelation 12:11 - the only instruction in the chapter. */
@@ -861,7 +855,7 @@ export const DRAGON_PARTS = [
 		},
 		contents: [
 			{ id: 'back-to-eden', label: 'A sentence spoken in a garden' },
-			{ id: 'the-woman', label: 'The woman: not a person, a date' },
+			{ id: 'the-woman', label: 'The woman: not a person, but a transition' },
 			{ id: 'the-man-child', label: 'The man child, and the rod of iron' },
 			{ id: 'the-dragon', label: 'The dragon, and the crowns in the wrong place' },
 			{ id: 'the-watch', label: 'Four thousand years of watching' },
@@ -877,7 +871,7 @@ export const DRAGON_PARTS = [
 		titleEm: 'and carried',
 		passage: 'Revelation 12:6, 13-16',
 		blurb:
-			'Thrown down, he turns on something that had not existed before: a church made out of blood rather than descent. Twelve hundred and sixty years of it, in a wilderness God prepared.',
+			'Thrown down, he turns on something that had not existed before: a church made out of blood(spirit) rather than descent. Twelve hundred and sixty years of it, in a wilderness God prepared.',
 		intro:
 			'From the ascension the dragon has one target, and the chapter follows the pursuit to its end: a new entity, a wilderness, a period counted twice in two different units, and a flood of nations that the earth swallowed.',
 		seo: {
