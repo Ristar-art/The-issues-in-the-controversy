@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import {
         SEAL_STEPS,
         REV7,
@@ -120,7 +121,7 @@
             onmouseleave={clearAll}
         >
             {#each beforeSeam as seal}
-                <span class="fbs__badge" style="grid-column: {seal.n}; grid-row: 1;">{seal.n}</span>
+                <span class="fbs__badge" style="grid-column: {seal.n}; grid-row: 1;"><LinkedText text={seal.n} /></span>
                 <button
                     type="button"
                     class="fbs__bar"
@@ -154,7 +155,7 @@
                 <span class="fbs__seam-plus" aria-hidden="true">{open ? '−' : '+'}</span>
             </button>
 
-            <span class="fbs__badge" style="grid-column: 8; grid-row: 1;">{afterSeam.n}</span>
+            <span class="fbs__badge" style="grid-column: 8; grid-row: 1;"><LinkedText text={afterSeam.n} /></span>
             <button
                 type="button"
                 class="fbs__bar"
@@ -187,7 +188,7 @@
             <!-- ============================ THE DROP ============================ -->
             <div class="fbs__drop" id="fbs-drop" data-open={open} inert={!open}>
                 <p class="fbs__drop-head">
-                    <span class="fbs__drop-mark">Revelation 7</span>
+                    <span class="fbs__drop-mark"><LinkedText text="Revelation 7" /></span>
                     The answer to the question the sixth seal ends on - who shall be able to stand?
                 </p>
                 <div class="fbs__drop-grid" style="grid-template-columns: {rev7Columns};">
@@ -215,7 +216,7 @@
     <p class="fbs__state" aria-live="polite">
         {#if open}
             <span class="fbs__state-mark">Expanded</span>
-            Revelation 7 is back - but not in the seam. The winds are still being held and the
+            <LinkedText text="Revelation 7" /> is back - but not in the seam. The winds are still being held and the
             servants are still being sealed, which puts the whole chapter inside the little season of
             the fifth seal. The dashed line shows only where it is written.
         {:else}
@@ -229,11 +230,11 @@
     <div class="fbs__panel" aria-live="polite">
         {#if activeCell}
             <p class="fbs__panel-meta">
-                <span class="fbs__panel-band" data-band={activeCell.band}>{activeCell.bandLabel}</span>
+                <span class="fbs__panel-band" data-band={activeCell.band}><LinkedText text={activeCell.bandLabel} /></span>
             </p>
-            <h3 class="fbs__panel-title">{activeCell.label}</h3>
-            <p class="fbs__panel-refs">{activeCell.refs}</p>
-            <p class="fbs__panel-note">{activeCell.note}</p>
+            <h3 class="fbs__panel-title"><LinkedText text={activeCell.label} /></h3>
+            <p class="fbs__panel-refs"><LinkedText text={activeCell.refs} /></p>
+            <p class="fbs__panel-note"><LinkedText text={activeCell.note} /></p>
             {#if pinned === activeCell.id}
                 <button type="button" class="fbs__unpin" onclick={() => (pinned = null)}>Unpin</button>
             {/if}

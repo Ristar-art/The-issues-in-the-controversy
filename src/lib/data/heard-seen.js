@@ -89,7 +89,7 @@ export const CASES = [
 			quote: 'And I beheld, and, lo, in the midst of the throne and of the four beasts, and in the midst of the elders, stood a Lamb as it had been slain, having seven horns and seven eyes, which are the seven Spirits of God sent forth into all the earth.',
 			refs: 'Revelation 5:6',
 			gloss: 'Not a lion at all. A lamb, and a killed one - standing, with the marks still on it. The whole weight of the announcement lands on something that has already been slaughtered.',
-			img: '/Lamb Of God.jpeg',
+			img: '/the lamb.jpg',
 			alt: 'A slain lamb with seven horns and seven eyes, lying beside the scroll sealed with seven seals',
 			fit: 'contain'
 		},

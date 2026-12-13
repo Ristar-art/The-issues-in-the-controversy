@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import { SITE_URL, absolute } from '$lib/seo';
@@ -71,15 +72,15 @@
                 <nav class="doc-sd__crumbs" aria-label="Breadcrumb">
                     <a href="/seals">The Seven Seals</a>
                     <span aria-hidden="true">·</span>
-                    <span>Seal {num} / {total}</span>
+                    <span>Seal <LinkedText text={num} /> / <LinkedText text={total} /></span>
                 </nav>
 
-                <p class="doc-sd__eyebrow">{seal.era} · {seal.reference}</p>
-                <h1 class="doc-sd__title">{seal.title}</h1>
+                <p class="doc-sd__eyebrow"><LinkedText text={seal.era} /> · <LinkedText text={seal.reference} /></p>
+                <h1 class="doc-sd__title"><LinkedText text={seal.title} /></h1>
                 {#if detail.subtitle}
-                    <p class="doc-sd__lede">{detail.subtitle}</p>
+                    <p class="doc-sd__lede"><LinkedText text={detail.subtitle} /></p>
                 {:else}
-                    <p class="doc-sd__lede">{seal.body}</p>
+                    <p class="doc-sd__lede"><LinkedText text={seal.body} /></p>
                 {/if}
             </div>
         </header>
@@ -89,11 +90,11 @@
             <aside class="doc-sd__aside">
                 <div class="doc-sd__meta">
                     <p class="doc-sd__meta-label">Passage</p>
-                    <p class="doc-sd__meta-value">{seal.reference}</p>
+                    <p class="doc-sd__meta-value"><LinkedText text={seal.reference} /></p>
                 </div>
                 <div class="doc-sd__meta">
                     <p class="doc-sd__meta-label">Position</p>
-                    <p class="doc-sd__meta-value">Seal {num} of {total}</p>
+                    <p class="doc-sd__meta-value">Seal <LinkedText text={num} /> of <LinkedText text={total} /></p>
                 </div>
 
                 {#if sections.length}
@@ -121,27 +122,27 @@
                 {#if data.written}
                     {#if detail.passage}
                         <blockquote class="doc-sd__passage">
-                            <p>{detail.passage}</p>
-                            <cite>{seal.reference}</cite>
+                            <p><LinkedText text={detail.passage} /></p>
+                            <cite><LinkedText text={seal.reference} /></cite>
                         </blockquote>
                     {/if}
 
                     {#if detail.summary}
-                        <p class="doc-sd__summary">{detail.summary}</p>
+                        <p class="doc-sd__summary"><LinkedText text={detail.summary} /></p>
                     {/if}
 
                     {#each sections as section}
                         <section class="doc-sd__section" id={section.heading ? anchor(section.heading) : undefined}>
                             {#if section.heading}
-                                <h2 class="doc-sd__heading">{section.heading}</h2>
+                                <h2 class="doc-sd__heading"><LinkedText text={section.heading} /></h2>
                             {/if}
                             {#each section.paragraphs ?? [] as paragraph}
-                                <p class="doc-sd__p">{paragraph}</p>
+                                <p class="doc-sd__p"><LinkedText text={paragraph} /></p>
                             {/each}
                             {#if section.quote}
                                 <blockquote class="doc-sd__pull">
-                                    <p>{section.quote.text}</p>
-                                    {#if section.quote.cite}<cite>{section.quote.cite}</cite>{/if}
+                                    <p><LinkedText text={section.quote.text} /></p>
+                                    {#if section.quote.cite}<cite><LinkedText text={section.quote.cite} /></cite>{/if}
                                 </blockquote>
                             {/if}
                         </section>
@@ -152,7 +153,7 @@
                             <h2 class="doc-sd__heading">What this seal rests on</h2>
                             <ul class="doc-sd__points">
                                 {#each detail.keyPoints as point}
-                                    <li>{point}</li>
+                                    <li><LinkedText text={point} /></li>
                                 {/each}
                             </ul>
                         </section>
@@ -163,7 +164,7 @@
                             <h2 class="doc-sd__heading">Questions to carry further</h2>
                             <ol class="doc-sd__questions">
                                 {#each detail.questions as question}
-                                    <li>{question}</li>
+                                    <li><LinkedText text={question} /></li>
                                 {/each}
                             </ol>
                         </section>
@@ -174,7 +175,7 @@
                     <div class="doc-sd__pending">
                         <p class="doc-sd__eyebrow doc-sd__eyebrow--dim">In preparation</p>
                         <h2 class="doc-sd__heading">The fuller study on this seal is still being written.</h2>
-                        <p class="doc-sd__p">{seal.body}</p>
+                        <p class="doc-sd__p"><LinkedText text={seal.body} /></p>
                         <p class="doc-sd__p">
                             Until it is here, the overview of all seven stands on the index, and the
                             series covers the same ground on film.
@@ -220,10 +221,15 @@
 <style>
     .doc-sd {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
-        padding-top: var(--nav-h);
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
     }
@@ -236,15 +242,39 @@
         margin: 0;
     }
 
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-sd {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-sd :where(h1, h2) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
+
     /* ------------------------------ Hero ------------------------------ */
     .doc-sd__hero {
         position: relative;
         display: flex;
-        align-items: flex-end;
-        min-height: clamp(20rem, 56vh, 32rem);
+        align-items: center;
+        min-height: 100svh;
         overflow: hidden;
         border-bottom: 1px solid var(--doc-line);
         isolation: isolate;
+        padding-top: var(--nav-h);
     }
     .doc-sd__hero-img {
         position: absolute;
@@ -259,9 +289,7 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background:
-            linear-gradient(to top, rgba(11, 11, 13, 0.94) 0%, rgba(11, 11, 13, 0.6) 50%, rgba(11, 11, 13, 0.3) 100%),
-            linear-gradient(to right, rgba(11, 11, 13, 0.7) 0%, transparent 70%);
+        background: none;
     }
     .doc-sd__hero-text {
         position: relative;
@@ -269,6 +297,16 @@
         /* Right padding keeps the last line clear of the expand hint. */
         padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1.5rem, 6vw, 7rem) clamp(2.25rem, 5vw, 3.5rem);
     }
+
+    /* Nothing tints the photo any more, so the hero text carries its own dark
+     edge: a tight one to outline the letters, a soft one to settle them. */
+    .doc-sd__hero-text {
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.95),
+            0 0 6px rgba(0, 0, 0, 0.8),
+            0 2px 18px rgba(0, 0, 0, 0.7);
+    }
+
     /* The hero owns the hover; the hint only obeys it. */
     .doc-sd__hero:hover :global(.hero-expand__hint) { opacity: 1; transform: none; }
     /* Touch shows the hint permanently, so the lede has to make room for it. */

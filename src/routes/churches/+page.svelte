@@ -1,4 +1,6 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import VerseRefs from '$lib/components/VerseRefs.svelte';
     import {
@@ -40,7 +42,7 @@
     title="The Seven Churches"
     description="The seven churches of Revelation 2 and 3 read as seven conditions of one church — each with a starting point and no ending point, so that all seven stand together at the end: Christianity under oppressive rival religions, under a persecuting state, under the Orthodox Church, under Rome, under Protestantism, under the little book, and under the little book in apostasy."
     keywords="seven churches, revelation 2, revelation 3, ephesus, smyrna, pergamos, thyatira, sardis, philadelphia, laodicea, seven conditions of the church, seven candlesticks"
-    image="/Lamb Of God.jpeg"
+    image="/the lamb.jpg"
 />
 
 
@@ -48,16 +50,27 @@
     <main>
         <!-- ============================= HEADER ============================= -->
         <section class="doc-ch__head">
-            <p class="doc-ch__eyebrow">Act I · Revelation 2 – 3</p>
-            <h1 class="doc-ch__title">The Seven<br /><span class="doc-ch__em">Churches</span></h1>
-            <p class="doc-ch__lede">
-                {CHURCHES_SUBTITLE} The letters are not seven pieces of local correspondence that
-                happen to have survived, and they are not seven eras that each closed when the next
-                one opened. Every one of these conditions begins somewhere. Not one of them is ever
-                given an end. So all seven are in the world tonight, and all seven will be standing
-                on the day of the Lord - which is the only reason it makes sense to send this book
-                to them.
-            </p>
+            <div class="doc-ch__head-text">
+                <p class="doc-ch__eyebrow">Act I · <LinkedText text="Revelation 2" /> – 3</p>
+                <TitleLockup lead="The Seven" word="Churches" />
+                <p class="doc-ch__lede">
+                    <LinkedText text={CHURCHES_SUBTITLE} /> The letters are not seven pieces of local correspondence that
+                    happen to have survived, and they are not seven eras that each closed when the next
+                    one opened. Every one of these conditions begins somewhere. Not one of them is ever
+                    given an end. So all seven are in the world tonight, and all seven will be standing
+                    on the day of the Lord - which is the only reason it makes sense to send this book
+                    to them.
+                </p>
+            </div>
+
+            <figure class="doc-ch__head-fig">
+                <img
+                    src="/churches-map-ink.png"
+                    alt="Engraved map of the seven churches of Asia: Ephesus, Smyrna, Pergamos, Thyatira, Sardis, Philadelphia and Laodicea."
+                    width="1364"
+                    height="1153"
+                />
+            </figure>
         </section>
 
         <!-- ========================= THE LITERAL SEVEN ========================= -->
@@ -66,12 +79,12 @@
         <section class="doc-ch__cities" use:reveal>
             <div>
                 <p class="doc-ch__eyebrow">They were real places</p>
-                <p class="doc-ch__region">{LITERAL_CITIES.region}</p>
-                <p class="doc-ch__body">{LITERAL_CITIES.note}</p>
+                <p class="doc-ch__region"><LinkedText text={LITERAL_CITIES.region} /></p>
+                <p class="doc-ch__body"><LinkedText text={LITERAL_CITIES.note} /></p>
             </div>
             <ol class="doc-ch__road">
                 {#each LITERAL_CITIES.order as city, i}
-                    <li><span aria-hidden="true">{i + 1}</span>{city}</li>
+                    <li><span aria-hidden="true">{i + 1}</span><LinkedText text={city} /></li>
                 {/each}
             </ol>
         </section>
@@ -97,9 +110,9 @@
                     <li class="doc-ch__claim">
                         <span class="doc-ch__claim-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-ch__claim-title">{item.claim}</h3>
+                            <h3 class="doc-ch__claim-title"><LinkedText text={item.claim} /></h3>
                             <p class="doc-ch__ref"><VerseRefs refs={item.refs} /></p>
-                            <p class="doc-ch__body">{item.note}</p>
+                            <p class="doc-ch__body"><LinkedText text={item.note} /></p>
                         </div>
                     </li>
                 {/each}
@@ -133,8 +146,8 @@
                     <ul class="doc-ch__view-list">
                         {#each USUAL_ERAS as era}
                             <li>
-                                <span class="doc-ch__view-name">{era.name}</span>
-                                <span class="doc-ch__view-span">{era.span}</span>
+                                <span class="doc-ch__view-name"><LinkedText text={era.name} /></span>
+                                <span class="doc-ch__view-span"><LinkedText text={era.span} /></span>
                             </li>
                         {/each}
                     </ul>
@@ -149,9 +162,9 @@
                     <ul class="doc-ch__view-list">
                         {#each CHURCHES as church}
                             <li data-church={church.id}>
-                                <span class="doc-ch__view-name">{church.name}</span>
+                                <span class="doc-ch__view-name"><LinkedText text={church.name} /></span>
                                 <span class="doc-ch__view-span">
-                                    {church.began}
+                                    <LinkedText text={church.began} />
                                     <span class="doc-ch__view-arrow" aria-label="continues to the end">→ the end</span>
                                 </span>
                             </li>
@@ -168,60 +181,66 @@
         {#each CHURCHES as church, i}
             <section class="doc-ch__letter" id={church.id} use:reveal>
                 <div class="doc-ch__letter-side">
-                    <span class="doc-ch__tc">LETTER {String(i + 1).padStart(2, '0')} / {total}</span>
-                    <h2 class="doc-ch__letter-title" data-church={church.id}>{church.name}</h2>
-                    <p class="doc-ch__meaning">{church.meaning}</p>
+                    <span class="doc-ch__tc">LETTER {String(i + 1).padStart(2, '0')} / <LinkedText text={total} /></span>
+                    <h2 class="doc-ch__letter-title" data-church={church.id}><LinkedText text={church.name} /></h2>
+                    <p class="doc-ch__meaning"><LinkedText text={church.meaning} /></p>
 
                     <p class="doc-ch__era">
-                        Began {church.began}
+                        Began <LinkedText text={church.began} />
                         <span class="doc-ch__era-open" data-church={church.id}>· and has not ended</span>
                     </p>
-                    <p class="doc-ch__began-note">{church.beganNote}</p>
+                    <p class="doc-ch__began-note"><LinkedText text={church.beganNote} /></p>
                     <p class="doc-ch__ref"><VerseRefs refs={church.reference} /></p>
 
                     <p class="doc-ch__env-line">
                         Christianity under
-                        <span class="doc-ch__env" data-church={church.id}>{church.under}</span>
+                        <span class="doc-ch__env" data-church={church.id}><LinkedText text={church.under} /></span>
                     </p>
-                    <p class="doc-ch__size">{church.size}</p>
+                    <p class="doc-ch__size"><LinkedText text={church.size} /></p>
+
+                    <!-- Fills the space the shorter left column leaves under the
+                         conditions; the letter's own plate, linked to its page. -->
+                    <a href="/churches/{church.id}" class="doc-ch__plate" tabindex="-1" aria-hidden="true">
+                        <img src={church.img} alt="" loading="lazy" width="1280" height="720" />
+                    </a>
                 </div>
 
                 <div class="doc-ch__letter-main">
                     <blockquote class="doc-ch__state" data-church={church.id}>
                         <span class="doc-ch__state-k">The state it is found in</span>
-                        <p class="doc-ch__state-v">“{church.condition}”</p>
+                        <p class="doc-ch__state-v">“<LinkedText text={church.condition} />”</p>
                     </blockquote>
 
-                    <p class="doc-ch__body">{church.body}</p>
+                    <p class="doc-ch__body"><LinkedText text={church.body} /></p>
 
                     {#if church.second}
                         <!-- Several of the letters address two parties at once: God's
                              people, and something standing among them that is not. -->
                         <p class="doc-ch__second" data-church={church.id}>
                             <span class="doc-ch__second-k">The other party addressed</span>
-                            {church.second}
+                            <LinkedText text={church.second} />
                         </p>
                     {/if}
 
                     {#if church.today}
                         <p class="doc-ch__today">
                             <span class="doc-ch__today-k">Where it is found now</span>
-                            {church.today}
+                            <LinkedText text={church.today} />
                         </p>
                     {/if}
 
                     <dl class="doc-ch__lines">
                         <div>
                             <dt>The verdict</dt>
-                            <dd>{church.verdict}</dd>
+                            <dd><LinkedText text={church.verdict} /></dd>
                         </div>
                         <div>
                             <dt>The counsel</dt>
-                            <dd>{church.counsel}</dd>
+                            <dd><LinkedText text={church.counsel} /></dd>
                         </div>
                         <div>
                             <dt>To him that overcometh</dt>
-                            <dd>{church.promise}</dd>
+                            <dd><LinkedText text={church.promise} /></dd>
                         </div>
                     </dl>
 
@@ -249,17 +268,17 @@
             <div class="doc-ch__classes-body">
                 {#each CONDITION_CLASSES as group}
                     <div class="doc-ch__class">
-                        <h3 class="doc-ch__class-title">{group.label}</h3>
-                        <p class="doc-ch__meaning">{group.members}</p>
-                        <p class="doc-ch__body">{group.note}</p>
+                        <h3 class="doc-ch__class-title"><LinkedText text={group.label} /></h3>
+                        <p class="doc-ch__meaning"><LinkedText text={group.members} /></p>
+                        <p class="doc-ch__body"><LinkedText text={group.note} /></p>
                     </div>
                 {/each}
 
                 <figure class="doc-ch__quote">
-                    <blockquote>“{WURMBRAND.quote}”</blockquote>
+                    <blockquote>“<LinkedText text={WURMBRAND.quote} />”</blockquote>
                     <figcaption>
-                        <p class="doc-ch__quote-src">{WURMBRAND.source}</p>
-                        <p class="doc-ch__body">{WURMBRAND.note}</p>
+                        <p class="doc-ch__quote-src"><LinkedText text={WURMBRAND.source} /></p>
+                        <p class="doc-ch__body"><LinkedText text={WURMBRAND.note} /></p>
                     </figcaption>
                 </figure>
             </div>
@@ -268,9 +287,9 @@
         <!-- =========================== WHERE IT ENDS =========================== -->
         <section class="doc-ch__ends" use:reveal>
             <p class="doc-ch__eyebrow">Where the seven stop being seven</p>
-            <h2 class="doc-ch__close-title">{WHERE_IT_ENDS.title}</h2>
-            <p class="doc-ch__lede">{WHERE_IT_ENDS.note}</p>
-            <p class="doc-ch__turning">{WHERE_IT_ENDS.turning}</p>
+            <h2 class="doc-ch__close-title"><LinkedText text={WHERE_IT_ENDS.title} /></h2>
+            <p class="doc-ch__lede"><LinkedText text={WHERE_IT_ENDS.note} /></p>
+            <p class="doc-ch__turning"><LinkedText text={WHERE_IT_ENDS.turning} /></p>
             <div class="doc-ch__actions">
                 <a href="/the-144000" class="doc-ch__btn">
                     The 144,000
@@ -287,7 +306,7 @@
             <p class="doc-ch__eyebrow">Where this leads</p>
             <h2 class="doc-ch__close-title">The same church, opened a second time.</h2>
             <p class="doc-ch__lede">
-                {CHURCHES_TITLE} give the states of the church from the inside - what it is, what it
+                <LinkedText text={CHURCHES_TITLE} /> give the states of the church from the inside - what it is, what it
                 has lost, what it is told to do. The seven seals give the same history from the
                 throne, as the judgement of that kingdom. Two readings of one body, and they run
                 over the same ground.
@@ -309,6 +328,12 @@
 <style>
     .doc-ch {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
@@ -324,6 +349,29 @@
         line-height: 1.05;
         margin: 0;
     }
+
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-ch {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-ch :where(h2, h3) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
 
     /* The letters carry the same colour their row does in the chart. The
        --ch-* tokens live in app.css and have a light-mode value each. */
@@ -341,6 +389,32 @@
     .doc-ch__head {
         padding: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 6vw, 7rem) clamp(2.5rem, 5vw, 3.5rem);
         border-bottom: 1px solid var(--doc-line);
+        display: grid;
+        gap: clamp(2rem, 4vw, 3.5rem);
+        align-items: center;
+    }
+    .doc-ch__head-fig { margin: 0; min-width: 0; }
+    /* The map is served as transparent black ink (churches-map-ink.png: the
+       white paper is already cut out), so the page colour shows through in
+       either theme with no blending. On the dark theme the ink is inverted
+       to light. */
+    .doc-ch__head-fig img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: none;
+        filter: invert(1);
+    }
+    :global(:root[data-doc-theme='light']) .doc-ch__head-fig img {
+        filter: none;
+    }
+    @media (min-width: 900px) {
+        .doc-ch__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        /* The title shares the row with the map, so it is sized to the
+           column (about 38vw) instead of the full page width. */
+        .doc-ch__head-text :global(.lockup) {
+            --eg: clamp(2.6rem, calc(38vw / (var(--n) * 0.55)), 7rem);
+        }
     }
     .doc-ch__eyebrow {
         font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -360,12 +434,6 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
-    .doc-ch__title {
-        font-size: clamp(3rem, 10vw, 7rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-ch__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-ch__lede {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
         color: var(--doc-muted);
@@ -562,6 +630,22 @@
     }
 
     .doc-ch__letter-side { position: relative; z-index: 1; }
+    .doc-ch__plate {
+        display: block;
+        margin-top: clamp(1.5rem, 3vw, 2.25rem);
+        border: 1px solid var(--doc-line);
+        border-radius: 2px;
+        overflow: hidden;
+        background: var(--doc-bg-2);
+    }
+    .doc-ch__plate img {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: brightness(0.9) contrast(1.05) saturate(0.92);
+        transition: filter 0.6s ease;
+    }
+    .doc-ch__plate:hover img { filter: none; }
     .doc-ch__tc {
         display: inline-block;
         font-family: 'JetBrains Mono', ui-monospace, monospace;

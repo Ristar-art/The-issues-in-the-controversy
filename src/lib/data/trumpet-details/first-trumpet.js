@@ -31,21 +31,21 @@ export default {
 			heading: 'The same three things, in the same order',
 			paragraphs: [
 				'Set the two chapters side by side. The angel in chapter 7 names the earth, the sea and the trees. The first trumpet strikes the earth and burns the trees and the grass. The second trumpet falls on the sea. The very objects that were protected are the objects that are then struck, which is hard to treat as coincidence.',
-				'This was the observation that first turned one student of the passage away from the older reading. If the trees and the earth were not to be hurt until the sealing, then trumpets that burn them cannot belong to events long before the sealing has been completed.'
+				'If the trees and the earth were not to be hurt until the sealing, then trumpets that burn them cannot belong to events long before the sealing has been completed.'
 			]
 		},
 		{
 			heading: 'Why not the barbarian invasions',
 			paragraphs: [
 				'A long-standing Adventist reading, set out in Uriah Smith’s Daniel and the Revelation, takes the trumpets as past history: Attila the Hun, Genseric the Vandal and the Germanic tribes pressing on the Roman Empire, followed by the wars between Muslims and Christians. On that view the seventh seal is the coming of Jesus, and the trumpets begin again from the early church.',
-				'The text does not support that. The trumpets come out of the seventh seal; they do not restart the story. And a first trumpet that hurts the earth and the trees can only fall after the sealing that held those things back. That puts it at the end of the age, not in the fifth century. The study therefore reads the trumpets as events after the close of probation.'
+				'The text does not support that. The trumpets come out of the seventh seal; they do not restart the story. And a first trumpet that hurts the earth and the trees can only fall after the sealing that held those things back. That puts it at the end of the age, not in the fifth century. The trumpets can threrfore be read as events after the close of probation.'
 			]
 		},
 		{
 			heading: 'What cannot yet be said',
 			paragraphs: [
-				'The detail of the first trumpet is not settled in the study, and it says so. It offers no complete interpretation of the hail, the fire and the blood, and it does not claim to know what the trees and the grass stand for.',
-				'Two cautions come out of the discussion. First, symbols must be read consistently: if the trees are people, the verse about the fifth trumpet speaks of “men” who lack the seal of God in their foreheads, beside the grass and the trees, so the same people cannot be both. Second, meanings borrowed from other books, such as the tree in Nebuchadnezzar’s dream, do not simply carry over; Daniel is the companion to Revelation. Whether the burning is literal or figurative is left open.'
+				'The detail of the first trumpet have not be settled, and it helps to be frank about it. There is no complete interpretation of the hail, the fire and the blood, and not a claim about knowing what the trees and the grass stand for.',
+				'It its alway good to be cautions about these two thing: First, symbols must be read consistently: if the trees are people, the verse about the fifth trumpet speaks of “men” who lack the seal of God in their foreheads, beside the grass and the trees, so the same people cannot be both. Second, meanings borrowed from other books, such as the tree in Nebuchadnezzar’s dream, do not simply carry over; Daniel is the companion to Revelation. Whether the burning is literal or figurative is left open.'
 			],
 			quote: {
 				text: 'And it was commanded them that they should not hurt the grass of the earth, neither any green thing, neither any tree; but only those men which have not the seal of God in their foreheads.',
@@ -54,11 +54,11 @@ export default {
 		}
 	],
 	keyPoints: [
-		'The first trumpet falls on the earth, the trees and the green grass — the things the four angels were forbidden to hurt until the sealing.',
+		'The first trumpet falls on the earth, the trees and the green grass - the things the four angels were forbidden to hurt until the sealing.',
 		'Revelation 7:3 places the trumpets after the sealing of the servants of God, which puts them after the close of probation.',
 		'The trumpets come out of the seventh seal and do not restart the history from the early church.',
 		'The barbarian-invasion reading does not fit a trumpet that can only fall once the sealing is finished.',
-		'The details of the hail, fire and blood are not explained, and honest study leaves them open.'
+		'The details of the hail, fire and blood are not explained, and have been left open.'
 	],
 	questions: [
 		'Why would the earth, the sea and the trees be named in Revelation 7 and again in Revelation 8 and 9 if the passages had no connection?',

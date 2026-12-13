@@ -38,3 +38,6 @@ storybook-static
 /reports
 /stryker-tmp
 .stryker-tmp
+
+# Local logs
+server.log

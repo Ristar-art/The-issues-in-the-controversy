@@ -260,7 +260,7 @@ export const CONDITION_CLASSES = [
 /** The illustration the study rests that distinction on. */
 export const WURMBRAND = {
 	quote: 'In prison in Romania there were no Catholics, no Adventists, no Jehovah’s Witnesses, no Baptists. Everybody was Christian.',
-	source: 'Richard Wurmbrand, Tortured for Christ - as the study recounts it',
+	source: 'Richard Wurmbrand, Tortured for Christ',
 	note: 'A Romanian Christian imprisoned and tortured under communism. What he found in the cells is what the first two conditions do to a denomination: the suffering they went through together broke down the walls and left them brothers in Christ.'
 };
 

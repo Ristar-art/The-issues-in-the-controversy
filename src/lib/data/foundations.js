@@ -13,9 +13,9 @@ export const FOUNDATIONS_SUBTITLE =
 
 /** Why the usual readings fail — the fragment taken for the whole. */
 export const FRAGMENTS = {
-	body: 'The usual approaches fail for a simple reason. People seize one symbol, one number, one scene - atomic war, demonic invasion, a timeline - and build a whole system from a fragment. Like the blind men and the elephant, each is partly right and all are in the wrong. They never see the whole.',
+	body: 'The usual approaches to this book fail for a simple reason. People seize one symbol, one number, one scene - atomic war, demonic invasion, a timeline - and build a whole system from a fragment. Like the blind men and the elephant, each is partly right and all are in the wrong. They never see the bigger picture.',
 	examples: ['Atomic war', 'Demonic invasion', 'A timeline'],
-	thesis: 'The whole is a cosmic conflict.',
+	thesis: 'The the bigger picture is that "this is a cosmic conflict".',
 	thesisNote: 'Revelation cannot be read until that conflict is understood.'
 };
 
@@ -106,7 +106,7 @@ export const RESPONSE = {
 	weapon: {
 		quote: 'Thou art my battle axe and weapons of war.',
 		reference: 'Jeremiah 51:20',
-		note: 'In its first setting that is Israel; in its fullest sense it is Christ, the true Israel. Revelation 2:27 applies the same picture to Him.'
+		note: 'Ths verse in its first setting refers to Israel; in its fullest sense refers to Christ, the true Israel. Revelation 2:27 applies the same picture to Him.'
 	},
 	verses: [
 		{
@@ -119,7 +119,7 @@ export const RESPONSE = {
 		}
 	],
 	calvary: 'In His ministry - healing, forgiving, blessing children - and finally at Calvary, where the Son was willing even to face eternal death for those who hated Him, God’s character was put on public display. The first accusation has been answered.',
-	open: 'The other two have not. Many still grant that God is good and still ask whether He is wise: whether His government is actually better than the alternative Satan offers.',
+	open: 'The other two accusations on the other hand have not been answered. The fact that God is good is beyond the shadow of a doubt but it can still be asked whether He is wise: whether His government is actually better than the alternative Satan offers.',
 	church: {
 		quote: 'To the intent that now unto the principalities and powers in heavenly places might be known by the church the manifold wisdom of God.',
 		reference: 'Ephesians 3:10',
@@ -202,7 +202,7 @@ export const DANIEL = {
 			body: 'One like the Son of Man is given dominion, glory, and an everlasting kingdom that all peoples shall serve.'
 		}
 	],
-	conclusion: 'There are not four kingdoms in Daniel 7. There are five. In the time of the fourth, two kingdoms are judged: the kingdom of the beast, and the kingdom of Christ.'
+	conclusion: 'An important fact is that; There are not four kingdoms in Daniel 7. There are five. In the time of the fourth, two kingdoms are judged: the kingdom of the beast, and the kingdom of Christ.'
 };
 
 /** Daniel 7 against Revelation 4–5, row by row. */
@@ -227,9 +227,9 @@ export const CARRY_FORWARD = [
 /** Where to go once the foundation is laid. */
 export const NEXT = [
 	{
-		href: '/scene/revelation-4',
-		label: 'The Throne Room',
-		note: 'Revelation 4 - the courtroom of Daniel 7, seen from inside.'
+		href: '/the-kingdom',
+		label: 'The Kingdom of God',
+		note: 'What the kingdom of Christ is, and when it was established.'
 	},
 	{
 		href: '/overview/daniel',

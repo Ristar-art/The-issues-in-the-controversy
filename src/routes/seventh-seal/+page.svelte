@@ -1,5 +1,8 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
+    import VerseRefs from '$lib/components/VerseRefs.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
     import { SITE_URL, absolute } from '$lib/seo';
     import {
@@ -95,11 +98,11 @@
                     <span aria-hidden="true">·</span>
                     <span>Seal 07 / 07</span>
                 </nav>
-                <p class="doc-ss__eyebrow">Act III · Revelation 8 – 11</p>
-                <h1 class="doc-ss__title">The Seventh<br /><span class="doc-ss__em">Seal</span></h1>
+                <p class="doc-ss__eyebrow">Act III · <LinkedText text="Revelation 8" /> – 11</p>
+                <TitleLockup lead="The Seventh" word="Seal" photo />
                 <p class="doc-ss__lede">
-                    {SEVENTH_SEAL_SUBTITLE} {SEVENTH_SEAL.body} Everything that follows in
-                    Revelation 8 – 11 is held inside this one seal.
+                    <LinkedText text={SEVENTH_SEAL_SUBTITLE} /> <LinkedText text={SEVENTH_SEAL.body} /> Everything that follows in
+                    <LinkedText text="Revelation 8" /> – 11 is held inside this one seal.
                 </p>
             </div>
         </section>
@@ -116,7 +119,7 @@
                             Six seals have been opened, and at each one the court has been invited to
                             come and see. The sixth ends with the kings of the earth hiding in the dens
                             and rocks of the mountains and asking a single question: who shall be able
-                            to stand? Between the sixth seal and the seventh, Revelation 7 is printed —
+                            to stand? Between the sixth seal and the seventh, <LinkedText text="Revelation 7" /> is printed —
                             a <a href="/flashbacks">flashback</a> that answers that question before the
                             count goes on.
                         </p>
@@ -130,8 +133,8 @@
                     </div>
 
                     <blockquote class="doc-ss__pull">
-                        <p>{SILENCE.text}</p>
-                        <cite>{SILENCE.ref}</cite>
+                        <p><LinkedText text={SILENCE.text} /></p>
+                        <cite><VerseRefs refs={SILENCE.ref} /></cite>
                     </blockquote>
                 </div>
 
@@ -143,7 +146,7 @@
                     />
                     <figcaption>
                         The seven angels which stood before God, each given a trumpet.
-                        <span>{TRUMPETS_GIVEN.ref}</span>
+                        <span><VerseRefs refs={TRUMPETS_GIVEN.ref} /></span>
                     </figcaption>
                 </figure>
             </div>
@@ -154,17 +157,17 @@
                     <li class="doc-ss__key" id={key.id}>
                         <span class="doc-ss__key-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-ss__key-title">{key.title}</h3>
-                            <p class="doc-ss__key-ref">{key.reference}</p>
-                            <p>{key.body}</p>
+                            <h3 class="doc-ss__key-title"><LinkedText text={key.title} /></h3>
+                            <p class="doc-ss__key-ref"><VerseRefs refs={key.reference} /></p>
+                            <p><LinkedText text={key.body} /></p>
                         </div>
                     </li>
                 {/each}
             </ol>
 
             <blockquote class="doc-ss__pull doc-ss__pull--wide">
-                <p>{CENSER.text}</p>
-                <cite>{CENSER.ref}</cite>
+                <p><LinkedText text={CENSER.text} /></p>
+                <cite><VerseRefs refs={CENSER.ref} /></cite>
             </blockquote>
         </section>
 
@@ -175,7 +178,7 @@
             <p class="doc-ss__eyebrow">Out of the seventh seal</p>
             <h2 class="doc-ss__section-title">The seven trumpets.</h2>
             <p class="doc-ss__lede doc-ss__lede--body">
-                {TRUMPETS_GIVEN.text} Six sound one after another; then the vision turns back
+                <LinkedText text={TRUMPETS_GIVEN.text} /> Six sound one after another; then the vision turns back
                 before the seventh is allowed to sound. Open any trumpet for its own study.
             </p>
 
@@ -225,8 +228,8 @@
                 no eighth seal, no eighth trumpet, no second throne.
             </p>
             <blockquote class="doc-ss__pull">
-                <p>{REIGN_VERSE.text}</p>
-                <cite>{REIGN_VERSE.ref}</cite>
+                <p><LinkedText text={REIGN_VERSE.text} /></p>
+                <cite><VerseRefs refs={REIGN_VERSE.ref} /></cite>
             </blockquote>
             <div class="doc-ss__actions">
                 <a href="/seals#the-chain" class="doc-ss__btn">
@@ -256,6 +259,12 @@
 <style>
     .doc-ss {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         --pad-x: clamp(1.5rem, 6vw, 7rem);
         --t-ice: #bcd9f0;
         --t-fire: #ec4128;
@@ -267,7 +276,6 @@
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
-        padding-top: var(--nav-h);
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
     }
@@ -280,14 +288,38 @@
         margin: 0;
     }
 
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-ss {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-ss :where(h2) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
+
     /* ------------------------------ Hero ------------------------------ */
     .doc-ss__hero {
         position: relative;
         display: flex;
-        align-items: flex-end;
-        min-height: clamp(24rem, 68vh, 40rem);
+        align-items: center;
+        min-height: 100svh;
         overflow: hidden;
         border-bottom: 1px solid var(--doc-line);
+        padding-top: var(--nav-h);
     }
     .doc-ss__hero:hover :global(.hero-expand__hint) { opacity: 1; transform: none; }
     .doc-ss__hero-img {
@@ -303,9 +335,7 @@
         position: absolute;
         inset: 0;
         z-index: 1;
-        background:
-            linear-gradient(to top, rgba(11, 11, 13, 0.94) 0%, rgba(11, 11, 13, 0.55) 45%, rgba(11, 11, 13, 0.25) 100%),
-            linear-gradient(to right, rgba(11, 11, 13, 0.75) 0%, transparent 65%);
+        background: none;
     }
     .doc-ss__hero-text {
         position: relative;
@@ -313,7 +343,16 @@
         max-width: 46rem;
         padding: clamp(2.5rem, 7vw, 5rem) var(--pad-x) clamp(2.5rem, 6vw, 4.5rem);
     }
-    .doc-ss__hero-text .doc-ss__title { color: #f1ebe0; }
+
+    /* Nothing tints the photo any more, so the hero text carries its own dark
+     edge: a tight one to outline the letters, a soft one to settle them. */
+    .doc-ss__hero-text {
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.95),
+            0 0 6px rgba(0, 0, 0, 0.8),
+            0 2px 18px rgba(0, 0, 0, 0.7);
+    }
+
     .doc-ss__hero-text .doc-ss__lede { color: rgba(241, 235, 224, 0.78); }
     @media (max-width: 700px) {
         .doc-ss__hero-text { padding-bottom: 6rem; }
@@ -351,12 +390,6 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
-    .doc-ss__title {
-        font-size: clamp(3rem, 10vw, 7rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-ss__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-ss__lede {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
         color: var(--doc-muted);

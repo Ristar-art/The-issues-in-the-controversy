@@ -1,4 +1,6 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
         BEAST_TITLE,
@@ -41,7 +43,7 @@
     title="The Beast and the Woman"
     description="Revelation 17 read as it is drawn: one beast, seven heads — Egypt, Assyria, Babylon, Medo-Persia, Greece, Rome and a seventh that continues a short space — and ten horns that stand on the beast itself, not on the heads. The woman who rides it is a religious body using a power that is not her own."
     keywords="revelation 17, beast with seven heads, ten horns, scarlet beast, the woman on the beast, mystery babylon, seven kings, five are fallen, one hour with the beast"
-    image="/The beast with seven heads.png"
+    image="/The beast with seven heads.jpg"
 />
 
 
@@ -51,17 +53,17 @@
         <section class="doc-bs__hero">
             <img
                 class="doc-bs__hero-img"
-                src="/The beast with seven heads.png"
+                src="/The beast with seven heads.jpg"
                 alt="A seven-headed beast rising out of a stormy sea, with horns rising from its back behind the heads"
                 fetchpriority="high"
             />
             <span class="doc-bs__hero-veil" aria-hidden="true"></span>
 
             <div class="doc-bs__hero-text">
-                <p class="doc-bs__eyebrow">Revelation 17</p>
-                <h1 class="doc-bs__title">The Beast<br /><span class="doc-bs__em">and the Woman</span></h1>
+                <p class="doc-bs__eyebrow"><LinkedText text="Revelation 17" /></p>
+                <TitleLockup lead="The Beast and the" word="Woman" photo />
                 <p class="doc-bs__lede">
-                    {BEAST_SUBTITLE} The heads are the political powers the beast has ruled
+                    <LinkedText text={BEAST_SUBTITLE} /> The heads are the political powers the beast has ruled
                     through, each one in its turn at war with the people of God. The horns are not
                     on them. They are on the beast - and so is the woman.
                 </p>
@@ -75,7 +77,7 @@
             <!-- The hero crops a wide painting to a tall frame, and the horns
                  are the part the crop costs. This gives the whole plate back. -->
             <HeroExpand
-                src="/The beast with seven heads.png"
+                src="/The beast with seven heads.jpg"
                 alt="A seven-headed beast rising out of a stormy sea, with horns rising from its back behind the heads"
                 caption="The beast with seven heads — an artist’s impression. The horns rise out of the body, behind the heads."
             />
@@ -84,8 +86,8 @@
         <!-- ============================= THE TEXT ============================ -->
         <section class="doc-bs__text">
             <blockquote class="doc-bs__quote">
-                <p>“{KEY_TEXT.quote}”</p>
-                <cite>{KEY_TEXT.reference}</cite>
+                <p>“<LinkedText text={KEY_TEXT.quote} />”</p>
+                <cite><LinkedText text={KEY_TEXT.reference} /></cite>
             </blockquote>
             <p class="doc-bs__body">
                 One sentence hands over the whole picture: a woman, sitting; a beast, carrying her;
@@ -119,8 +121,8 @@
                     The horns belong to the body,<br />not to the heads.
                 </h2>
                 <blockquote class="doc-bs__vantage">
-                    <p>“{VANTAGE.quote}”</p>
-                    <cite>{VANTAGE.reference}</cite>
+                    <p>“<LinkedText text={VANTAGE.quote} />”</p>
+                    <cite><LinkedText text={VANTAGE.reference} /></cite>
                 </blockquote>
             </div>
 
@@ -129,9 +131,9 @@
                     <li class="doc-bs__claim">
                         <span class="doc-bs__claim-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-bs__claim-title">{item.claim}</h3>
-                            <p class="doc-bs__ref">{item.refs}</p>
-                            <p class="doc-bs__body">{item.note}</p>
+                            <h3 class="doc-bs__claim-title"><LinkedText text={item.claim} /></h3>
+                            <p class="doc-bs__ref"><LinkedText text={item.refs} /></p>
+                            <p class="doc-bs__body"><LinkedText text={item.note} /></p>
                         </div>
                     </li>
                 {/each}
@@ -141,20 +143,20 @@
         <!-- ============================ THE HORNS ============================ -->
         <section class="doc-bs__horns" id="the-horns" use:reveal>
             <div class="doc-bs__horns-text">
-                <p class="doc-bs__eyebrow">{HORNS.title}</p>
+                <p class="doc-bs__eyebrow"><LinkedText text={HORNS.title} /></p>
                 <h2 class="doc-bs__horns-title">Ten kings, one hour, with the beast.</h2>
                 <blockquote class="doc-bs__pull">
-                    <p>“{HORNS.quote}”</p>
-                    <cite>{HORNS.reference}</cite>
+                    <p>“<LinkedText text={HORNS.quote} />”</p>
+                    <cite><LinkedText text={HORNS.reference} /></cite>
                 </blockquote>
 
                 <dl class="doc-bs__points">
                     {#each HORNS.points as point}
                         <div>
-                            <dt>{point.claim}</dt>
+                            <dt><LinkedText text={point.claim} /></dt>
                             <dd>
-                                <span class="doc-bs__ref">{point.refs}</span>
-                                {point.note}
+                                <span class="doc-bs__ref"><LinkedText text={point.refs} /></span>
+                                <LinkedText text={point.note} />
                             </dd>
                         </div>
                     {/each}
@@ -164,7 +166,7 @@
             <figure class="doc-bs__detail">
                 <div class="doc-bs__detail-frame">
                     <img
-                        src="/The beast with seven heads.png"
+                        src="/The beast with seven heads.jpg"
                         alt="Detail of the beast: the horns rising out of its back and shoulders, behind and above the heads"
                         loading="lazy"
                     />
@@ -194,18 +196,18 @@
         {#each HEADS as head, i}
             <section class="doc-bs__head" id={head.id} data-status={head.status} use:reveal>
                 <div class="doc-bs__head-side">
-                    <span class="doc-bs__tc">HEAD {String(i + 1).padStart(2, '0')} / {total}</span>
-                    <span class="doc-bs__code" aria-hidden="true">{head.code}</span>
-                    <h3 class="doc-bs__head-title">{head.name}</h3>
-                    <p class="doc-bs__era">{head.era}</p>
-                    <p class="doc-bs__status">{head.statusLabel}</p>
-                    <p class="doc-bs__ref">{head.refs}</p>
+                    <span class="doc-bs__tc">HEAD {String(i + 1).padStart(2, '0')} / <LinkedText text={total} /></span>
+                    <span class="doc-bs__code" aria-hidden="true"><LinkedText text={head.code} /></span>
+                    <h3 class="doc-bs__head-title"><LinkedText text={head.name} /></h3>
+                    <p class="doc-bs__era"><LinkedText text={head.era} /></p>
+                    <p class="doc-bs__status"><LinkedText text={head.statusLabel} /></p>
+                    <p class="doc-bs__ref"><LinkedText text={head.refs} /></p>
                 </div>
 
                 <div class="doc-bs__head-main">
-                    <p class="doc-bs__charge">{head.charge}</p>
-                    <p class="doc-bs__body">{head.body}</p>
-                    <blockquote class="doc-bs__verse">{head.verse}</blockquote>
+                    <p class="doc-bs__charge"><LinkedText text={head.charge} /></p>
+                    <p class="doc-bs__body"><LinkedText text={head.body} /></p>
+                    <blockquote class="doc-bs__verse"><LinkedText text={head.verse} /></blockquote>
                 </div>
 
                 <span class="doc-bs__ghost" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -217,23 +219,23 @@
             <p class="doc-bs__eyebrow">And an eighth</p>
             <h2 class="doc-bs__eighth-title">Counted eighth. Never drawn as a head.</h2>
             <blockquote class="doc-bs__pull">
-                <p>“{EIGHTH.quote}”</p>
-                <cite>{EIGHTH.reference}</cite>
+                <p>“<LinkedText text={EIGHTH.quote} />”</p>
+                <cite><LinkedText text={EIGHTH.reference} /></cite>
             </blockquote>
-            <p class="doc-bs__body">{EIGHTH.note}</p>
+            <p class="doc-bs__body"><LinkedText text={EIGHTH.note} /></p>
         </section>
 
         <!-- ============================ THE WOMAN =========================== -->
         <section class="doc-bs__woman" id="the-woman" use:reveal>
             <div class="doc-bs__woman-head">
-                <p class="doc-bs__eyebrow">{WOMAN.title}</p>
+                <p class="doc-bs__eyebrow"><LinkedText text={WOMAN.title} /></p>
                 <h2 class="doc-bs__woman-title">
                     She has no horns of her own.<br />That is why she rides.
                 </h2>
-                <p class="doc-bs__lede">{WOMAN.lede}</p>
+                <p class="doc-bs__lede"><LinkedText text={WOMAN.lede} /></p>
                 <blockquote class="doc-bs__pull">
-                    <p>“{WOMAN.quote}”</p>
-                    <cite>{WOMAN.reference}</cite>
+                    <p>“<LinkedText text={WOMAN.quote} />”</p>
+                    <cite><LinkedText text={WOMAN.reference} /></cite>
                 </blockquote>
             </div>
 
@@ -242,9 +244,9 @@
                     <li class="doc-bs__trait">
                         <span class="doc-bs__claim-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-bs__claim-title">{trait.label}</h3>
-                            <p class="doc-bs__ref">{trait.refs}</p>
-                            <p class="doc-bs__body">{trait.note}</p>
+                            <h3 class="doc-bs__claim-title"><LinkedText text={trait.label} /></h3>
+                            <p class="doc-bs__ref"><LinkedText text={trait.refs} /></p>
+                            <p class="doc-bs__body"><LinkedText text={trait.note} /></p>
                         </div>
                     </li>
                 {/each}
@@ -253,10 +255,10 @@
             <div class="doc-bs__end">
                 <p class="doc-bs__eyebrow">How the ride ends</p>
                 <blockquote class="doc-bs__pull">
-                    <p>“{WOMAN.end.quote}”</p>
-                    <cite>{WOMAN.end.reference}</cite>
+                    <p>“<LinkedText text={WOMAN.end.quote} />”</p>
+                    <cite><LinkedText text={WOMAN.end.reference} /></cite>
                 </blockquote>
-                <p class="doc-bs__body">{WOMAN.end.note}</p>
+                <p class="doc-bs__body"><LinkedText text={WOMAN.end.note} /></p>
             </div>
         </section>
 
@@ -265,7 +267,7 @@
             <p class="doc-bs__eyebrow">Where this leads</p>
             <h2 class="doc-bs__close-title">One body, wearing one head at a time.</h2>
             <p class="doc-bs__lede">
-                {BEAST_TITLE} are the two oldest figures in the controversy: a power that rules,
+                <LinkedText text={BEAST_TITLE} /> are the two oldest figures in the controversy: a power that rules,
                 and a worship that should have belonged to God and went to the power instead. The
                 empires in the heads are the same ones Daniel watched come and go, and the same
                 history the seals and the churches read from the inside.
@@ -289,10 +291,15 @@
 <style>
     .doc-bs {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
-        padding-top: var(--nav-h);
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
     }
@@ -305,6 +312,29 @@
         margin: 0;
     }
 
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-bs {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-bs :where(h2, h3) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
+
     /* Head sections take the colour of their standing in Revelation 17:10, the
        same three tones the chart uses. */
     [data-status='fallen'] { --head-tone: var(--bh-fallen); }
@@ -315,10 +345,11 @@
     .doc-bs__hero {
         position: relative;
         display: flex;
-        align-items: flex-end;
-        min-height: clamp(24rem, 70vh, 42rem);
+        align-items: center;
+        min-height: 100svh;
         overflow: hidden;
         border-bottom: 1px solid var(--doc-line);
+        padding-top: var(--nav-h);
     }
     /* The hero owns the hover; the hint only obeys it. */
     .doc-bs__hero:hover :global(.hero-expand__hint) { opacity: 1; transform: none; }
@@ -336,9 +367,7 @@
         position: absolute;
         inset: 0;
         z-index: 1;
-        background:
-            linear-gradient(to top, rgba(11, 11, 13, 0.95) 0%, rgba(11, 11, 13, 0.55) 45%, rgba(11, 11, 13, 0.25) 100%),
-            linear-gradient(to right, rgba(11, 11, 13, 0.78) 0%, transparent 68%);
+        background: none;
     }
     .doc-bs__hero-text {
         position: relative;
@@ -346,9 +375,18 @@
         max-width: 46rem;
         padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 6vw, 7rem) clamp(3.5rem, 7vw, 5rem);
     }
+
+    /* Nothing tints the photo any more, so the hero text carries its own dark
+     edge: a tight one to outline the letters, a soft one to settle them. */
+    .doc-bs__hero-text {
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.95),
+            0 0 6px rgba(0, 0, 0, 0.8),
+            0 2px 18px rgba(0, 0, 0, 0.7);
+    }
+
     /* The hero stays dark in both themes, so its type is pinned to the dark
        palette rather than following the page. */
-    .doc-bs__hero-text .doc-bs__title { color: #f1ebe0; }
     .doc-bs__hero-text .doc-bs__lede { color: rgba(241, 235, 224, 0.78); }
     .doc-bs__credit {
         max-width: 30rem;
@@ -384,12 +422,6 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
-    .doc-bs__title {
-        font-size: clamp(2.8rem, 9vw, 6.4rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-bs__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-bs__lede {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
         color: var(--doc-muted);

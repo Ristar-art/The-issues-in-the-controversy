@@ -129,4 +129,4 @@ export const PATTERN = [
 ];
 
 export const CLOSING =
-	'The day of the Lord is that whole stretch - not a date on a calendar, and not a pile of disconnected symbols. It is God’s day, in which the two kingdoms are brought into the open, judged, and finished.';
+	'The day of the Lord is that whole stretch - not a date on a calendar, and not a pile of disconnected symbols. It is God’s day, in which the two kingdoms are brought into the open, and judged.';

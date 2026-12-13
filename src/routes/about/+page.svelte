@@ -1,4 +1,6 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import { THESIS_ITEMS } from '$lib/data/thesis.js';
 
@@ -122,7 +124,7 @@
         <!-- ============================ HEADER ============================ -->
         <section class="doc-ab__head">
             <p class="doc-ab__eyebrow">About</p>
-            <h1 class="doc-ab__title">The <br /><span class="doc-ab__em"> Endgame</span> of Heaven</h1>
+            <TitleLockup lead="The Endgame of" word="Heaven" />
             <p class="doc-ab__lede">
                 A study of the endgame of heaven - the charges laid against the character of God, and
                 the answer the prophecies of Daniel and Revelation give to them. The work is published
@@ -145,7 +147,7 @@
                     The charge comes in three parts: that God's character is not what He says it is,
                     that His government cannot work, and that His justice is a sham. Read that way,
                     the prophecies stop being a puzzle to be solved and become a case being tried.
-                    The court sits in Daniel 7. The books are opened. Everything else in both books
+                    The court sits in <LinkedText text="Daniel 7" />. The books are opened. Everything else in both books
                     happens around that.
                 </p>
                 <p class="doc-ab__p">
@@ -174,9 +176,9 @@
             <div class="doc-ab__grid">
                 {#each THESIS_ITEMS as item}
                     <article class="doc-ab__panel">
-                        <span class="doc-ab__num">{item.num}</span>
-                        <h3 class="doc-ab__panel-title">{item.title}</h3>
-                        <p class="doc-ab__panel-desc">{item.description}</p>
+                        <span class="doc-ab__num"><LinkedText text={item.num} /></span>
+                        <h3 class="doc-ab__panel-title"><LinkedText text={item.title} /></h3>
+                        <p class="doc-ab__panel-desc"><LinkedText text={item.description} /></p>
                         <a href={`/${item.cta.href}`} class="doc-ab__textlink">{item.cta.label}</a>
                     </article>
                 {/each}
@@ -190,9 +192,9 @@
             <div class="doc-ab__rules">
                 {#each METHOD as rule}
                     <article class="doc-ab__rule">
-                        <span class="doc-ab__num">{rule.num}</span>
-                        <h3 class="doc-ab__rule-title">{rule.title}</h3>
-                        <p class="doc-ab__p">{rule.body}</p>
+                        <span class="doc-ab__num"><LinkedText text={rule.num} /></span>
+                        <h3 class="doc-ab__rule-title"><LinkedText text={rule.title} /></h3>
+                        <p class="doc-ab__p"><LinkedText text={rule.body} /></p>
                     </article>
                 {/each}
             </div>
@@ -203,13 +205,13 @@
             <p class="doc-ab__eyebrow">What is here</p>
             <h2 class="doc-ab__h2 doc-ab__h2--wide">The work, part by part</h2>
             <p class="doc-ab__p doc-ab__parts-lede">
-                {PART_COUNT} pieces, in the order they are meant to be met. Foundations comes first
+                <LinkedText text={PART_COUNT} /> pieces, in the order they are meant to be met. Foundations comes first
                 because everything after it leans on what that study settles; the two kingdoms can
                 then be read in either order.
             </p>
             {#each PART_GROUPS as group}
                 <div class="doc-ab__group">
-                    <h3 class="doc-ab__group-title">{group.title}</h3>
+                    <h3 class="doc-ab__group-title"><LinkedText text={group.title} /></h3>
                     <ul class="doc-ab__partlist">
                         {#each group.items as part}
                             <li>
@@ -264,6 +266,12 @@
 <style>
     .doc-ab {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
@@ -279,6 +287,29 @@
         line-height: 1.05;
         margin: 0;
     }
+
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-ab {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-ab :where(h2, h3) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
 
     /* Header */
     .doc-ab__head {
@@ -303,12 +334,6 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
-    .doc-ab__title {
-        font-size: clamp(2.6rem, 8.5vw, 6.5rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-ab__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-ab__lede {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
         color: var(--doc-muted);

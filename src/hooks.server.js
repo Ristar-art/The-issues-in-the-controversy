@@ -1,4 +1,8 @@
+import { json } from '@sveltejs/kit';
 import { adminAuth } from '$lib/firebase/admin';
+import { isAdminToken } from '$lib/server/admin';
+
+const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /** @type {import('@sveltejs/kit').Handle} */
 export async function handle({ event, resolve }) {
@@ -9,12 +13,25 @@ export async function handle({ event, resolve }) {
       const decoded = await adminAuth.verifyIdToken(session);
       event.locals.user = {
         uid: decoded.uid,
-        email: decoded.email
+        email: decoded.email,
+        isAdmin: isAdminToken(decoded)
       };
     } catch {
       // Invalid or expired token — clear the cookie
       event.cookies.delete('session', { path: '/' });
     }
+  }
+
+  // Every write to the CMS API is admin-only. /api/session is how an admin
+  // signs in, so it does its own check.
+  const { pathname } = event.url;
+  if (
+    pathname.startsWith('/api/') &&
+    pathname !== '/api/session' &&
+    !SAFE_METHODS.has(event.request.method) &&
+    !event.locals.user?.isAdmin
+  ) {
+    return json({ error: 'Admin access required' }, { status: event.locals.user ? 403 : 401 });
   }
 
   return resolve(event);

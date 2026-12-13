@@ -14,7 +14,7 @@ export const THRONE_ELEMENTS = [
 		refs: 'Revelation 4:2–3',
 		note: 'A throne was set in heaven, and one sat on it - to look upon like a jasper and a sardine stone.',
 		// Set beside the figure rather than over it, so the label never covers it.
-		anchor: [3.6, 6, 1.9]
+		anchor: [3.8, 6.2, 1.2]
 	},
 	{
 		id: 'rainbow',
@@ -22,7 +22,7 @@ export const THRONE_ELEMENTS = [
 		label: 'The rainbow',
 		refs: 'Revelation 4:3',
 		note: 'And there was a rainbow round about the throne, in sight like unto an emerald.',
-		anchor: [0, 12.6, 0]
+		anchor: [0, 17.6, -1.5]
 	},
 	{
 		id: 'elders',
@@ -30,7 +30,7 @@ export const THRONE_ELEMENTS = [
 		label: 'The four and twenty elders',
 		refs: 'Revelation 4:4',
 		note: 'Four and twenty seats, and upon the seats four and twenty elders sitting, clothed in white raiment, with crowns of gold on their heads.',
-		anchor: [15.5, 2.6, -13]
+		anchor: [14.6, 4, 9.6]
 	},
 	{
 		id: 'voices',
@@ -38,7 +38,7 @@ export const THRONE_ELEMENTS = [
 		label: 'Lightnings and voices',
 		refs: 'Revelation 4:5',
 		note: 'And out of the throne proceeded lightnings and thunderings and voices.',
-		anchor: [-7.5, 11.5, -6]
+		anchor: [-5.5, 9, 1]
 	},
 	{
 		id: 'lamps',
@@ -46,7 +46,7 @@ export const THRONE_ELEMENTS = [
 		label: 'The seven lamps',
 		refs: 'Revelation 4:5',
 		note: 'Seven lamps of fire burning before the throne, which are the seven Spirits of God.',
-		anchor: [0, 2.6, 8.5]
+		anchor: [0, 3.6, 8.6]
 	},
 	{
 		id: 'sea',
@@ -54,7 +54,7 @@ export const THRONE_ELEMENTS = [
 		label: 'The sea of glass',
 		refs: 'Revelation 4:6',
 		note: 'And before the throne there was a sea of glass, like unto crystal.',
-		anchor: [13, 0.4, 11]
+		anchor: [9.5, 0.3, 13]
 	},
 	{
 		id: 'creatures',
@@ -62,7 +62,7 @@ export const THRONE_ELEMENTS = [
 		label: 'The four living creatures',
 		refs: 'Revelation 4:6–8',
 		note: 'Four beasts full of eyes before and behind - the first like a lion, the second like a calf, the third with the face of a man, the fourth like a flying eagle.',
-		anchor: [-11, 5.4, 0]
+		anchor: [-10.4, 5.6, 4.8]
 	},
 	{
 		// The one element here that comes from the next chapter: the room is
@@ -73,14 +73,18 @@ export const THRONE_ELEMENTS = [
 		label: 'The innumerable company',
 		refs: 'Revelation 5:11',
 		note: 'The voice of many angels round about the throne and the beasts and the elders - the number of them ten thousand times ten thousand, and thousands of thousands.',
-		anchor: [-30, 5, -26]
+		anchor: [-27, 9, -27]
 	}
 ];
 
-/** The four faces, set at the quarters of the throne. */
+/**
+ * The four faces, set round about the throne — two to either side, so all
+ * four stand in view from before it. `angle` is measured round the throne
+ * from the front.
+ */
 export const LIVING_CREATURES = [
-	{ id: 'lion', label: 'Like a lion', angle: 0 },
-	{ id: 'calf', label: 'Like a calf', angle: Math.PI / 2 },
-	{ id: 'man', label: 'The face of a man', angle: Math.PI },
-	{ id: 'eagle', label: 'Like a flying eagle', angle: (3 * Math.PI) / 2 }
+	{ id: 'man', label: 'The face of a man', angle: -0.78 },
+	{ id: 'lion', label: 'Like a lion', angle: -1.65 },
+	{ id: 'calf', label: 'Like a calf', angle: 0.78 },
+	{ id: 'eagle', label: 'Like a flying eagle', angle: 1.65 }
 ];

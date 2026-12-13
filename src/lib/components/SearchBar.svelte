@@ -1,7 +1,9 @@
 <!-- search bar -->
 <script>
   import { goto } from '$app/navigation';
-  let { config } = $props();
+  // `compact` drops the label, section background and padding so the bar
+  // can sit inline in a row of buttons (the landing-page hero).
+  let { config, compact = false } = $props();
 
   let searchTerm = $state('');
   let searchResults = $state([]);
@@ -75,9 +77,11 @@
   }
 </script>
 
-<section class="doc-sb">
+<section class="doc-sb" class:doc-sb--compact={compact}>
   <div class="doc-sb__wrap" bind:this={containerRef}>
-    <p class="doc-sb__label">Search the Archive</p>
+    {#if !compact}
+      <p class="doc-sb__label">Search the Archive</p>
+    {/if}
     <div class="doc-sb__field">
       <!-- Search Icon -->
       <svg class="doc-sb__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -219,5 +223,20 @@
     color: var(--doc-ember-soft);
   }
   .doc-sb__dot { margin: 0 0.5rem; color: var(--doc-dim); }
+  /* Compact: no frame of its own, fills the height of the row it sits in,
+     and the results dropdown lines up with the field edges. */
+  .doc-sb--compact { background: none; height: 100%; }
+  .doc-sb--compact .doc-sb__wrap { max-width: none; margin: 0; padding: 0; height: 100%; }
+  .doc-sb--compact .doc-sb__field {
+    height: 100%;
+    background: rgba(11, 11, 13, 0.55);
+    border-color: rgba(242, 194, 96, 0.35);
+  }
+  .doc-sb--compact .doc-sb__field:focus-within { border-color: #f2c260; background: rgba(11, 11, 13, 0.8); }
+  .doc-sb--compact .doc-sb__icon { margin-left: 0.85rem; width: 1.05rem; height: 1.05rem; }
+  .doc-sb--compact .doc-sb__input { padding: 0.8rem 0.75rem; font-size: 0.875rem; }
+  .doc-sb--compact .doc-sb__btn { padding: 0.8rem 1.1rem; }
+  .doc-sb--compact .doc-sb__results { left: 0; right: 0; top: 100%; }
+  .doc-sb--compact .doc-sb__results--above { top: auto; bottom: 100%; }
   .doc-sb__scrim { position: fixed; inset: 0; z-index: 40; cursor: default; background: none; border: none; }
 </style>

@@ -39,6 +39,23 @@ function toVideo(item) {
 }
 
 /**
+ * The playlist, if it can be answered without a network call: the bundled
+ * list when no API key is configured, or the in-memory cache while fresh.
+ * Returns null when getPlaylistVideos() would have to go to YouTube, so a
+ * caller can render straight away in the common case and only stream (and
+ * show a loader) when there is a real wait.
+ *
+ * @returns {{ videos: Array<{title: string, embedUrl: string}>, source: string } | null}
+ */
+export function getPlaylistVideosIfReady() {
+    if (!env.YOUTUBE_API_KEY) return { videos: fallbackVideos, source: 'fallback' };
+    if (cache.videos && Date.now() - cache.at < CACHE_TTL_MS) {
+        return { videos: cache.videos, source: 'cache' };
+    }
+    return null;
+}
+
+/**
  * @param {typeof globalThis.fetch} [fetchImpl] SvelteKit's load fetch, when available.
  * @returns {Promise<{ videos: Array<{title: string, embedUrl: string}>, source: string }>}
  */

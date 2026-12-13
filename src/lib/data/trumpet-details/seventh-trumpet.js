@@ -6,13 +6,13 @@ export default {
 	passage:
 		'And the seventh angel sounded; and there were great voices in heaven, saying, The kingdoms of this world are become the kingdoms of our Lord, and of his Christ; and he shall reign for ever and ever.',
 	summary:
-		'The seventh trumpet is the third woe, and it follows directly behind the sixth. It is the most blessed event in the book and yet a woe, because for a world planning a godless future the coming of Jesus is a disaster. To read it well, the study has to hold together what the mystery of God is, how the little book of Daniel finishes it, and what the end of the two witnesses’ ministry does to the world.',
+		'The seventh trumpet is the third woe, and it follows directly behind the sixth. It is the most blessed event in the book and yet a woe, because for a world planning a godless future the coming of Jesus is a disaster. To read it well, you have to undaerstand what the mystery of God is, how the little book of Daniel finishes it, and what the end of the two witnesses’ ministry does to the world.',
 	sections: [
 		{
 			heading: 'The second woe is past, and the third comes quickly',
 			paragraphs: [
 				'The first woe is the fifth trumpet, and the second is the sixth, where the four angels bound at the Euphrates are loosed and a third of men are killed. The rest, who were not killed, did not repent. Then the narrative stops. Chapters 10 and 11 are laid in, and only when the witnesses have finished does the text say that the second woe is past and the third comes quickly.',
-				'That wording matters. The third woe follows immediately after the second, so there is no room between them for twelve hundred and sixty days or three and a half days. The class takes this as one way of seeing that the little book and the witnesses are an insertion, and that the seventh trumpet sounds straight after the sixth.'
+				'That wording matters. The third woe follows immediately after the second, so there is no room between them for twelve hundred and sixty days or three and a half days. The is one of the ways it can be concluded that the little book and the witnesses are an insertion, and that the seventh trumpet sounds straight after the sixth.'
 			]
 		},
 		{
@@ -54,15 +54,15 @@ export default {
 		{
 			heading: 'The witnesses die, and the world rejoices',
 			paragraphs: [
-				'The two witnesses are the word of God and the spirit of God, the spirit of Moses and the spirit of Elijah working in God’s people in the last moments of time. When the beast from the bottomless pit kills them, the ministry of word and spirit ends. The class identifies this as the close of probation. Their death does not mean nobody speaks of the word, only that it no longer changes anyone’s heart.',
-				'The world rejoices and sends gifts, relieved of tormenting consciences. Then the spirit of life enters them again and great fear falls on those who see. The class reads this as the word and spirit convicting without converting, a recognition without sorrow, like Esau’s. The length of three and a half days is stated plainly as unsettled, though the period it marks is from the end of probation to the plagues.'
+				'The two witnesses are the word of God and the spirit of God, the spirit of Moses and the spirit of Elijah working in God’s people in the last moments of time. When the beast from the bottomless pit kills them, the ministry of word and spirit ends. This is what identified as the close of probation. Their death does not mean nobody speaks of the word, only that it no longer changes anyone’s heart.',
+				'The world rejoices and sends gifts, relieved of tormenting consciences. Then the spirit of life enters them again and great fear falls on those who see. The can be understood as the word and spirit convicting without converting, a recognition without sorrow, like Esau’s. The length of three and a half days is stated plainly as unsettled, though the period it marks is from the end of probation to the plagues.'
 			]
 		},
 		{
 			heading: 'Wrath came, and the ark seen in heaven',
 			paragraphs: [
-				'The elders fall on their faces and give thanks to the Lord God Almighty, the one who is and was and is to come, a title the class holds is exclusively the Father’s, because he has taken his great power. In the New American Standard rendering, the nations were enraged and your wrath came. That places the seventh trumpet at the end of God’s wrath, with the plagues complete.',
-				'The temple is opened and the ark of his testament is seen. The class does not read this as a judgement by the ten commandments, because the ark stands for a covenant. Anything from the old covenant is translated into the new, and the new covenant reality is Christ in you, Jesus living in his people instead of words sitting in a box.'
+				'The elders fall on their faces and give thanks to the Lord God Almighty, the one who is and was and is to come, a title held exclusively by the Father, because he has taken his great power. In the New American Standard rendering, the nations were enraged and your wrath came. That places the seventh trumpet at the end of God’s wrath, with the plagues complete.',
+				'The temple is opened and the ark of his testament is seen. The does not hhave to be read this as a judgement by the ten commandments, because the ark stands for a covenant. Anything from the old covenant is translated into the new, and the new covenant reality is Christ in you, Jesus living in his people instead of words sitting in a box.'
 			]
 		}
 	],

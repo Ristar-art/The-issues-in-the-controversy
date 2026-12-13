@@ -1,6 +1,7 @@
 <script>
     import Seo from '$lib/components/Seo.svelte';
     import OverviewNav from '$lib/components/OverviewNav.svelte';
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import { CHART_ROWS, CHART_CELLS, CHART_COLUMNS, PHASES } from '$lib/data/overview-chart.js';
     import {
         KINGDOM_GOSPEL,
@@ -69,6 +70,21 @@
         io.observe(node);
         return { destroy() { io.disconnect(); } };
     }
+
+    // Extruded side of the "Overview" wordmark, the same construction as
+    // "Heaven" on the landing hero: one real text copy per step, deepest and
+    // darkest first so it paints lowest, in a ramp from dark bronze up to
+    // bright gold. `step` is how many 0.004em steps a copy is pushed
+    // down-right.
+    const DEPTH_FROM = [0x4d, 0x2a, 0x09];
+    const DEPTH_TO = [0xf2, 0xc2, 0x60];
+    const titleDepth = Array.from({ length: 18 }, (_, i) => {
+        const t = i / 17;
+        const hex = DEPTH_FROM.map((from, c) =>
+            Math.round(from + (DEPTH_TO[c] - from) * t).toString(16).padStart(2, '0')
+        ).join('');
+        return { step: 18 - i, color: `#${hex}` };
+    });
 </script>
 
 <Seo
@@ -86,43 +102,70 @@
         <!-- ============================ HEADER ============================ -->
         <section class="doc-ov__head">
             <p class="doc-ov__eyebrow">Reference · The Parallel Chart</p>
-            <h1 class="doc-ov__title">The<br /><span class="doc-ov__em">Overview</span></h1>
-            <p class="doc-ov__lede">
-                Daniel 7 and Revelation do not describe separate prophecies. They explore the same
-                vision four times, each time passing adding detail the one before it left out. Read the chart
-                downward and the parallels line up: what Daniel calls the judgment sitting, Revelation
-                calls the fifth seal, the temple measured, and the crisis over worship.
-            </p>
+            <!-- Title lockup, as on the landing hero: "The" is the tracked
+                 gold line, "Overview" the heavy extruded wordmark. The stacked
+                 copies are paint layers only; the h1's label carries the text. -->
+            <h1 class="doc-ov__title" aria-label="The Overview">
+                <span class="doc-ov__title-the" aria-hidden="true">The</span>
+                <span class="doc-ov__wordmark" aria-hidden="true">
+                    {#each titleDepth as slice (slice.step)}
+                        <span class="doc-ov__wordmark-depth" style="--step:{slice.step}; --c:{slice.color}">Overview</span>
+                    {/each}
+                    <span class="doc-ov__wordmark-gold">Overview</span>
+                    <span class="doc-ov__wordmark-face">Overview</span>
+                </span>
+            </h1>
+            <div class="doc-ov__intro">
+                <p class="doc-ov__lede">
+                    Daniel and Revelation are complex books, and by design. They filter out the
+                    half-hearted and the careless: to them, the books remain sealed.
+                </p>
+                <p class="doc-ov__lede">
+                    They make a fascinating read if you simply want to go through them. But if you want to
+                    understand them, it works in your favour to step back and view them from a bird’s-eye
+                    perspective. You will find a structure that is logical, simple and beautiful.
+                </p>
+                <p class="doc-ov__lede">
+                    It is like working out a puzzle: once you have seen the overview, the smaller pieces
+                    become easier to fit. It is a pity that, most of the time, we lose the forest for the trees.
+                </p>
+            </div>
         </section>
 
-        <!-- ====================== THE GOSPEL OF THE KINGDOM ====================== -->
+        <!-- ================== THE PARALLEL, AND THE KINGDOM ================== -->
         <section class="doc-ov__gospel" use:reveal>
             <div class="doc-ov__gospel-text">
-                <p class="doc-ov__eyebrow">{KINGDOM_GOSPEL.eyebrow}</p>
-                <h2 class="doc-ov__h2">
-                    Not merely the gospel.<br /><span class="doc-ov__em">The gospel of the kingdom.</span>
-                </h2>
-                <p class="doc-ov__lede">{KINGDOM_GOSPEL.lede}</p>
-                <p class="doc-ov__statement">{KINGDOM_GOSPEL.close}</p>
+                <p class="doc-ov__lede">
+                    <LinkedText text="Daniel 7" /> and Revelation do not describe separate prophecies. They explore the same
+                    vision four times, each time adding detail that the one before it left out. Read the chart
+                    downward and the parallels line up: what Daniel calls the judgment sitting, in Revelation
+                    occurs during the fifth seal, when the temple is measured, and during the crisis over worship.
+                </p>
             </div>
-
-            <ol class="doc-ov__witnesses">
-                {#each KINGDOM_GOSPEL.witnesses as witness}
-                    <li>
-                        <p class="doc-ov__ref">{witness.reference}</p>
-                        <p class="doc-ov__body">{witness.body}</p>
-                    </li>
-                {/each}
-            </ol>
+            <div class="doc-ov__gospel-text">
+                <p class="doc-ov__statement">
+                    This understanding of the prophecy relies on the fact that the Kingdom of Christ has already been
+                    established, and has been contending in parallel with the kingdoms of this world for
+                    2,000 years.
+                </p>
+                <div class="doc-ov__actions doc-ov__actions--tight">
+                    <a href="/the-kingdom" class="doc-ov__btn">
+                        The Kingdom of God
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
         </section>
 
         <!-- ============================= CHART ============================= -->
         <section class="doc-ov__chartwrap">
             <!-- The one instruction the chart needs before it can be read. -->
             <div class="doc-ov__readkey">
-                <p class="doc-ov__eyebrow">{HOW_TO_READ.eyebrow}</p>
+                <p class="doc-ov__eyebrow"><LinkedText text={HOW_TO_READ.eyebrow} /></p>
                 <h2 class="doc-ov__h2">Two kingdoms, <span class="doc-ov__em">one judgment.</span></h2>
-                <p class="doc-ov__lede">{HOW_TO_READ.lede}</p>
+                <p class="doc-ov__lede"><LinkedText text={HOW_TO_READ.lede} /></p>
             </div>
 
             <div class="doc-ov__hint">
@@ -215,15 +258,15 @@
             <div class="doc-ov__panel" aria-live="polite">
                 {#if activeCell}
                     <p class="doc-ov__panel-meta">
-                        <span class="doc-ov__panel-row">{activeCell.rowLabel}</span>
+                        <span class="doc-ov__panel-row"><LinkedText text={activeCell.rowLabel} /></span>
                         <span class="doc-ov__dot" aria-hidden="true">·</span>
                         <span class="doc-ov__panel-phase" data-phase={activeCell.phase}>
                             {PHASES.find((phase) => phase.id === activeCell?.phase)?.label}
                         </span>
                     </p>
-                    <h2 class="doc-ov__panel-title">{activeCell.label}</h2>
-                    <p class="doc-ov__panel-refs">{activeCell.refs}</p>
-                    <p class="doc-ov__panel-note">{activeCell.note}</p>
+                    <h2 class="doc-ov__panel-title"><LinkedText text={activeCell.label} /></h2>
+                    <p class="doc-ov__panel-refs"><LinkedText text={activeCell.refs} /></p>
+                    <p class="doc-ov__panel-note"><LinkedText text={activeCell.note} /></p>
                     {#if pinned === activeCell.id}
                         <button type="button" class="doc-ov__unpin" onclick={() => (pinned = null)}>
                             Unpin
@@ -232,10 +275,10 @@
                 {:else if activePhaseInfo}
                     <p class="doc-ov__panel-meta">
                         <span class="doc-ov__panel-phase" data-phase={activePhaseInfo.id}>
-                            {activePhaseInfo.label}
+                            <LinkedText text={activePhaseInfo.label} />
                         </span>
                     </p>
-                    <p class="doc-ov__panel-note doc-ov__panel-note--lead">{activePhaseInfo.blurb}</p>
+                    <p class="doc-ov__panel-note doc-ov__panel-note--lead"><LinkedText text={activePhaseInfo.blurb} /></p>
                 {:else}
                     <p class="doc-ov__panel-note doc-ov__panel-note--lead">
                         Four prophecies, one timeline. Take any block and the chart lights every other
@@ -248,17 +291,18 @@
         <!-- ======================= I · THE TEMPLATE ========================= -->
         <section class="doc-ov__sec" id={TEMPLATE.id} use:reveal>
             <header class="doc-ov__sec-head">
-                <p class="doc-ov__eyebrow">{TEMPLATE.numeral} · {TEMPLATE.eyebrow}</p>
-                <h2 class="doc-ov__h2">The template: <span class="doc-ov__em">{TEMPLATE.title}</span></h2>
+                <p class="doc-ov__eyebrow"><LinkedText text={TEMPLATE.numeral} /> · <LinkedText text={TEMPLATE.eyebrow} /></p>
+                <h2 class="doc-ov__h2">The template: <span class="doc-ov__em"><LinkedText text={TEMPLATE.title} /></span></h2>
+                <p class="doc-ov__lede"><LinkedText text={TEMPLATE.intro} /></p>
             </header>
 
             <ol class="doc-ov__beasts">
                 {#each TEMPLATE.beasts as item, i}
                     <li class="doc-ov__beast" class:is-last={i === TEMPLATE.beasts.length - 1}>
                         <span class="doc-ov__num">{String(i + 1).padStart(2, '0')}</span>
-                        <span class="doc-ov__beast-name">{item.beast}</span>
-                        <span class="doc-ov__beast-empire">{item.empire}</span>
-                        <span class="doc-ov__beast-state">{item.state}</span>
+                        <span class="doc-ov__beast-name"><LinkedText text={item.beast} /></span>
+                        <span class="doc-ov__beast-empire"><LinkedText text={item.empire} /></span>
+                        <span class="doc-ov__beast-state"><LinkedText text={item.state} /></span>
                     </li>
                 {/each}
             </ol>
@@ -266,19 +310,19 @@
             <div class="doc-ov__split">
                 <div class="doc-ov__stack">
                     <p class="doc-ov__body">
-                        <span class="doc-ov__ref">{TEMPLATE.bodyRef}</span>
-                        {TEMPLATE.body}
+                        <span class="doc-ov__ref"><LinkedText text={TEMPLATE.bodyRef} /></span>
+                        <LinkedText text={TEMPLATE.body} />
                     </p>
                     <p class="doc-ov__body">
-                        <span class="doc-ov__ref">{TEMPLATE.courtRef}</span>
-                        {TEMPLATE.court}
+                        <span class="doc-ov__ref"><LinkedText text={TEMPLATE.courtRef} /></span>
+                        <LinkedText text={TEMPLATE.court} />
                     </p>
                     <ol class="doc-ov__verdicts">
                         {#each TEMPLATE.verdicts as verdict, i}
                             <li>
                                 <span class="doc-ov__num">Verdict {String(i + 1).padStart(2, '0')}</span>
-                                <p class="doc-ov__ref">{verdict.reference}</p>
-                                <p class="doc-ov__body doc-ov__body--ink">{verdict.body}</p>
+                                <p class="doc-ov__ref"><LinkedText text={verdict.reference} /></p>
+                                <p class="doc-ov__body doc-ov__body--ink"><LinkedText text={verdict.body} /></p>
                             </li>
                         {/each}
                     </ol>
@@ -288,10 +332,10 @@
                     <!-- The blank is the whole reason the chart exists: what
                          Daniel skips, Revelation fills. -->
                     <div class="doc-ov__blank">
-                        <p class="doc-ov__blank-title">{TEMPLATE.blank.title}</p>
-                        <p class="doc-ov__body">{TEMPLATE.blank.body}</p>
+                        <p class="doc-ov__blank-title"><LinkedText text={TEMPLATE.blank.title} /></p>
+                        <p class="doc-ov__body"><LinkedText text={TEMPLATE.blank.body} /></p>
                     </div>
-                    <p class="doc-ov__statement">{TEMPLATE.five}</p>
+                    <p class="doc-ov__statement"><LinkedText text={TEMPLATE.five} /></p>
                 </div>
             </div>
         </section>
@@ -299,9 +343,9 @@
         <!-- ==================== II · CHRIST'S KINGDOM ======================= -->
         <section class="doc-ov__sec doc-ov__sec--alt" id={CHRISTS_KINGDOM.id} use:reveal>
             <header class="doc-ov__sec-head">
-                <p class="doc-ov__eyebrow">{CHRISTS_KINGDOM.numeral} · {CHRISTS_KINGDOM.eyebrow}</p>
-                <h2 class="doc-ov__h2">Christ’s kingdom,<br /><span class="doc-ov__em">{CHRISTS_KINGDOM.title}</span></h2>
-                <p class="doc-ov__lede">{CHRISTS_KINGDOM.lede}</p>
+                <p class="doc-ov__eyebrow"><LinkedText text={CHRISTS_KINGDOM.numeral} /> · <LinkedText text={CHRISTS_KINGDOM.eyebrow} /></p>
+                <h2 class="doc-ov__h2">Christ’s kingdom,<br /><span class="doc-ov__em"><LinkedText text={CHRISTS_KINGDOM.title} /></span></h2>
+                <p class="doc-ov__lede"><LinkedText text={CHRISTS_KINGDOM.lede} /></p>
             </header>
 
             <div class="doc-ov__phaseblock" data-phase="persecution">
@@ -309,38 +353,38 @@
                 <ol class="doc-ov__horses">
                     {#each CHRISTS_KINGDOM.horses as horse}
                         <li>
-                            <span class="doc-ov__num">{horse.seal}</span>
-                            <h3 class="doc-ov__horse-name">{horse.horse}</h3>
-                            <p class="doc-ov__body">{horse.body}</p>
+                            <span class="doc-ov__num"><LinkedText text={horse.seal} /></span>
+                            <h3 class="doc-ov__horse-name"><LinkedText text={horse.horse} /></h3>
+                            <p class="doc-ov__body"><LinkedText text={horse.body} /></p>
                         </li>
                     {/each}
                 </ol>
-                <p class="doc-ov__body doc-ov__body--note">{CHRISTS_KINGDOM.horsesNote}</p>
+                <p class="doc-ov__body doc-ov__body--note"><LinkedText text={CHRISTS_KINGDOM.horsesNote} /></p>
             </div>
 
             <div class="doc-ov__phaseblock" data-phase="judgment">
-                <p class="doc-ov__phaselabel">{CHRISTS_KINGDOM.seal5.label}</p>
-                <h3 class="doc-ov__h3">{CHRISTS_KINGDOM.seal5.title}</h3>
+                <p class="doc-ov__phaselabel"><LinkedText text={CHRISTS_KINGDOM.seal5.label} /></p>
+                <h3 class="doc-ov__h3"><LinkedText text={CHRISTS_KINGDOM.seal5.title} /></h3>
                 <div class="doc-ov__split">
                     <div class="doc-ov__stack">
-                        <p class="doc-ov__body">{CHRISTS_KINGDOM.seal5.body}</p>
-                        <p class="doc-ov__body">{CHRISTS_KINGDOM.seal5.robes}</p>
+                        <p class="doc-ov__body"><LinkedText text={CHRISTS_KINGDOM.seal5.body} /></p>
+                        <p class="doc-ov__body"><LinkedText text={CHRISTS_KINGDOM.seal5.robes} /></p>
                     </div>
                     <div class="doc-ov__stack">
-                        <p class="doc-ov__body">{CHRISTS_KINGDOM.seal5.rest}</p>
-                        <p class="doc-ov__marker">{CHRISTS_KINGDOM.seal5.marker}</p>
+                        <p class="doc-ov__body"><LinkedText text={CHRISTS_KINGDOM.seal5.rest} /></p>
+                        <p class="doc-ov__marker"><LinkedText text={CHRISTS_KINGDOM.seal5.marker} /></p>
                     </div>
                 </div>
 
                 <div class="doc-ov__sealed">
-                    <h3 class="doc-ov__h3">{CHRISTS_KINGDOM.sealed.title}</h3>
-                    <p class="doc-ov__body">{CHRISTS_KINGDOM.sealed.why}</p>
+                    <h3 class="doc-ov__h3"><LinkedText text={CHRISTS_KINGDOM.sealed.title} /></h3>
+                    <p class="doc-ov__body"><LinkedText text={CHRISTS_KINGDOM.sealed.why} /></p>
                     <ol class="doc-ov__points">
                         {#each CHRISTS_KINGDOM.sealed.points as point, i}
                             <li>
                                 <span class="doc-ov__num">{String(i + 1).padStart(2, '0')}</span>
-                                <h4 class="doc-ov__point-title">{point.title}</h4>
-                                <p class="doc-ov__body">{point.body}</p>
+                                <h4 class="doc-ov__point-title"><LinkedText text={point.title} /></h4>
+                                <p class="doc-ov__body"><LinkedText text={point.body} /></p>
                             </li>
                         {/each}
                     </ol>
@@ -348,38 +392,38 @@
             </div>
 
             <div class="doc-ov__phaseblock" data-phase="cosmic">
-                <p class="doc-ov__phaselabel">{CHRISTS_KINGDOM.future.label}</p>
-                <h3 class="doc-ov__h3">{CHRISTS_KINGDOM.future.title}</h3>
+                <p class="doc-ov__phaselabel"><LinkedText text={CHRISTS_KINGDOM.future.label} /></p>
+                <h3 class="doc-ov__h3"><LinkedText text={CHRISTS_KINGDOM.future.title} /></h3>
                 <dl class="doc-ov__seals">
                     {#each CHRISTS_KINGDOM.future.items as item}
                         <div>
-                            <dt>{item.name}</dt>
-                            <dd>{item.body}</dd>
+                            <dt><LinkedText text={item.name} /></dt>
+                            <dd><LinkedText text={item.body} /></dd>
                         </div>
                     {/each}
                 </dl>
                 <blockquote class="doc-ov__quote">
-                    <p>“{CHRISTS_KINGDOM.future.trumpet.quote}”</p>
-                    <cite>{CHRISTS_KINGDOM.future.trumpet.reference}</cite>
+                    <p>“<LinkedText text={CHRISTS_KINGDOM.future.trumpet.quote} />”</p>
+                    <cite><LinkedText text={CHRISTS_KINGDOM.future.trumpet.reference} /></cite>
                 </blockquote>
-                <p class="doc-ov__body">{CHRISTS_KINGDOM.future.trumpet.body}</p>
+                <p class="doc-ov__body"><LinkedText text={CHRISTS_KINGDOM.future.trumpet.body} /></p>
             </div>
         </section>
 
         <!-- ===================== III · THE BEAST'S KINGDOM ================== -->
         <section class="doc-ov__sec" id={BEASTS_KINGDOM.id} use:reveal>
             <header class="doc-ov__sec-head">
-                <p class="doc-ov__eyebrow">{BEASTS_KINGDOM.numeral} · {BEASTS_KINGDOM.eyebrow}</p>
-                <h2 class="doc-ov__h2">The beast’s kingdom,<br /><span class="doc-ov__em">{BEASTS_KINGDOM.title}</span></h2>
-                <p class="doc-ov__lede">{BEASTS_KINGDOM.lede}</p>
+                <p class="doc-ov__eyebrow"><LinkedText text={BEASTS_KINGDOM.numeral} /> · <LinkedText text={BEASTS_KINGDOM.eyebrow} /></p>
+                <h2 class="doc-ov__h2">The beast’s kingdom,<br /><span class="doc-ov__em"><LinkedText text={BEASTS_KINGDOM.title} /></span></h2>
+                <p class="doc-ov__lede"><LinkedText text={BEASTS_KINGDOM.lede} /></p>
             </header>
 
             <ol class="doc-ov__movements">
                 {#each BEASTS_KINGDOM.movements as movement}
                     <li class="doc-ov__movement" data-phase={movement.phase}>
-                        <span class="doc-ov__movement-label">{movement.label}</span>
-                        <p class="doc-ov__ref">{movement.refs}</p>
-                        <p class="doc-ov__body">{movement.body}</p>
+                        <span class="doc-ov__movement-label"><LinkedText text={movement.label} /></span>
+                        <p class="doc-ov__ref"><LinkedText text={movement.refs} /></p>
+                        <p class="doc-ov__body"><LinkedText text={movement.body} /></p>
                     </li>
                 {/each}
             </ol>
@@ -396,9 +440,9 @@
                 <thead>
                     <tr>
                         <th scope="col">Moment</th>
-                        <th scope="col">Daniel 7</th>
-                        <th scope="col">Christ’s kingdom · Rev 5–11</th>
-                        <th scope="col">Beast’s kingdom · Rev 12–19</th>
+                        <th scope="col"><LinkedText text="Daniel 7" /></th>
+                        <th scope="col">Christ’s kingdom · <LinkedText text="Rev 5" />–11</th>
+                        <th scope="col">Beast’s kingdom · <LinkedText text="Rev 12" />–19</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -406,11 +450,11 @@
                         <tr data-phase={row.phase}>
                             <th scope="row">
                                 <span class="doc-ov__swatch" data-phase={row.phase} aria-hidden="true"></span>
-                                {row.label}
+                                <LinkedText text={row.label} />
                             </th>
-                            <td data-label="Daniel 7" class:is-blank={row.danielBlank}>{row.daniel}</td>
-                            <td data-label="Christ’s kingdom · Rev 5–11">{row.christ}</td>
-                            <td data-label="Beast’s kingdom · Rev 12–19">{row.beast}</td>
+                            <td data-label="Daniel 7" class:is-blank={row.danielBlank}><LinkedText text={row.daniel} /></td>
+                            <td data-label="Christ’s kingdom · Rev 5–11"><LinkedText text={row.christ} /></td>
+                            <td data-label="Beast’s kingdom · Rev 12–19"><LinkedText text={row.beast} /></td>
                         </tr>
                     {/each}
                 </tbody>
@@ -418,7 +462,7 @@
 
             <div class="doc-ov__acrossnotes">
                 {#each ACROSS_NOTES as note}
-                    <p class="doc-ov__body">{note}</p>
+                    <p class="doc-ov__body"><LinkedText text={note} /></p>
                 {/each}
             </div>
         </section>
@@ -435,8 +479,8 @@
                     <li>
                         <span class="doc-ov__num">{String(i + 1).padStart(2, '0')}</span>
                         <div>
-                            <h3 class="doc-ov__note-title">{note.title}</h3>
-                            <p class="doc-ov__body">{note.body}</p>
+                            <h3 class="doc-ov__note-title"><LinkedText text={note.title} /></h3>
+                            <p class="doc-ov__body"><LinkedText text={note.body} /></p>
                         </div>
                     </li>
                 {/each}
@@ -476,6 +520,14 @@
         --ph-cosmic: #86b6e2;
         --ph-kingdom: #e5c445;
         --cell-ink: #14140f;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte and
+           .doc-fd on the Foundations page): purple grounds in the dark theme,
+           gold in the light theme below. The page and its switcher read the
+           --doc-* variables throughout, so repointing them here retints all
+           of it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
 
         min-height: 100vh;
         background: var(--doc-bg);
@@ -483,6 +535,20 @@
         padding-top: var(--nav-h);
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
+    }
+    /* Light theme: the landing gold, with near-black text so body copy
+       keeps its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-ov {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
     }
     .doc-ov :where(h1, h2, h3, h4) {
         font-family: 'Newsreader', Georgia, serif;
@@ -492,6 +558,16 @@
         line-height: 1.02;
         margin: 0;
     }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-ov :where(h2, h3, h4) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+    /* Antonio has no italic or light cut: emphasis inside a heading is
+       carried by colour alone. */
+    .doc-ov :where(h2, h3, h4) .doc-ov__em { font-style: normal; font-weight: inherit; }
 
     /* The written study fades up as it arrives; the chart does not move. */
     main > section { transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -524,10 +600,111 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
+    /* ---------- Title lockup ----------
+       Mirrors .eg-title / .eg-endgame / .eg-heaven on the landing hero
+       (src/routes/+page.svelte) - keep the two in step. --eg is the size of
+       the big word. */
     .doc-ov__title {
-        font-size: clamp(3rem, 10vw, 7rem);
-        line-height: 0.95;
+        --eg: clamp(3rem, 17vw, 10rem);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(var(--eg) * 0.09);
+        font-size: var(--eg);
+        letter-spacing: 0 !important;
+        line-height: 1 !important;
         margin-bottom: 1.75rem !important;
+    }
+    /* "The": tracked Cinzel caps, slanted, gold sinking through silver to
+       gunmetal, with a thin bright rim. */
+    .doc-ov__title-the {
+        font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+        font-weight: 700;
+        font-size: calc(var(--eg) * 0.24);
+        letter-spacing: 0.55em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding-left: 0.2em;
+        transform: skewX(-11deg) scaleY(0.86);
+        transform-origin: left bottom;
+        background: linear-gradient(180deg,
+            #ffd98a 0%, #ffb640 16%, #ee9f38 32%,
+            #d9c3a4 44%, #c4c6cf 54%, #8e9099 66%,
+            #4b4d55 80%, #1d1e23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 0.022em rgba(232, 235, 245, 0.7);
+        filter:
+            drop-shadow(0 1px 0 rgba(10, 10, 14, 0.9))
+            drop-shadow(0 0 10px rgba(249, 184, 69, 0.25));
+    }
+    /* This title sits on the page ground, not on a photo. On the gold light
+       theme the gold-and-silver face would vanish, so the same metal is
+       struck darker there: bronze down to black, with no pale edge. */
+    :global(:root[data-doc-theme='light']) .doc-ov__title-the {
+        background: linear-gradient(180deg,
+            #8a5410 0%, #6f3f0c 24%, #55402c 44%,
+            #3c3d45 62%, #1d1e23 82%, #0b0b0e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-stroke: 0.014em rgba(30, 20, 6, 0.55);
+        filter: none;
+    }
+    /* "Overview": the Avengers face, extruded gold side, gold rim, violet
+       face. In this font every CAPITAL carries the ring-and-arrow emblem and
+       the lowercase glyphs are plain small caps, so the word stays in its
+       source case - only the O gets the ring. Do not uppercase it. */
+    .doc-ov__wordmark {
+        display: inline-grid;
+        font-family: 'Avengers', 'Anton', 'Impact', 'Haettenschweiler', sans-serif;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0.015em;
+        line-height: 1.05;
+        white-space: nowrap;
+        transform: skewX(-11deg);
+        transform-origin: left bottom;
+        filter:
+            drop-shadow(0 0.04em 0.05em rgba(0, 0, 0, 0.55))
+            drop-shadow(0 0 0.22em rgba(110, 70, 255, 0.45));
+    }
+    /* All layers share one grid cell and stack in DOM order (depth, gold,
+       face). The padding gives the clipped backgrounds room to cover ink
+       the glyphs draw outside the line box; the negative margin takes the
+       layout space back. */
+    .doc-ov__wordmark > span {
+        grid-area: 1 / 1;
+        position: relative;
+        padding: 0.25em 0.32em 0.36em 0.2em;
+        margin: -0.25em -0.2em -0.2em -0.12em;
+    }
+    /* Plain text paints, not filters or text-shadow - see the note on
+       .eg-heaven__depth for why. */
+    .doc-ov__wordmark-depth {
+        color: var(--c);
+        -webkit-text-stroke: 0.05em var(--c);
+        translate: calc(var(--step) * 0.004em) calc(var(--step) * 0.004em);
+    }
+    .doc-ov__wordmark-gold {
+        -webkit-text-stroke: 0.05em transparent;
+        background: linear-gradient(180deg,
+            #fff3ff 0%, #ffecdf 12%, #e57523 30%, #b15311 46%, #7c4314 56%, #db812d 72%, #ffebd2 86%, #d45a23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    .doc-ov__wordmark-face {
+        background:
+            linear-gradient(168deg, rgba(254, 243, 255, 0.6) 0%, rgba(171, 181, 252, 0.25) 36%, transparent 50%),
+            linear-gradient(180deg,
+                #7084fc 0%, #5e68f1 28%, #4453e2 50%, #5c2ba0 66%, #380f85 82%, #48103d 93%, #d8191e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
     }
     .doc-ov__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-ov__lede {
@@ -541,7 +718,7 @@
     /* --------------------------- Study type --------------------------- */
     .doc-ov__h2 {
         font-size: clamp(1.8rem, 4vw, 2.9rem);
-        line-height: 1.08 !important;
+        line-height: 1.16 !important;
         margin-bottom: 1.25rem !important;
     }
     .doc-ov__h3 {
@@ -627,6 +804,11 @@
         .doc-ov__gospel { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
     }
     .doc-ov__gospel-text { max-width: 36rem; }
+    .doc-ov__intro { max-width: 46rem; display: grid; gap: 1rem; }
+    /* The answer is set as a statement, so the line that follows it sits
+       closer than a lede opening a section would. */
+    .doc-ov__lede--tight { margin-top: 1.25rem; font-size: 1rem; }
+    .doc-ov__actions--tight { margin-top: 1.75rem; }
     .doc-ov__witnesses {
         list-style: none;
         margin: 0;

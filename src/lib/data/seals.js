@@ -4,7 +4,7 @@
 // first six have their study at /seals/[id], but the seventh is the container
 // the seven trumpets come out of, so it is introduced on a page of its own.
 export const SEALS_TITLE = 'The Seven Seals';
-export const SEALS_SUBTITLE = 'The state of the Church, the kingdom of Christ.';
+export const SEALS_SUBTITLE = 'The state of the Church, the kingdom of Christ, since its inception till its perfection.';
 
 /** The seventh seal's own page — the introduction to the seven trumpets. */
 export const SEVENTH_SEAL_HREF = '/seventh-seal';
@@ -67,7 +67,7 @@ export const SEALS = [
 		title: 'The Apocalyptic Events',
 		reference: 'Revelation 6:12–17',
 		body: 'The Spirit of God and His protection are withdrawn from earth.',
-		img: '/Appocalips.jpg',
+		img: '/Mountains and islands moved.jpg',
 		alt: 'An image of apocalyptic events'
 	},
 	{

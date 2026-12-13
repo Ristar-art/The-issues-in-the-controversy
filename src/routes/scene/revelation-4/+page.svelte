@@ -1,4 +1,6 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import ThroneScene from '$lib/components/ThroneScene.svelte';
     import { THRONE_ELEMENTS } from '$lib/data/revelation-4.js';
@@ -18,10 +20,10 @@
     <main>
         <!-- ============================ HEADER ============================ -->
         <section class="doc-sc__head">
-            <p class="doc-sc__eyebrow">Scene · Revelation 4</p>
-            <h1 class="doc-sc__title">The Throne<br /><span class="doc-sc__em">Room</span></h1>
+            <p class="doc-sc__eyebrow">Scene · <LinkedText text="Revelation 4" /></p>
+            <TitleLockup lead="The Throne" word="Room" />
             <p class="doc-sc__lede">
-                Revelation 4 is the one chapter that stops to describe where everything else happens.
+                <LinkedText text="Revelation 4" /> is the one chapter that stops to describe where everything else happens.
                 Before a seal is opened, John is shown the room: a throne, a rainbow round about it, a
                 sea like crystal, seven lamps burning, four living creatures and four and twenty
                 elders enthroned. Every piece below is built from that chapter and labelled with the
@@ -37,12 +39,12 @@
             <div class="doc-sc__panel" aria-live="polite">
                 {#if active}
                     <p class="doc-sc__meta">
-                        <span class="doc-sc__meta-num">{active.num}</span>
+                        <span class="doc-sc__meta-num"><LinkedText text={active.num} /></span>
                         <span class="doc-sc__dot" aria-hidden="true">·</span>
-                        <span class="doc-sc__meta-ref">{active.refs}</span>
+                        <span class="doc-sc__meta-ref"><LinkedText text={active.refs} /></span>
                     </p>
-                    <h2 class="doc-sc__panel-title">{active.label}</h2>
-                    <p class="doc-sc__note">{active.note}</p>
+                    <h2 class="doc-sc__panel-title"><LinkedText text={active.label} /></h2>
+                    <p class="doc-sc__note"><LinkedText text={active.note} /></p>
                 {:else}
                     <p class="doc-sc__note doc-sc__note--lead">
                         Take hold of the scene and turn it. Seven things in the room are marked -
@@ -66,12 +68,12 @@
                         role="presentation"
                     >
                         <dt>
-                            <span class="doc-sc__row-num">{element.num}</span>
-                            {element.label}
+                            <span class="doc-sc__row-num"><LinkedText text={element.num} /></span>
+                            <LinkedText text={element.label} />
                         </dt>
                         <dd>
-                            <p class="doc-sc__row-note">{element.note}</p>
-                            <p class="doc-sc__row-ref">{element.refs}</p>
+                            <p class="doc-sc__row-note"><LinkedText text={element.note} /></p>
+                            <p class="doc-sc__row-ref"><LinkedText text={element.refs} /></p>
                         </dd>
                     </div>
                 {/each}
@@ -105,6 +107,12 @@
 <style>
     .doc-sc {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
@@ -120,6 +128,29 @@
         line-height: 1.02;
         margin: 0;
     }
+
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-sc {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-sc :where(h2) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
 
     /* Header */
     .doc-sc__head {
@@ -144,12 +175,6 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
-    .doc-sc__title {
-        font-size: clamp(2.8rem, 9vw, 6.5rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-sc__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-sc__lede {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
         color: var(--doc-muted);

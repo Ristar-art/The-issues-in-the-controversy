@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* Local display fonts (served from static/fonts) */
+@font-face {
+  font-family: "Avengers";
+  src: url("/fonts/Avengers.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aviano";
+  src: url("/fonts/Aviano-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Legacy admin palette */
   --color-ink: #1a1a1a;

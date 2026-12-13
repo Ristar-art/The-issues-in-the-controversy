@@ -1,4 +1,5 @@
 <script>
+    import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import { onMount } from 'svelte';
 
@@ -43,7 +44,7 @@
         <!-- ============================ HEADER ============================ -->
         <section class="doc-tp__head">
             <p class="doc-tp__eyebrow">Study Areas · Index</p>
-            <h1 class="doc-tp__title">Topics<br /><span class="doc-tp__em">&amp; Studies</span></h1>
+            <TitleLockup lead="Topics &" word="Studies" />
             <p class="doc-tp__lede">
                 A comprehensive collection of studies covering biblical prophecy, the character of God,
                 and the issues at the heart of the great controversy.
@@ -120,6 +121,12 @@
 <style>
     .doc-tp {
         --nav-h: 5.2rem;
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
+           grounds in the dark theme, gold in the light theme below. The page reads
+           the --doc-* variables throughout, so repointing them here retints it. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
@@ -135,6 +142,29 @@
         line-height: 1.02;
         margin: 0;
     }
+
+    /* Light theme: the landing gold, with near-black text so body copy keeps
+     its contrast. */
+    :global(:root[data-doc-theme='light']) .doc-tp {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
+    }
+    /* Headings in the landing page's condensed caps (Antonio). */
+    .doc-tp :where(h2) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+
 
     /* Header */
     .doc-tp__head {
@@ -159,12 +189,6 @@
         background: var(--doc-ember);
         opacity: 0.7;
     }
-    .doc-tp__title {
-        font-size: clamp(3rem, 10vw, 7rem);
-        line-height: 0.95;
-        margin-bottom: 1.75rem !important;
-    }
-    .doc-tp__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-tp__lede {
         font-family: 'Public Sans', sans-serif;
         font-size: clamp(1rem, 1.6vw, 1.2rem);

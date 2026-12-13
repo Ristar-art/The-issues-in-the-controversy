@@ -1,4 +1,5 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
         FOUNDATIONS_SUBTITLE,
@@ -43,6 +44,21 @@
     const pad = (i) => String(i).padStart(2, '0');
 
     const HERO_ALT = 'Two winged warriors meet in the sky - one in white and gold with sword and shield, one in black armour with raised blade - while smaller angels fight around them';
+
+    // Extruded side of the "Foundations" wordmark, the same construction as
+    // "Heaven" on the landing hero: one real text copy per step, deepest and
+    // darkest first so it paints lowest, in a ramp from dark bronze up to
+    // bright gold. `step` is how many 0.004em steps a copy is pushed
+    // down-right.
+    const DEPTH_FROM = [0x4d, 0x2a, 0x09];
+    const DEPTH_TO = [0xf2, 0xc2, 0x60];
+    const titleDepth = Array.from({ length: 18 }, (_, i) => {
+        const t = i / 17;
+        const hex = DEPTH_FROM.map((from, c) =>
+            Math.round(from + (DEPTH_TO[c] - from) * t).toString(16).padStart(2, '0')
+        ).join('');
+        return { step: 18 - i, color: `#${hex}` };
+    });
 </script>
 
 <!-- Every citation opens its verse on Bible Hub, in a new tab so the reader
@@ -52,7 +68,7 @@
     {#if href}
         <a class="doc-fd__verse-link" {href} target="_blank" rel="noopener noreferrer">{reference}</a>
     {:else}
-        {reference}
+        <LinkedText text={reference} />
     {/if}
 {/snippet}
 
@@ -73,11 +89,24 @@
 
             <div class="doc-fd__hero-text">
                 <p class="doc-fd__eyebrow">Before you read Revelation</p>
-                <h1 class="doc-fd__title">The <span class="doc-fd__em">Foundations</span></h1>
-                <p class="doc-fd__lede">{FOUNDATIONS_SUBTITLE}</p>
+                <!-- Title lockup, as on the landing hero: "The" is the tracked
+                     gold line, "Foundations" the heavy extruded wordmark. The
+                     stacked copies are paint layers only; the h1's label
+                     carries the text. -->
+                <h1 class="doc-fd__title" aria-label="The Foundations">
+                    <span class="doc-fd__title-the" aria-hidden="true">The</span>
+                    <span class="doc-fd__wordmark" aria-hidden="true">
+                        {#each titleDepth as slice (slice.step)}
+                            <span class="doc-fd__wordmark-depth" style="--step:{slice.step}; --c:{slice.color}">Foundations</span>
+                        {/each}
+                        <span class="doc-fd__wordmark-gold">Foundations</span>
+                        <span class="doc-fd__wordmark-face">Foundations</span>
+                    </span>
+                </h1>
+                <p class="doc-fd__lede"><LinkedText text={FOUNDATIONS_SUBTITLE} /></p>
                 <p class="doc-fd__credit">
-                    An artist’s impression. The painters give this war swords - the study below
-                    argues it is fought with words.
+                    An artist’s impression. The artist's makes this a war of swords, physical - Our study
+                    argues it is fought with words, it is idiological.
                 </p>
             </div>
 
@@ -91,36 +120,36 @@
         <!-- =========================== THE WHOLE ============================ -->
         <section class="doc-fd__whole" use:reveal>
             <div>
-                <p class="doc-fd__eyebrow">Why the usual readings fail</p>
-                <p class="doc-fd__body">{FRAGMENTS.body}</p>
+                <p class="doc-fd__eyebrow">Why the usual interpretaions fail</p>
+                <p class="doc-fd__body"><LinkedText text={FRAGMENTS.body} /></p>
                 <ul class="doc-fd__chips" aria-label="Fragments mistaken for the whole">
                     {#each FRAGMENTS.examples as fragment}
-                        <li>{fragment}</li>
+                        <li><LinkedText text={fragment} /></li>
                     {/each}
                 </ul>
             </div>
             <div class="doc-fd__thesis">
-                <p class="doc-fd__thesis-line">{FRAGMENTS.thesis}</p>
-                <p class="doc-fd__thesis-note">{FRAGMENTS.thesisNote}</p>
+                <p class="doc-fd__thesis-line"><LinkedText text={FRAGMENTS.thesis} /></p>
+                <p class="doc-fd__thesis-note"><LinkedText text={FRAGMENTS.thesisNote} /></p>
             </div>
         </section>
 
         <!-- ====================== THE CONFLICT IS NOT OVER ===================== -->
         <section class="doc-fd__frame" use:reveal>
             <div class="doc-fd__frame-text">
-                <p class="doc-fd__eyebrow">The conflict is not over</p>
-                <h2 class="doc-fd__h2">A war that extends <span class="doc-fd__em">beyond Earth.</span></h2>
-                <p class="doc-fd__body">{UNFINISHED.body}</p>
+                <p class="doc-fd__eyebrow">The conflict is still ongoing</p>
+                <h2 class="doc-fd__h2">A war that spilled over <span class="doc-fd__em">to Earth.</span></h2>
+                <p class="doc-fd__body"><LinkedText text={UNFINISHED.body} /></p>
                 <ul class="doc-fd__evidence">
                     {#each UNFINISHED.evidence as line}
-                        <li>{line}</li>
+                        <li><LinkedText text={line} /></li>
                     {/each}
                 </ul>
-                <p class="doc-fd__body">{UNFINISHED.close}</p>
+                <p class="doc-fd__body"><LinkedText text={UNFINISHED.close} /></p>
             </div>
 
             <nav class="doc-fd__questions" aria-label="The six questions">
-                <p class="doc-fd__label">Six questions frame the background</p>
+                <p class="doc-fd__label">These Six questions frame the background to the conflict</p>
                 <ol>
                     {#each QUESTIONS as item, i}
                         <li>
@@ -140,38 +169,38 @@
         <!-- ========================= 01 · THE BASIS ========================= -->
         <section class="doc-fd__sec" id="basis" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q01 · {QUESTIONS[0].q}</p>
+                <p class="doc-fd__q">Q01 · <LinkedText text={QUESTIONS[0].q} /></p>
                 <h2 class="doc-fd__h2">God does not rule <span class="doc-fd__em">by force.</span></h2>
             </header>
 
             <div class="doc-fd__contrast">
                 <article class="doc-fd__side doc-fd__side--false">
-                    <p class="doc-fd__label">{BASIS.assumption.label}</p>
-                    <h3 class="doc-fd__side-title">{BASIS.assumption.title}</h3>
-                    <p class="doc-fd__body">{BASIS.assumption.body}</p>
+                    <p class="doc-fd__label"><LinkedText text={BASIS.assumption.label} /></p>
+                    <h3 class="doc-fd__side-title"><LinkedText text={BASIS.assumption.title} /></h3>
+                    <p class="doc-fd__body"><LinkedText text={BASIS.assumption.body} /></p>
                 </article>
                 <article class="doc-fd__side doc-fd__side--true">
-                    <p class="doc-fd__label">{BASIS.foundation.label}</p>
-                    <h3 class="doc-fd__side-title">{BASIS.foundation.title}</h3>
-                    <p class="doc-fd__body">{BASIS.foundation.body}</p>
+                    <p class="doc-fd__label"><LinkedText text={BASIS.foundation.label} /></p>
+                    <h3 class="doc-fd__side-title"><LinkedText text={BASIS.foundation.title} /></h3>
+                    <p class="doc-fd__body"><LinkedText text={BASIS.foundation.body} /></p>
                 </article>
             </div>
 
-            <p class="doc-fd__statement">{BASIS.close}</p>
+            <p class="doc-fd__statement"><LinkedText text={BASIS.close} /></p>
             <span class="doc-fd__ghost" aria-hidden="true">01</span>
         </section>
 
         <!-- ========================= 02 · THE METHOD ======================== -->
         <section class="doc-fd__sec doc-fd__sec--alt" id="method" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q02 · {QUESTIONS[1].q}</p>
+                <p class="doc-fd__q">Q02 · <LinkedText text={QUESTIONS[1].q} /></p>
                 <h2 class="doc-fd__h2">Satan’s weapon is <span class="doc-fd__em">propaganda.</span></h2>
             </header>
 
             <div class="doc-fd__split">
                 <div>
-                    <p class="doc-fd__body">{METHOD.body}</p>
-                    <p class="doc-fd__statement doc-fd__statement--tight">{METHOD.close}</p>
+                    <p class="doc-fd__body"><LinkedText text={METHOD.body} /></p>
+                    <p class="doc-fd__statement doc-fd__statement--tight"><LinkedText text={METHOD.close} /></p>
                 </div>
 
                 <div class="doc-fd__eden">
@@ -179,14 +208,14 @@
                     {#each METHOD.eden as step}
                         <div class="doc-fd__eden-step">
                             <blockquote class="doc-fd__pull">
-                                <p>“{step.line}”</p>
+                                <p>“<LinkedText text={step.line} />”</p>
                                 {#if step.reference}<cite>{@render verseLink(step.reference)}</cite>{/if}
                             </blockquote>
                             <p class="doc-fd__effect">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
                                 </svg>
-                                <span>{step.effect}</span>
+                                <span><LinkedText text={step.effect} /></span>
                             </p>
                         </div>
                     {/each}
@@ -198,10 +227,10 @@
         <!-- ======================== 03 · THE CHARGES ======================== -->
         <section class="doc-fd__sec" id="charges" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q03 · {QUESTIONS[2].q}</p>
+                <p class="doc-fd__q">Q03 · <LinkedText text={QUESTIONS[2].q} /></p>
                 <h2 class="doc-fd__h2">Three charges <span class="doc-fd__em">against God.</span></h2>
                 <p class="doc-fd__lede doc-fd__lede--page">
-                    Satan, once a privileged angel with access to the throne, attacked God on three
+                    Satan, once a privileged angel with access to the throne (known to be close to God), attacked God on three
                     fronts.
                 </p>
             </header>
@@ -210,18 +239,18 @@
                 {#each CHARGES as charge, i}
                     <li class="doc-fd__charge">
                         <span class="doc-fd__num">{pad(i + 1)}</span>
-                        <h3 class="doc-fd__charge-title">{charge.name}</h3>
+                        <h3 class="doc-fd__charge-title"><LinkedText text={charge.name} /></h3>
                         <p class="doc-fd__ref">{@render verseLink(charge.refs)}</p>
                         {#if charge.quote}
-                            <blockquote class="doc-fd__inline-quote">“{charge.quote}”</blockquote>
+                            <blockquote class="doc-fd__inline-quote">“<LinkedText text={charge.quote} />”</blockquote>
                         {/if}
-                        <p class="doc-fd__body">{charge.body}</p>
+                        <p class="doc-fd__body"><LinkedText text={charge.body} /></p>
                     </li>
                 {/each}
             </ol>
 
             <p class="doc-fd__statement">
-                Character, government, justice: those are the issues still on the table.
+                Character, government, justice: those are the issues that were questioned and needed answers to.
             </p>
             <span class="doc-fd__ghost" aria-hidden="true">03</span>
         </section>
@@ -229,29 +258,29 @@
         <!-- ======================= 04 · THE RESPONSE ======================== -->
         <section class="doc-fd__sec doc-fd__sec--alt" id="response" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q04 · {QUESTIONS[3].q}</p>
+                <p class="doc-fd__q">Q04 · <LinkedText text={QUESTIONS[3].q} /></p>
                 <h2 class="doc-fd__h2">God answers with truth - <span class="doc-fd__em">and with His Son.</span></h2>
             </header>
 
             <div class="doc-fd__split">
                 <div class="doc-fd__stack">
-                    <p class="doc-fd__body doc-fd__body--ink">{RESPONSE.body}</p>
+                    <p class="doc-fd__body doc-fd__body--ink"><LinkedText text={RESPONSE.body} /></p>
                     <blockquote class="doc-fd__pull">
-                        <p>“{RESPONSE.weapon.quote}”</p>
+                        <p>“<LinkedText text={RESPONSE.weapon.quote} />”</p>
                         <cite>{@render verseLink(RESPONSE.weapon.reference)}</cite>
                     </blockquote>
-                    <p class="doc-fd__body">{RESPONSE.weapon.note}</p>
+                    <p class="doc-fd__body"><LinkedText text={RESPONSE.weapon.note} /></p>
                 </div>
 
                 <div class="doc-fd__stack">
                     <p class="doc-fd__label">Christ is the answer to the first charge</p>
                     {#each RESPONSE.verses as verse}
                         <blockquote class="doc-fd__verse">
-                            <p>“{verse.quote}”</p>
+                            <p>“<LinkedText text={verse.quote} />”</p>
                             <cite>{@render verseLink(verse.reference)}</cite>
                         </blockquote>
                     {/each}
-                    <p class="doc-fd__body">{RESPONSE.calvary}</p>
+                    <p class="doc-fd__body"><LinkedText text={RESPONSE.calvary} /></p>
                 </div>
             </div>
 
@@ -268,21 +297,21 @@
                                     </svg>
                                 {/if}
                             </span>
-                            <span class="doc-fd__ledger-name">{charge.name}</span>
-                            <span class="doc-fd__ledger-status">{charge.status}</span>
+                            <span class="doc-fd__ledger-name"><LinkedText text={charge.name} /></span>
+                            <span class="doc-fd__ledger-status"><LinkedText text={charge.status} /></span>
                         </li>
                     {/each}
                 </ul>
-                <p class="doc-fd__body">{RESPONSE.open}</p>
+                <p class="doc-fd__body"><LinkedText text={RESPONSE.open} /></p>
             </div>
 
             <div class="doc-fd__church">
                 <blockquote class="doc-fd__quote">
-                    <p>“{RESPONSE.church.quote}”</p>
+                    <p>“<LinkedText text={RESPONSE.church.quote} />”</p>
                     <cite>{@render verseLink(RESPONSE.church.reference)}</cite>
                 </blockquote>
                 <div>
-                    <p class="doc-fd__body">{RESPONSE.church.note}</p>
+                    <p class="doc-fd__body"><LinkedText text={RESPONSE.church.note} /></p>
                     <p class="doc-fd__statement doc-fd__statement--tight">That is what Revelation is about.</p>
                 </div>
             </div>
@@ -292,7 +321,7 @@
         <!-- ======================= 05 · THE JUDGMENTS ======================= -->
         <section class="doc-fd__sec" id="judgment" use:reveal>
             <header class="doc-fd__sec-head">
-                <p class="doc-fd__q">Q05 · {QUESTIONS[4].q}</p>
+                <p class="doc-fd__q">Q05 · <LinkedText text={QUESTIONS[4].q} /></p>
                 <h2 class="doc-fd__h2">The issues are settled <span class="doc-fd__em">by judgment.</span></h2>
                 <p class="doc-fd__lede doc-fd__lede--page">
                     Everything in this conflict is settled by judgment. Not one judgment, but three.
@@ -300,24 +329,24 @@
             </header>
 
             <div class="doc-fd__progress" id="progress">
-                <p class="doc-fd__q">Q06 · {QUESTIONS[5].q}</p>
+                <p class="doc-fd__q">Q06 · <LinkedText text={QUESTIONS[5].q} /></p>
                 <ol class="doc-fd__timeline">
                     {#each JUDGMENTS as judgment}
                         <li class="doc-fd__judgment" data-phase={judgment.phase}>
-                            <span class="doc-fd__node" aria-hidden="true">{judgment.numeral}</span>
-                            <p class="doc-fd__phase">{judgment.phaseLabel}</p>
-                            <h3 class="doc-fd__judgment-title">{judgment.name}</h3>
+                            <span class="doc-fd__node" aria-hidden="true"><LinkedText text={judgment.numeral} /></span>
+                            <p class="doc-fd__phase"><LinkedText text={judgment.phaseLabel} /></p>
+                            <h3 class="doc-fd__judgment-title"><LinkedText text={judgment.name} /></h3>
                             <blockquote class="doc-fd__verse">
-                                <p>“{judgment.quote}”</p>
+                                <p>“<LinkedText text={judgment.quote} />”</p>
                                 <cite>{@render verseLink(judgment.reference)}</cite>
                             </blockquote>
-                            <p class="doc-fd__body">{judgment.body}</p>
+                            <p class="doc-fd__body"><LinkedText text={judgment.body} /></p>
                         </li>
                     {/each}
                 </ol>
                 <p class="doc-fd__timeline-note">
                     <span class="doc-fd__ref">{@render verseLink(TIMELINE.reference)}</span>
-                    {TIMELINE.body}
+                    <LinkedText text={TIMELINE.body} />
                 </p>
             </div>
             <span class="doc-fd__ghost" aria-hidden="true">05</span>
@@ -327,15 +356,15 @@
         <section class="doc-fd__trial" id="on-trial" use:reveal>
             <p class="doc-fd__eyebrow">Who is on trial?</p>
             <p class="doc-fd__trial-assume">
-                {ON_TRIAL.assumption} <em>{ON_TRIAL.question}</em>
-                <span>{ON_TRIAL.correction}</span>
+                <LinkedText text={ON_TRIAL.assumption} /> <em><LinkedText text={ON_TRIAL.question} /></em>
+                <span><LinkedText text={ON_TRIAL.correction} /></span>
             </p>
             <blockquote class="doc-fd__trial-quote">
-                <p>“{ON_TRIAL.quote}”</p>
+                <p>“<LinkedText text={ON_TRIAL.quote} />”</p>
                 <cite>{@render verseLink(ON_TRIAL.reference)}</cite>
             </blockquote>
-            <p class="doc-fd__body">{ON_TRIAL.body}</p>
-            <p class="doc-fd__trial-close">{ON_TRIAL.close}</p>
+            <p class="doc-fd__body"><LinkedText text={ON_TRIAL.body} /></p>
+            <p class="doc-fd__trial-close"><LinkedText text={ON_TRIAL.close} /></p>
         </section>
 
         <!-- ========================== 06 · DANIEL =========================== -->
@@ -348,32 +377,32 @@
             <div class="doc-fd__split">
                 <p class="doc-fd__body">
                     <span class="doc-fd__ref">{@render verseLink(DANIEL.sealedRef)}</span>
-                    {DANIEL.sealed}
+                    <LinkedText text={DANIEL.sealed} />
                 </p>
-                <p class="doc-fd__statement doc-fd__statement--tight">{DANIEL.conclusion}</p>
+                <p class="doc-fd__statement doc-fd__statement--tight"><LinkedText text={DANIEL.conclusion} /></p>
             </div>
 
             <div class="doc-fd__kingdoms-wrap">
-                <p class="doc-fd__label">Daniel 7 · Five kingdoms, not four</p>
+                <p class="doc-fd__label"><LinkedText text="Daniel 7" /> · Five kingdoms, not four</p>
                 <ol class="doc-fd__kingdoms">
                     {#each DANIEL.kingdoms as kingdom, i}
                         <li class="doc-fd__kingdom" class:is-fifth={kingdom.fifth}>
                             <span class="doc-fd__num">{pad(i + 1)}</span>
-                            <span class="doc-fd__kingdom-beast">{kingdom.beast}</span>
-                            <span class="doc-fd__kingdom-name">{kingdom.empire}</span>
+                            <span class="doc-fd__kingdom-beast"><LinkedText text={kingdom.beast} /></span>
+                            <span class="doc-fd__kingdom-name"><LinkedText text={kingdom.empire} /></span>
                         </li>
                     {/each}
                 </ol>
             </div>
 
             <div class="doc-fd__court">
-                <p class="doc-fd__body">{DANIEL.court}</p>
+                <p class="doc-fd__body"><LinkedText text={DANIEL.court} /></p>
                 <ol class="doc-fd__verdicts">
                     {#each DANIEL.verdicts as verdict, i}
                         <li>
                             <span class="doc-fd__num">Verdict {pad(i + 1)}</span>
                             <p class="doc-fd__ref">{@render verseLink(verdict.reference)}</p>
-                            <p class="doc-fd__body doc-fd__body--ink">{verdict.body}</p>
+                            <p class="doc-fd__body doc-fd__body--ink"><LinkedText text={verdict.body} /></p>
                         </li>
                     {/each}
                 </ol>
@@ -384,29 +413,29 @@
         <!-- ======================= THE SAME COURTROOM ======================= -->
         <section class="doc-fd__parallel" use:reveal>
             <div class="doc-fd__parallel-head">
-                <p class="doc-fd__eyebrow">Revelation 4–5 is the same scene</p>
+                <p class="doc-fd__eyebrow"><LinkedText text="Revelation 4" />–5 is the same scene</p>
                 <h2 class="doc-fd__h2">What John sees is what <span class="doc-fd__em">Daniel saw.</span></h2>
             </div>
 
             <table class="doc-fd__table">
                 <thead>
                     <tr>
-                        <th scope="col">Daniel 7</th>
-                        <th scope="col">Revelation 4–5</th>
+                        <th scope="col"><LinkedText text="Daniel 7" /></th>
+                        <th scope="col"><LinkedText text="Revelation 4" />–5</th>
                     </tr>
                 </thead>
                 <tbody>
                     {#each PARALLEL as row}
                         <tr>
-                            <td data-label="Daniel 7">{row.daniel}</td>
-                            <td data-label="Revelation 4–5">{row.revelation}</td>
+                            <td data-label="Daniel 7"><LinkedText text={row.daniel} /></td>
+                            <td data-label="Revelation 4–5"><LinkedText text={row.revelation} /></td>
                         </tr>
                     {/each}
                 </tbody>
             </table>
 
             <p class="doc-fd__statement">
-                Revelation is Daniel 7 in close-up: the judgment between the beast and the kingdom
+                Revelation is <LinkedText text="Daniel 7" /> in close-up: the judgment between the beast and the kingdom
                 of Christ, given in greater detail.
             </p>
         </section>
@@ -423,7 +452,7 @@
                 {#each CARRY_FORWARD as point, i}
                     <li>
                         <span class="doc-fd__num">{pad(i + 1)}</span>
-                        <span>{point}</span>
+                        <span><LinkedText text={point} /></span>
                     </li>
                 {/each}
             </ol>
@@ -455,13 +484,37 @@
     .doc-fd {
         --nav-h: 5.2rem;
         --gutter: clamp(1.5rem, 6vw, 7rem);
+        /* Landing-page palette (see .doc-root in src/routes/+page.svelte):
+           purple grounds in the dark theme, gold in the light theme below.
+           Everything on this page reads the --doc-* variables, so
+           repointing them here retints the whole page. Keep in step with
+           the landing page and with .doc-nav--landing in Navigation.svelte. */
+        --doc-bg: #2a1670;
+        --doc-bg-2: #140836;
+        --doc-bg-3: #1e0e50;
         min-height: 100vh;
         background: var(--doc-bg);
         color: var(--doc-ink);
-        padding-top: var(--nav-h);
+        /* No top padding: the hero runs up under the fixed header to the top
+           of the screen, as on the landing page, and clears the bar itself. */
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
         overflow-x: clip;
+    }
+    /* Light theme: the landing page's gold. The alternate ground is kept a
+       mid gold rather than the landing's darkest one, and the muted text is
+       near-black, so body copy holds its contrast on both grounds. */
+    :global(:root[data-doc-theme='light']) .doc-fd {
+        --doc-bg: #f3cf7a;
+        --doc-bg-2: #e6ba5c;
+        --doc-bg-3: #d9a94a;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-dim: #4a3a1c;
+        --doc-ember: #7a3410;
+        --doc-ember-soft: #6a2c0c;
+        --doc-line: rgba(31, 22, 8, 0.3);
+        --doc-line-soft: rgba(31, 22, 8, 0.18);
     }
     .doc-fd :where(h1, h2, h3) {
         font-family: 'Newsreader', Georgia, serif;
@@ -471,6 +524,17 @@
         line-height: 1.05;
         margin: 0;
     }
+    /* Headings in the landing page's condensed caps (Antonio), as on its
+       seal titles and Daniel quote. */
+    .doc-fd :where(h2, h3) {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        line-height: 1.18;
+    }
+    /* Antonio has no italic or light cut: emphasis inside a heading is
+       carried by colour alone. */
+    .doc-fd :where(h1, h2, h3) .doc-fd__em { font-style: normal; font-weight: inherit; }
 
     /* Sections fade up as they arrive, the same as the other studies. */
     main > section { transition: opacity 0.8s ease, transform 0.8s ease; }
@@ -500,8 +564,8 @@
     }
     .doc-fd__em { font-style: italic; font-weight: 300; color: var(--doc-ember-soft); }
     .doc-fd__h2 {
-        font-size: clamp(1.8rem, 4vw, 2.9rem);
-        line-height: 1.08 !important;
+        font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+        line-height: 1.18 !important;
     }
     .doc-fd__lede {
         font-size: clamp(1rem, 1.6vw, 1.2rem);
@@ -610,8 +674,12 @@
     .doc-fd__hero {
         position: relative;
         display: flex;
-        align-items: flex-end;
-        min-height: clamp(26rem, 78vh, 46rem);
+        /* Full-screen title card like the landing hero: the photo starts at
+           the very top, behind the header, and the text is centred in the
+           space below the bar. */
+        align-items: center;
+        min-height: 100svh;
+        padding-top: var(--nav-h);
         overflow: hidden;
         border-bottom: 1px solid var(--doc-line);
     }
@@ -631,9 +699,10 @@
         position: absolute;
         inset: 0;
         z-index: 1;
-        background:
-            linear-gradient(to top, rgba(11, 11, 13, 0.96) 0%, rgba(11, 11, 13, 0.55) 42%, rgba(11, 11, 13, 0.2) 100%),
-            linear-gradient(to right, rgba(11, 11, 13, 0.75) 0%, transparent 65%);
+        /* No tint over the photo. The image's own brightness filter is the
+           only darkening left; put a gradient back here if the hero text
+           needs more contrast. */
+        background: none;
     }
     .doc-fd__hero-text {
         position: relative;
@@ -641,10 +710,100 @@
         max-width: 48rem;
         padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) clamp(3.5rem, 7vw, 5rem);
     }
+    /* ---------- Title lockup ----------
+       Mirrors .eg-title / .eg-endgame / .eg-heaven on the landing hero
+       (src/routes/+page.svelte) - keep the two in step. --eg is the size of
+       the big word. "Foundations" is nearly twice as long as "Heaven", so
+       --eg is smaller here to keep the word inside the hero text column. */
     .doc-fd__title {
-        font-size: clamp(3rem, 10vw, 7rem);
-        line-height: 0.95;
+        --eg: clamp(2.4rem, 14vw, 8rem);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(var(--eg) * 0.09);
+        font-size: var(--eg);
+        letter-spacing: 0 !important;
+        line-height: 1 !important;
         margin-bottom: 1.75rem !important;
+    }
+    /* "The": tracked Cinzel caps, slanted, gold sinking through silver to
+       gunmetal, with the thin bright rim that keeps the dark feet readable. */
+    .doc-fd__title-the {
+        font-family: 'Cinzel', 'Trajan Pro', Georgia, serif;
+        font-weight: 700;
+        font-size: calc(var(--eg) * 0.26);
+        letter-spacing: 0.55em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding-left: 0.2em;
+        transform: skewX(-11deg) scaleY(0.86);
+        transform-origin: left bottom;
+        background: linear-gradient(180deg,
+            #ffd98a 0%, #ffb640 16%, #ee9f38 32%,
+            #d9c3a4 44%, #c4c6cf 54%, #8e9099 66%,
+            #4b4d55 80%, #1d1e23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 0.022em rgba(232, 235, 245, 0.7);
+        filter:
+            drop-shadow(0 1px 0 rgba(10, 10, 14, 0.9))
+            drop-shadow(0 0 10px rgba(249, 184, 69, 0.25));
+    }
+    /* "Foundations": the Avengers face, extruded gold side, gold rim, violet
+       face. In this font every CAPITAL carries the ring-and-arrow emblem and
+       the lowercase glyphs are plain small caps, so the word stays in its
+       source case - only the F gets the ring. Do not uppercase it. */
+    .doc-fd__wordmark {
+        display: inline-grid;
+        font-family: 'Avengers', 'Anton', 'Impact', 'Haettenschweiler', sans-serif;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: 0.015em;
+        line-height: 1.05;
+        white-space: nowrap;
+        transform: skewX(-11deg);
+        transform-origin: left bottom;
+        filter:
+            drop-shadow(0 0.04em 0.05em rgba(0, 0, 0, 0.55))
+            drop-shadow(0 0 0.22em rgba(110, 70, 255, 0.45));
+    }
+    /* All layers share one grid cell and stack in DOM order (depth, gold,
+       face). The padding gives the clipped backgrounds room to cover ink
+       the glyphs draw outside the line box; the negative margin takes the
+       layout space back. */
+    .doc-fd__wordmark > span {
+        grid-area: 1 / 1;
+        position: relative;
+        padding: 0.25em 0.32em 0.36em 0.2em;
+        margin: -0.25em -0.2em -0.2em -0.12em;
+    }
+    /* Plain text paints, not filters or text-shadow - see the note on
+       .eg-heaven__depth for why. */
+    .doc-fd__wordmark-depth {
+        color: var(--c);
+        -webkit-text-stroke: 0.05em var(--c);
+        translate: calc(var(--step) * 0.004em) calc(var(--step) * 0.004em);
+    }
+    .doc-fd__wordmark-gold {
+        -webkit-text-stroke: 0.05em transparent;
+        background: linear-gradient(180deg,
+            #fff3ff 0%, #ffecdf 12%, #e57523 30%, #b15311 46%, #7c4314 56%, #db812d 72%, #ffebd2 86%, #d45a23 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+    .doc-fd__wordmark-face {
+        background:
+            linear-gradient(168deg, rgba(254, 243, 255, 0.6) 0%, rgba(171, 181, 252, 0.25) 36%, transparent 50%),
+            linear-gradient(180deg,
+                #7084fc 0%, #5e68f1 28%, #4453e2 50%, #5c2ba0 66%, #380f85 82%, #48103d 93%, #d8191e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
     }
     /* The hero stays dark in both themes, so its type is pinned to the dark
        palette rather than following the page. */
@@ -652,7 +811,18 @@
     .doc-fd__hero-text .doc-fd__em { color: #e3a376; }
     .doc-fd__hero-text .doc-fd__eyebrow { color: #d97a43; }
     .doc-fd__hero-text .doc-fd__eyebrow::before { background: #d97a43; }
-    .doc-fd__hero-text .doc-fd__lede { color: rgba(241, 235, 224, 0.8); }
+    .doc-fd__hero-text .doc-fd__lede { color: rgba(241, 235, 224, 0.95); }
+    /* Nothing tints the photo any more, so the running text carries its own
+       dark edge: a tight one to outline the letters, a soft one to settle
+       them against bright parts of the picture. */
+    .doc-fd__hero-text .doc-fd__eyebrow,
+    .doc-fd__hero-text .doc-fd__lede,
+    .doc-fd__credit {
+        text-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.95),
+            0 0 6px rgba(0, 0, 0, 0.8),
+            0 2px 18px rgba(0, 0, 0, 0.7);
+    }
     .doc-fd__credit {
         max-width: 30rem;
         margin: 1.5rem 0 0;
@@ -661,7 +831,7 @@
         letter-spacing: 0.14em;
         line-height: 1.8;
         text-transform: uppercase;
-        color: rgba(241, 235, 224, 0.5);
+        color: rgba(241, 235, 224, 0.8);
     }
     /* Touch has no hover, so the viewer's hint stands permanently in the
        bottom corner — the hero text has to clear it. */
