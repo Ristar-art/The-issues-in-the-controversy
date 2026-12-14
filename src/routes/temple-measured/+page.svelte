@@ -35,7 +35,7 @@
     title="The Temple Measured"
     description="Revelation 11:1-2 read straight on from the opened little book: the temple measured is the church, the measuring is the judgment of the kingdom of Christ, and what is on trial is the government of God."
     keywords="measure the temple, revelation 11, reed like a rod, temple of god, altar, outer court, gentiles, judgment of the kingdom, government of god, little book, church as temple"
-    image="/Measuring the temple.jpg"
+    image="/the temple is measured.webp"
 />
 
 <div class="doc-sd">
@@ -44,7 +44,7 @@
         <section class="doc-sd__hero">
             <img
                 class="doc-sd__hero-img"
-                src="/Measuring the temple.jpg"
+                src="/the temple is measured.webp"
                 alt="A white-bearded prophet holding a long measuring rod over the temple, its altar burning in the court below"
                 fetchpriority="high"
             />
@@ -53,7 +53,7 @@
             <!-- The hero crops the plate to a tall frame and veils it for the
                  type; this gives the whole of it back. -->
             <HeroExpand
-                src="/Measuring the temple.jpg"
+                src="/the temple is measured.webp"
                 alt="A white-bearded prophet holding a long measuring rod over the temple, its altar burning in the court below"
                 caption="Measuring the temple - Revelation 11:1-2"
             />
