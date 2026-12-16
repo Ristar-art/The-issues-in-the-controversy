@@ -315,7 +315,7 @@ export const SEAL_DETAILS = {
 		related: [
 			{ label: 'The third seal — the word of God sold cheap', href: '/seals/third-seal' },
 			{ label: 'The fifth seal — where the direction changes', href: '/seals/fifth-seal' },
-			{ label: 'The beast and the system it builds', href: '/beast' }
+			{ label: 'The beast and the system it builds', href: '/the-beast' }
 		]
 	},
 
@@ -414,7 +414,7 @@ export const SEAL_DETAILS = {
 			{ label: 'The fourth seal — the kingdom as a source of death', href: '/seals/fourth-seal' },
 			{ label: 'The sixth seal — the cosmic signs', href: '/seals/sixth-seal' },
 			{ label: 'The 144,000 — sealed under this seal', href: '/the-144000' },
-			{ label: 'The beast and the kingdom judged against Christ’s', href: '/beast' }
+			{ label: 'The beast and the kingdom judged against Christ’s', href: '/the-beast' }
 		]
 	},
 

@@ -10,6 +10,11 @@
  * the patience of the saints. Between them the first ten verses are covered,
  * and the page follows them in verse order.
  *
+ * The study is read as a hub (/the-beast) and five parts under it, listed in
+ * BEAST_PARTS at the foot of this file. The Revelation 17 material - the heads
+ * one by one, the horns standing on the body, the woman - was once a page of
+ * its own at /beast and is folded into parts one and two here.
+ *
  * Where two sittings pull against each other - chiefly on whether the wound
  * has already been healed - both readings are on the page, under THE_WOUND,
  * rather than the tidier one being chosen for him.
@@ -127,11 +132,13 @@ export const ONE_BEAST = {
 	reading: [
 		'Daniel saw four beasts, one after another. John sees one beast with seven heads, and the body of it is made out of Daniel’s animals - the leopard, the feet of the bear, the mouth of the lion. It is the same history, compressed into a single picture.',
 		'That is what makes it a panorama rather than a snapshot. The dragon already has seven heads in chapter 12, standing in front of a woman who has not yet given birth; the heads were not all developed at that moment, and they are not all developed at this one. The image holds ages at once.',
-		'And no single date can be its origin - not 538, not 1798, and not any year in the news. You do not say the life of Jesus began at Bethlehem. “Satan’s kingdom on this planet is one kingdom, not many kingdoms.”'
+		'And no single date can be its origin - not 538, not 1798, and not any year in the news. You do not say the life of Jesus began at Bethlehem. “Satan’s kingdom on this planet is one kingdom, not many kingdoms.”',
+		'Many readers will already have an answer to “what is the beast?”, and it is not a system. For a long time Protestants, and Adventists in particular, have said the beast is the Roman Catholic Church - the papacy - and there is a reason it has lasted. The little horn of Daniel 7 does look like the papacy, the 1,260 years fit 538 to 1798, and the beast of chapter 13 is a blasphemous power that persecutes the saints. It is not an answer anyone reached carelessly.',
+		'But the question here is narrower than whether the papacy matches the little horn. It is whether the papacy is the beast, the whole seven-headed creature that surfaces in chapters 11, 13, 17 and 19. The key above already points the other way: a beast is a political kingdom, and a religious power is a woman. If that is right, the papacy cannot be the beast. It has to be something else in the picture - and the book puts something else in the picture, in chapter 17, where the two appear together.'
 	],
 	turn: {
 		eyebrow: 'The argument that settles it',
-		lede: 'The decisive objection is not about definitions. It is that in chapter 17 the beast kills the woman.',
+		lede: 'The papacy view fails on the book’s own text, and not on a matter of definitions. In chapter 17 the beast kills the woman.',
 		points: [
 			'In Revelation 17 the two are on screen together: a woman is sitting on the beast, and they are plainly not the same thing. She rides it; it carries her. At the end of the chapter the ten horns that belong to the beast turn on her - they hate her, make her desolate and naked, eat her flesh, and burn her with fire.',
 			'Now read the usual identification into that. If the beast is the papacy and the woman is the Roman church, then the Vatican turns against the Roman Catholic Church, “and hate itself and eat its own flesh and burn itself with fire, which does not make any sense.”',
@@ -174,11 +181,12 @@ export const FOUR_PLACES = {
 	],
 	reading: [
 		'The second beast of chapter 13 is called a beast only in that chapter. Everywhere afterwards it is the false prophet - in chapter 16 beside the dragon, in chapter 19 taken beside the beast, in chapter 20 thrown beside it. So when the book says “the beast” without qualification, it is talking about this one.',
-		'Chapter 11 is the one most readers never connect. The beast appears there once, out of the bottomless pit, and the thing it does is kill the two witnesses - the word of God and the Spirit of God, at the end of their testimony. Whatever else the beast is, it is the power that brings their witness to a close.'
+		'Chapter 11 is the one most readers never connect. The beast appears there once, out of the bottomless pit, and the thing it does is kill the two witnesses - the word of God and the Spirit of God, at the end of their testimony. Whatever else the beast is, it is the power that brings their witness to a close.',
+		'That leaves the last of the four, and it is the one that tests everything above. Chapter 11 has the beast killing the witnesses; chapter 13 has it making war on the saints; chapter 17 has it carrying the woman. If the beast and the woman were one power under two pictures, they would have to share an end. So, do they?'
 	],
 	turn: {
 		eyebrow: 'And the argument that closes the case',
-		lede: 'In chapter 19 the beast is alive and in the field. By then the woman has been ashes for a chapter and a half.',
+		lede: 'They do not. In chapter 19 the beast is alive and in the field, and by then the woman has been ashes for a chapter and a half.',
 		points: [
 			'Chapter 18 does not leave Babylon standing. She is utterly burned with fire, her judgment comes in one hour, the kings watch the smoke of her burning, and an angel throws down a millstone and says she shall be found no more at all. That is final, and it happens before the rider on the white horse appears.',
 			'Then chapter 19 opens the sky, and the beast is there - gathered with the kings of the earth and their armies to make war against him that sat on the horse. The woman is not in that scene. She cannot be: she is gone.',
@@ -186,7 +194,7 @@ export const FOUR_PLACES = {
 		],
 		refs: 'Revelation 17:16; Revelation 18:8-21; Revelation 19:19-20'
 	},
-	note: 'There is an escape from this, and he names it: say that the scarlet beast of chapter 17 is really the dragon, since both are red and both have seven heads and ten horns. He will not have it. John distinguishes the dragon, the beast and the false prophet in one verse of chapter 16, and sends them to different ends in chapter 20. “God is not that confused. John very clearly knew the difference between a dragon and a beast.”'
+	note: 'There is an escape from this: people like to say that the scarlet beast of chapter 17 is really the dragon, since both are red and both have seven heads and ten horns. But that cannot be: John distinguishes the dragon, the beast and the false prophet in one verse of chapter 16, and sends them to different ends in chapter 20. God is not that confused. John very clearly knew the difference between a dragon and a beast.'
 };
 
 /* ------------------------------------------------------------ The seven heads */
@@ -224,54 +232,157 @@ export const THE_HEADS = {
 	reading: [
 		'That last point is what turns the picture from a portrait into a career. John sees the heads coexisting, in one space, in one image; they never coexisted. The head is the stage, and the beast is the thing passing through the stages.',
 		'It is also why all seven are still drawn on an animal that has one. When the vision reaches the moment it is really interested in, only one head is alive - but God keeps the other six in the picture so that the ancient identity of the thing cannot be missed.',
-		'And if a head is an empire, the word needs a definition. An empire is a nation that governs other nations. That is the test applied to every candidate: Babylon was one, Rome was one, Britain was one. The Philistines, the Amalekites and the Midianites were never empires, however much trouble they caused.'
+		'And if a head is an empire, the word needs a definition. An empire is a nation that governs other nations. That is the test applied to every candidate: Babylon was one, Rome was one, on was one. The Philistines, the Amalekites and the Midianites were never empires, however much trouble they caused.'
 	]
 };
 
 /* ------------------------------------------------------------- The seven empires */
 
 export const THE_EMPIRES = {
-	lede: 'The heads are the empires Satan has used against the people of God, in the order he used them. The list begins where the attacks begin, not where Daniel begins.',
-	stops: [
-		{
-			era: 'Head one',
-			title: 'Egypt',
-			note: 'The first power to move against Israel as a people: the order to kill the male children, and then the army that followed them to the Red Sea. Before the Exodus there were patriarchs, but there was not yet a people to attack.'
-		},
-		{
-			era: 'Head two',
-			title: 'Assyria',
-			note: 'After the kingdom split under Rehoboam, Assyria destroyed the northern ten tribes and carried them off. Nobody knows where those people are today.'
-		},
-		{
-			era: 'Head three',
-			title: 'Babylon',
-			note: 'Judah taken captive for seventy years, and the temple burned. This is where Daniel’s own account of the kingdoms starts, and it is the third head here, not the first.'
-		},
-		{
-			era: 'Head four',
-			title: 'Medo-Persia',
-			note: 'The empire of the decree that every Jew in a hundred and twenty-seven provinces should be killed in a single day.'
-		},
-		{
-			era: 'Head five',
-			title: 'Greece',
-			note: 'The empire under which the Jews were subjugated and the temple profaned in the days of Antiochus Epiphanes.'
-		},
-		{
-			era: 'Head six',
-			title: 'Rome',
-			note: 'The head reigning in John’s own day - “one is”. Daniel’s terrible beast, the one empire not simply succeeded by another but kept until the judgment sits and the body is given to the burning flame.',
-			here: 'This is the head that is wounded in verse 3.'
-		},
-		{
-			era: 'Head seven',
-			title: 'Rome in a modified form',
-			note: 'The head that “must continue a short space”. Not a new empire after Rome - Daniel leaves no room for a fifth - but the same power coming back weakened and changed: the feet of iron mixed with miry clay, which mingle but do not cleave one to another.'
-		}
-	],
+	lede: 'The heads are the empires Satan has used against the people of God, in the order he used them. The list begins where the attacks begin, not where Daniel begins - and each head did the same thing in its own idiom: bondage, deportation, a decree, an image, a cross.',
 	refs: 'Revelation 17:10; Daniel 2:41-43; Daniel 7:11-12',
 	note: 'The selection rule is stated plainly: these are “the nations that have most greatly impacted the cause of God negatively. The nations that have tried to destroy those who were called the people of God.” That is why the list is not Daniel’s list, and why it starts two empires earlier.'
+};
+
+/**
+ * The seven heads one by one. `status` keys each head's colour to the --bh-*
+ * tokens in app.css, from the vantage point Revelation 17:10 is written from:
+ * five are fallen, one is, and the other is not yet come. BeastDiagram reads
+ * this list, and its key links to each head by `id`.
+ *
+ * @typedef {object} Head
+ * @property {string} id
+ * @property {string} n        Ordinal, printed.
+ * @property {string} code     The letter the chart carries in the circle.
+ * @property {'fallen' | 'present' | 'future'} status
+ * @property {string} statusLabel
+ * @property {string} name
+ * @property {string} era
+ * @property {string} refs
+ * @property {string} charge   What it did to the people of God, in one line.
+ * @property {string} body
+ * @property {string} note     Where it sits in the study's argument.
+ * @property {string} verse
+ * @property {string} [here]   A flag for the head the chapter turns on.
+ */
+
+/** @type {Head[]} */
+export const HEADS = [
+	{
+		id: 'egypt',
+		n: 'First',
+		code: 'E',
+		status: 'fallen',
+		statusLabel: 'Fallen',
+		name: 'Egypt',
+		era: 'to c. 1445 BC',
+		refs: 'Exodus 1:8-14, 22 · Exodus 5:2',
+		charge: 'Enslaved them before they were a nation, and drowned their sons.',
+		body: 'The first power to make war on the people of God made war on them before there was a nation to fight. It set taskmasters over them, embittered their lives with hard bondage, and ordered every son cast into the river. Its king gave the reason himself when he was asked to let them go: who is the LORD, that I should obey his voice?',
+		note: 'Before the Exodus there were patriarchs, but there was not yet a people to attack. This is where the attacks begin, so this is where the heads begin.',
+		verse: '“I know not the LORD, neither will I let Israel go.”'
+	},
+	{
+		id: 'assyria',
+		n: 'Second',
+		code: 'A',
+		status: 'fallen',
+		statusLabel: 'Fallen',
+		name: 'Assyria',
+		era: 'c. 745 - 612 BC',
+		refs: '2 Kings 17:5-6, 23 · 2 Kings 18:28-35',
+		charge: 'Carried the ten tribes away and never brought them back.',
+		body: 'Assyria took Samaria, carried Israel out of their own land, and scattered them among the cities of the Medes - a captivity that was never reversed. At the wall of Jerusalem its officer named the quarrel exactly: he set the God of Israel among the gods of the nations Assyria had already beaten, and asked which of them had ever delivered anybody.',
+		note: 'After the kingdom split under Rehoboam, the northern ten tribes went into this captivity and nobody knows where those people are today. Hold on to the officer at the wall; he comes back when the chapter reaches blasphemy.',
+		verse: '“Who are they among all the gods of these lands, that have delivered their land out of mine hand?”'
+	},
+	{
+		id: 'babylon',
+		n: 'Third',
+		code: 'B',
+		status: 'fallen',
+		statusLabel: 'Fallen',
+		name: 'Babylon',
+		era: '605 - 539 BC',
+		refs: '2 Kings 25:8-10 · Daniel 1:1-2 · Daniel 3:14-18',
+		charge: 'Burned the temple, and made worship a matter of state decree.',
+		body: 'Babylon burned the house of the LORD, broke down the walls of Jerusalem, and carried the vessels of the temple into the house of its own god. Then it did the thing the later heads would all copy: it set up an image, put the music and the furnace behind it, and made the worship of God a capital offence.',
+		note: 'Judah went captive for seventy years. This is where Daniel’s own account of the kingdoms starts - and it is the third head here, not the first.',
+		verse: '“Who is that God that shall deliver you out of my hands?”'
+	},
+	{
+		id: 'medo-persia',
+		n: 'Fourth',
+		code: 'MP',
+		status: 'fallen',
+		statusLabel: 'Fallen',
+		name: 'Medo-Persia',
+		era: '539 - 331 BC',
+		refs: 'Ezra 4:4-24 · Esther 3:8-13 · Daniel 6:6-9',
+		charge: 'Signed a decree for the whole nation, and outlawed prayer.',
+		body: 'Medo-Persia sent them home and still made war on them. It stopped the building of the house by force of arms, wrote a law that no man might ask a petition of any God for thirty days, and sealed letters into every province to destroy, to kill, and to cause to perish all Jews, both young and old, in one day.',
+		note: 'The law that could not be altered was its instrument: one decree, a hundred and twenty-seven provinces, a single day.',
+		verse: '“Their laws are diverse from all people… it is not for the king’s profit to suffer them.”'
+	},
+	{
+		id: 'greece',
+		n: 'Fifth',
+		code: 'G',
+		status: 'fallen',
+		statusLabel: 'Fallen',
+		name: 'Greece',
+		era: '331 - 168 BC',
+		refs: 'Daniel 8:5-8, 21 · Daniel 11:3-4',
+		charge: 'Defiled the sanctuary and forbade the law outright.',
+		body: 'Gabriel names this one before it exists: the rough goat is the king of Grecia, its great horn the first king, and the four that come up after him the kingdom broken toward the four winds. Out of one of those four came the persecution the histories of the Maccabees record - the sanctuary profaned, the sacrifice stopped, the books of the law torn and burned, and death decreed for keeping it.',
+		note: 'The days of Antiochus Epiphanes: the Jews subjugated and the temple profaned under a Greek king.',
+		verse: '“The rough goat is the king of Grecia.”'
+	},
+	{
+		id: 'rome',
+		n: 'Sixth',
+		code: 'R',
+		status: 'present',
+		statusLabel: 'Standing when John wrote',
+		name: 'Rome',
+		era: '168 BC - AD 476',
+		refs: 'Luke 2:1 · John 19:15 · Acts 4:26-27 · Revelation 12:4',
+		charge: 'Crucified the Son, and hunted the church that came out of Him.',
+		body: 'Rome is the head that was standing when this was written - one is. It is the power the dragon works through in Revelation 12, standing before the woman to devour her child as soon as it was born; the power Herod and Pontius Pilate were gathered together with against the holy child Jesus; the power the priests appealed to when they had no other argument left. It did not stop at the cross: it spent the next three centuries on the people who preached it.',
+		note: 'Daniel’s terrible beast - the one empire not simply succeeded by another, but kept until the judgment sits and the body is given to the burning flame.',
+		here: 'This is the head that is wounded in verse 3.',
+		verse: '“We have no king but Caesar.”'
+	},
+	{
+		id: 'seventh',
+		n: 'Seventh',
+		code: '?',
+		status: 'future',
+		statusLabel: 'Not yet come',
+		name: 'Rome, in a modified form',
+		era: 'a short space',
+		refs: 'Revelation 17:10-12 · Daniel 2:41-43',
+		charge: 'Not named in the chapter. Told only how long it lasts, and who reigns with it.',
+		body: 'Revelation 17 will not name it. It is the other that is not yet come, and when he cometh, he must continue a short space - the only head measured by its brevity rather than by its reach. It is also the head the ten horns belong to in time: they receive power as kings one hour with the beast. The chart leaves a question mark here, and the chapter does too.',
+		note: 'Revelation leaves the question mark, but Daniel supplies what goes in it - an inference, not something stated outright. Daniel leaves no room for a fifth empire after Rome, so the seventh head cannot be a new power: it is the same one coming back weakened and changed - the feet of iron mixed with miry clay, which mingle but do not cleave one to another.',
+		verse: '“And when he cometh, he must continue a short space.”'
+	}
+];
+
+/** The verse the Revelation 17 picture is drawn from. */
+export const KEY_TEXT = {
+	refs: 'Revelation 17:3',
+	quote:
+		'So he carried me away in the spirit into the wilderness: and I saw a woman sit upon a scarlet coloured beast, full of names of blasphemy, having seven heads and ten horns.',
+	note: 'One sentence hands over the whole picture: a woman, sitting; a beast, carrying her; seven heads and ten horns, both belonging to the beast. Chapter 13 showed the animal. Chapter 17 draws it again with its rider on its back, and then stops to explain it.'
+};
+
+/** The eighth - not an eighth head, but the beast itself once the heads run out. */
+export const EIGHTH = {
+	refs: 'Revelation 17:11',
+	quote:
+		'And the beast that was, and is not, even he is the eighth, and is of the seven, and goeth into perdition.',
+	note: 'An eighth is counted, and no eighth head is ever drawn. It is of the seven - the same body that wore all of them, appearing at last as itself. A head can fall and the thing that wore it goes on, which is what makes it one entity rather than seven: the beast is not the sum of its heads but the thing underneath them.'
 };
 
 /* --------------------------------------------------------- Why not start at Babylon */
@@ -317,6 +428,12 @@ export const THE_HORNS = {
 			refs: 'Revelation 13:1'
 		},
 		{
+			term: 'Ten will not divide into seven',
+			meaning:
+				'There is no arrangement of ten horns over seven heads that leaves the heads even. The number is the plainest argument in the chapter: the horns were never meant to sit on the heads at all.',
+			refs: 'Revelation 17:7, 12'
+		},
+		{
 			term: 'Horns are minor kingdoms',
 			meaning:
 				'Heads are empires - nations governing other nations. Horns are smaller powers. The two are not the same order of thing, which is why there can be ten of one and seven of the other.',
@@ -343,16 +460,43 @@ export const THE_HORNS = {
 		{
 			term: 'Why the crowns matter',
 			meaning:
-				'In chapter 17 no crowns are mentioned; in chapter 13 the ten horns are wearing ten of them. The crowned horns are the horns after they have received what chapter 17 says they have not got yet.',
-			refs: 'Revelation 13:1; Revelation 17:3'
+				'The dragon wears seven crowns upon his heads - the age when a head reigned. The sea beast wears ten crowns upon his horns: the heads are still there, and are no longer where the power sits. In chapter 17 no crowns are mentioned at all; the crowned horns of chapter 13 are the horns after they have received what chapter 17 says they have not got yet.',
+			refs: 'Revelation 12:3; Revelation 13:1; Revelation 17:3'
+		}
+	],
+	/** What the ten do with their hour, in the order chapter 17 tells it. */
+	acts: [
+		{
+			term: 'They receive power with the beast - not with a head.',
+			meaning:
+				'One hour with the beast. The partner named is the body itself. No head is mentioned, because the horns were never a head’s to lend.',
+			refs: 'Revelation 17:12'
+		},
+		{
+			term: 'They hand their power over, all ten together.',
+			meaning:
+				'These have one mind, and shall give their power and strength unto the beast. Ten kings acting as one instrument of one body - which is what a horn on a body is, and not what a horn on seven separate heads could be.',
+			refs: 'Revelation 17:13, 17'
+		},
+		{
+			term: 'They make war with the Lamb, and lose.',
+			meaning:
+				'These shall make war with the Lamb, and the Lamb shall overcome them. The hour they are given ends at his coming, with the beast they gave themselves to.',
+			refs: 'Revelation 17:14'
+		},
+		{
+			term: 'And they turn on the woman.',
+			meaning:
+				'The ten horns which thou sawest upon the beast, these shall hate the whore. The verse says upon the beast in as many words - and the power she rode is the power that ends her.',
+			refs: 'Revelation 17:16'
 		}
 	],
 	reading: [
 		'What they do with that hour is the strangest turn in the prophecy. The ten horns hate the woman they have been carrying: they make her desolate and naked, eat her flesh, and burn her with fire.',
 		'That is a political power destroying a religious one, and it rules out a great deal that is usually expected of the end. The last enemy of the people of God is the beast, not the woman - and the woman here is not one denomination but Christendom and her daughters together, a system reaching back past Rome to Babel itself.',
-		'What kind of powers burn the churches is not something the study claims to know. He expects them to be atheistic, for the plain reason that they turn on religion itself; he will not name them, says communist-style powers would not surprise him, and leaves the United Nations, a ten-zone division of the world, Islam and China standing as open questions rather than answers.'
+		'As for the power that burns the churches; it will be discused in the future. For now it is expected to be atheistic, for the plain reason that they turn on religion itself; it would would not be surprising if it is a communist-style powers, and it could also be the United Nations, a ten-zone division of the world.'
 	],
-	note: 'The honest form of that paragraph is his own: “What I presented this evening is just what I believe to be the best way to harmonize all the evidence.”'
+	note: 'In essence: What is presented here is just what is believed to be the best way to harmonize all the evidence.'
 };
 
 /* --------------------------------------------------------------- Sea and pit */
@@ -389,10 +533,10 @@ export const SEA_AND_PIT = {
 	],
 	reading: [
 		'Read “was, and is not, and shall ascend” as a sentence about time and it lays the whole thing out: it was, through the ages of the heads; it is not, at the moment of speaking; it shall ascend, which is still ahead. Every other beast in prophecy was conquered by the next one. This one is not conquered at all - the next time it is seen is the last time, and what waits for it is the burning flame.',
-		'This is also what makes him date the chapter where he does. The beast that comes up out of the pit is the beast that kills the two witnesses, and that is the end of the testimony of the word and the Spirit - not a persecution in the middle of history but the close of the world’s probation.',
+		'This is also what places the chapter at the end of history rather than in the middle of it. The beast that comes up out of the pit is the beast that kills the two witnesses, and that is the end of the testimony of the word and the Spirit - not a persecution in the middle of history but the close of the world’s probation.',
 		'And it answers the obvious objection to the whole reading. If the final power is a condition of the world rather than a conquest of it, then the question “which nation is the beast?” is being asked at the wrong level. The nations are the sea it has always come out of. What comes up at the end comes up out of something else.'
 	],
-	note: 'He does not claim a precedent for it: “nowhere has there ever been such a beast”. Satanism taking over the world has not happened before, and anyone who places it in the past “is dreaming”.'
+	note: 'There is no precedent for it: “nowhere has there ever been such a beast”. Satanism taking over the world has not happened before, and anyone who places it in the past “is dreaming”.'
 };
 
 /* ------------------------------------------------------------------- The body */
@@ -450,7 +594,7 @@ export const THE_SEAT = {
 		'Egypt had it while Israel was in the brick-fields. Assyria had it when the ten tribes were carried away. Babylon had it when Judah went into captivity. Any kingdom that sits in the seat of authority is Satan’s instrument, and he will use it in the end to try to destroy the people of God.',
 		'He has said as much himself, out loud, to Christ: he showed him all the kingdoms of the world in a moment of time and offered them, because they had been delivered to him and he gives them to whom he will. Satan had the authority to make that offer. Verse 2 is him making it to someone who accepted.'
 	],
-	note: 'What stays with the papacy, on this reading, is influence rather than identity: he still expects it to play a great part in directing the actions of the beast right up to the end. What it cannot be is the beast itself.'
+	note: 'What stays with the papacy, on this reading, is influence rather than identity: It is still expected to play a great part in directing the actions of the beast right up to the end. What it cannot be is the beast itself.'
 };
 
 /* ------------------------------------------------------------------ The wound */
@@ -488,7 +632,7 @@ export const THE_WOUND = {
 	reading: [
 		'Daniel is the constraint that forces this reading. Daniel has four kingdoms and no fifth: after the iron there is nothing but iron mixed with clay, and then the stone. If no empire follows Rome, then the seventh head cannot be a new power - it has to be Rome in another form.',
 		'So Revelation divides Rome in two, and the wound is the join. The empire of iron, and then the empire of iron and clay: “they shall mingle themselves with the seed of men, but they shall not cleave one to another.” A union that is strong in parts and brittle at every seam is exactly what the prophecy asks for. A single nation subjugating all the others would not fit it at all.',
-		'His identification of the modern form is the European Union, and he does not hide that it is an identification rather than a proof. The reasons he gives are the shape of the thing - a union of the old Roman territory, built by diplomacy rather than conquest, held together loosely, sixty or seventy years old and so answering to “a short space”. On how far the healing has gone he will not commit: “I don’t think we fully see yet where all the world wonders after the beast... Time will tell.”'
+		'The modern form of the seventh head is best identified as the European Union, and that is an identification rather than a proof. The reasons are the shape of the thing: a union of the old Roman territory, built by diplomacy rather than conquest, held together loosely, and only sixty or seventy years old, so answering to “a short space”. How far the healing has gone is left open: Time will tell.'
 	],
 	rejected: {
 		claim: 'The wound was healed in 1929, and the world has been wondering after the papacy ever since.',
@@ -496,11 +640,11 @@ export const THE_WOUND = {
 			'Then the crisis over the mark would have been running since 1929, which nobody claims it has. And the beast that comes up healed is the beast that kills the two witnesses - “God’s witnesses have not been under attack since 1929, except in people’s imagination”. The wonder of verse 3 is the wonder of chapter 17, where the beast is ascending out of the pit, and that is still ahead.'
 	},
 	tension:
-		'Two of these sittings pull against each other here, and the page is not going to hide it. In one he works the wound out in detail and puts the healing in recent history, with the European Union as the form it took. In another he leaves the wound undefined, reads the wonder of verse 3 as the same event as the beast’s ascent from the bottomless pit, and therefore puts it in front of us rather than behind. The identification of the seventh head is the same in both; what moves is whether its healing has already happened. He has not reconciled them, and he says more than once that he does not have a perfect answer.',
+		'There are two readings of the wound here, and they pull against each other. In the first, the wound is worked out in detail and the healing is placed in recent history, with the European Union as the form it took. In the second, the wound is left undefined, and the wonder of verse 3 is read as the same event as the beast’s ascent from the bottomless pit - which puts the healing ahead of us rather than behind. The identification of the seventh head is the same in both; what moves is whether its healing has already happened. The two have not been reconciled, and no perfect answer is claimed for either.',
 	turn: {
 		eyebrow: 'Offered as something to think about',
 		lede: 'A counterfeit, held loosely.',
-		note: 'He raises, “not as an absolute”, that the wound and the healing imitate the career of Christ: wounded to death, alive again, and the same person in a changed body. “Satan’s baby the beast in a way is mirroring, is imitating, the career of Jesus.” Same beast, same head, a different identity.'
+		note: 'One further thought, offered “not as an absolute”: the wound and the healing may imitate the career of Christ - wounded to death, alive again, and the same person in a changed body. “Satan’s baby the beast in a way is mirroring, is imitating, the career of Jesus.” Same beast, same head, a different identity.'
 	}
 };
 
@@ -538,7 +682,7 @@ export const THE_WORSHIP = {
 		{
 			term: 'And why it is still ahead',
 			meaning:
-				'He puts the verse to the room as a test: has the world worshipped the dragon yet? It has not. Whatever this is, it is not something the chapter is describing in the past tense.',
+				'Has the world worshipped the dragon yet? It has not. Whatever this is, it is not something the chapter is describing in the past tense.',
 			refs: 'Revelation 13:4'
 		}
 	],
@@ -547,7 +691,7 @@ export const THE_WORSHIP = {
 		'Verse 8 then does something else as well. “All that dwell upon the earth shall worship him, whose names are not written in the book of life of the Lamb slain from the foundation of the world.” That sentence appears almost word for word in Revelation 17, where the subject is explicitly the judgment - and where the same beast is described as the one that “was, and is not, and shall ascend out of the bottomless pit”.',
 		'So the phrase is a time-stamp. Chapter 13 is not describing the dark ages. It is standing in the same moment chapters 17 and 18 stand in: the judgment, the last crisis, the hour when the division between those in the book of life and those not in it is made in public.'
 	],
-	refs: 'Revelation 13:8; Revelation 17:8'
+	sources: 'Revelation 13:8; Revelation 17:8'
 };
 
 /* ------------------------------------------------------------- Forty-two months */
@@ -555,7 +699,7 @@ export const THE_WORSHIP = {
 export const THE_MONTHS = {
 	quote: 'And there was given unto him a mouth speaking great things and blasphemies; and power was given unto him to continue forty and two months.',
 	refs: 'Revelation 13:5, KJV',
-	lede: 'This is the verse where the chapter is normally collapsed into Daniel 7, and it is the one place where this reading costs something. He takes the cost openly.',
+	lede: 'This is the verse where the chapter is normally collapsed into Daniel 7, and it is the one place where this reading costs something. THe cost has to be taken openly.',
 	parallel: {
 		lede: 'The parallel is real. It is why the identification is made so quickly.',
 		pair: [
@@ -573,15 +717,15 @@ export const THE_MONTHS = {
 			}
 		]
 	},
-	keeps: 'On Daniel 7 itself he changes nothing. The little horn is the papacy; the time, times and half a time is 1,260 prophetic days read a day for a year, running from 538 to 1798; the wearing out of the saints is the long persecution of those centuries. “I don’t see any reason to change my thinking about this horn.”',
+	keeps: 'On Daniel 7 itself he changes nothing. The little horn is the papacy; the time, times and half a time is 1,260 prophetic days read a day for a year, running from 538 to 1798; the wearing out of the saints is the long persecution of those centuries. There seem to be no reason to think differently about this horn.',
 	reading: [
 		'The problem is where Revelation 13 sits. Chapter 12 has already told the story of the war on the woman, twice, and dated it: 1,260 days in the wilderness, a time and times and half a time. That ground is covered. Then verse 17 turns the dragon away from the woman and towards the remnant of her seed - and the next thing in the book is chapter 13.',
-		'Read in sequence, chapter 13 is the war on the seed, not a second telling of the war on the woman. “What we are looking at in chapter 13 should be the warfare against the seed, not the warfare against the woman.” Verse 8 says the same thing from the other direction, by sharing its language with the judgment scene of chapter 17.',
-		'If that is right, the forty-two months here cannot be 1,260 years. They are a literal three and a half years at the end: “It’s past ridiculous to believe that that last conflict will continue for 1,260 years.” The day-for-a-year principle is not abandoned - it still governs Daniel 7 and Revelation 12 - but it is not applied to this one.'
+		'Read in sequence, chapter 13 is the war on the seed, not a second telling of the war on the woman. What we are looking at in chapter 13 should be the warfare against the seed, not the warfare against the woman. Verse 8 says the same thing from the other direction, by sharing its language with the judgment scene of chapter 17.',
+		'If that is right, the forty-two months here cannot be 1,260 years. They are a literal three and a half years at the end: It’s past ridiculous to believe that that last conflict will continue for 1,260 years. The day-for-a-year principle is not abandoned - it still governs Daniel 7 and Revelation 12 - but it is not applied to this one.'
 	],
 	resolution: {
-		eyebrow: 'How he answers the Daniel 7 objection',
-		lede: 'A question put to him by one of the group, and the answer he gives a week later - offered, in his words, as “my way of resolving it, at least for myself, until I can find a better way”.',
+		eyebrow: 'How the objection in Daniel 7 can be answered',
+		lede: 'A question ha been put on a study group concerning this objection, and these are the answeres that were offeredc.',
 		points: [
 			'Prophecy repeats. The abomination of desolation was fulfilled when Jerusalem fell and is fulfilled again at the end; the great tribulation can be pointed to three times over - Jerusalem, the long persecution of the middle ages, and the last crisis. An earlier fulfilment does not use the prophecy up, and the final one happens in real time rather than prophetic time.',
 			'Daniel’s horns do not even come to ten. The little horn comes up among them and plucks up three by the roots, which leaves eight. Revelation’s ten receive their power together, for one hour, and are still standing when Christ comes. The two sets cannot be matched.',
@@ -590,7 +734,7 @@ export const THE_MONTHS = {
 		],
 		refs: 'Daniel 7:8; Daniel 7:26; Revelation 13:7; Revelation 17:12; Matthew 24:15'
 	},
-	note: 'He still does not pretend it is tidy. The same expression is read symbolically in one chapter and literally in the next, he says there is “some other layer” to the time prophecies he has not worked out, and he has a further proof for the literal reading that he is not ready to bring. This remains the join in the study that carries the most weight on the least evidence, and he says so himself.'
+	note: 'It is not tidy, and it should not be presented as if it were. The same expression is read symbolically in one chapter and literally in the next, there is “some other layer” to the time prophecies that has not been worked out, and a further proof for the literal reading remains unbrought. This is the join in the study that carries the most weight on the least evidence, and it is better to say so plainly.'
 };
 
 /* ---------------------------------------------------------------- Blasphemy */
@@ -606,12 +750,9 @@ export const BLASPHEMY = {
 	},
 	reading: [
 		'So the word covers more than a claim to deity. “Blasphemy is when somebody belittles the true God and puts himself in a place where he thinks that he is greater than God. That’s what the king of Assyria did.”',
-		'On that definition the name of blasphemy written across the beast’s heads is not a papal title. It is a political power that does not believe God is a factor - one that reckons nothing, not even God, can stop it from reaching its ends. “It just means that it disrespects and dishonours and doesn’t care for God, which means it’s far less than religious.”',
+		'On that definition the name of blasphemy written across the beast’s heads is not a papal title. It is a political power that does not believe God is a factor - one that reckons nothing, not even God, can stop it from reaching its ends. It just means that it disrespects and dishonours and doesn’t care for God, which means it’s far less than religious.',
 		'And blaspheming his name is not swearing. A name in Scripture stands for character and authority, so to blaspheme the name is to misrepresent what God is like and to set his authority aside.'
-	],
-	note: 'Asked about the other two objects in the verse - his tabernacle, and them that dwell in heaven - he gave no answer. He said he had never given it much consideration and would come back to it. He has not yet, and this page does not supply one for him.',
-	caution:
-		'The evidence he brings for the charge is of a different order from the argument: emblems and ceremonies, a parliament building shaped like an unfinished tower, a poster of Babel captioned “many tongues, one voice”, public events staged in open mockery of Christian things. He treats these as a pattern of defiance rather than as proof, and the pattern is doing the work. A participant pushed back on the sweep of it - much of eastern Europe is strongly Catholic and Orthodox - and he narrowed the claim to western Europe on the spot.'
+	]
 };
 
 /* --------------------------------------------------------------- War and patience */
@@ -644,7 +785,7 @@ export const THE_SAINTS = {
 		'So the verse tells them what to expect and asks them to hold. Some will go to prison. Some will be killed. Neither is a sign that the case has gone against them - the fifth seal already has that company under the altar waiting, and the number of them is not yet full.',
 		'That is what “the patience and the faith of the saints” is doing there. It is not a moral attached to someone else’s downfall. It is an instruction to the people who are about to be on the wrong end of the war, and the assurance behind it is older than the chapter: as thy days, so shall thy strength be.'
 	],
-	refs: 'Revelation 13:9-10; Revelation 6:9-11; Deuteronomy 33:25'
+	sources: 'Revelation 13:9-10; Revelation 6:9-11; Deuteronomy 33:25'
 };
 
 /* --------------------------------------------------------------- What it is not */
@@ -660,12 +801,12 @@ export const REJECTED = {
 		{
 			claim: 'The beast is Antichrist, a man who appears at the end.',
 			fails:
-				'Prophecy here is not dealing in individuals. The beast is a system spanning seven empires, and a system is not a biography. The man of sin is a separate question, and on that one he still leans to the papacy.'
+				'Prophecy here is not dealing in individuals. The beast is a system spanning seven empires, and a system is not a biography. The man of sin is a separate question, and on that one it can still the the papacy.'
 		},
 		{
 			claim: 'The eighth king is Satan in person, impersonating Christ.',
 			fails:
-				'Satan works through a medium. He used a serpent in Eden and has used kingdoms ever since; he acted in person only in the wilderness, and that is the exception that shows the rule. He holds this one loosely rather than dogmatically.'
+				'Satan works through a medium. He used a serpent in Eden and has used kingdoms ever since; he acted in person only in the wilderness, and that is the exception that shows the rule. Though, it is better to hold onto this point loosely rather than dogmatically.'
 		},
 		{
 			claim: 'The beast is the United Nations, or any single global body.',
@@ -695,7 +836,7 @@ export const REJECTED = {
 		{
 			claim: 'The scarlet beast of chapter 17 is not the beast of chapter 13 at all - it is the dragon, since both are red and both have seven heads and ten horns.',
 			fails:
-				'John separates the three in a single verse: unclean spirits come out of the mouth of the dragon, and out of the mouth of the beast, and out of the mouth of the false prophet. They are taken at different times and sent to different ends. “God is not that confused. John very clearly knew the difference between a dragon and a beast.”'
+				'John separates the three in a single verse: unclean spirits come out of the mouth of the dragon, and out of the mouth of the beast, and out of the mouth of the false prophet. They are taken at different times and sent to different ends. God is not that confused. John very clearly knew the difference between a dragon and a beast.'
 		},
 		{
 			claim: 'The beast and Babylon are the same power under two pictures.',
@@ -704,28 +845,6 @@ export const REJECTED = {
 		}
 	],
 	refs: 'Revelation 12:9; Revelation 13:4-8; Revelation 16:13; Revelation 17:12-16; Revelation 19:19-20'
-};
-
-/* -------------------------------------------------------------- What is held over */
-
-export const HELD_OVER = {
-	lede: 'The study stops at verse 10, and this page stops with it. What follows is in the chapter and has not been taught in either series.',
-	points: [
-		'The second beast, the one coming up out of the earth with two horns like a lamb. Named in passing in both series as a separate power in the western world, and taken in these studies to be the United States - but not studied here. It has its own page.',
-		'The image to the beast, and the command to make it. Untouched.',
-		'The mark in the right hand or in the forehead, and the buying and selling. He says a great deal about what kind of thing it must be, and nothing about what it is.',
-		'The name of the beast, the number of his name, and six hundred threescore and six. Asked about the number directly, he deferred it. Neither series reaches it.'
-	],
-	mark: {
-		eyebrow: 'What he will say about the mark',
-		points: [
-			'That it follows from the beast’s identity. If the beast is a political power, the mark is the mark of a political power - which is why he does not expect it to be a religious observance, and says that a Sunday law, if one came, would be interesting without being the mark.',
-			'That it will be universal. Not a local persecution of a particular group, but something no one can buy or sell or operate an institution without, which tests Christians and non-Christians alike.',
-			'That it will not be a debatable point turning on a disputed text. It will be something that anyone with a conscience recognises as contrary to the mind of God - “so direct that even if you are not a Christian you will know”.',
-			'That when it comes, the churches will take it, because institutions exist at the government’s pleasure and will conform. That is the dividing line, and he expects God’s people to leave the denominations in large numbers rather than the denominations to stand - his own included, which he says plainly.'
-		],
-		note: 'He is not certain what it is, and does not claim to be. Where he reaches for an illustration he marks it as one: “without saying that this is what I have in mind, I’m saying that the principles behind this are perfect for illustrating what I mean.”'
-	}
 };
 
 /* ----------------------------------------------------------------- The verdict */
@@ -739,3 +858,204 @@ export const VERDICT = {
 		'What the chapter asks of the people on the other side of that war is in its last line, and it is not a strategy. It is patience, and faith, and the expectation of losing for a while.'
 	]
 };
+
+/* ------------------------------------------------------------------ The woman */
+
+/** The woman: an entity in her own right, and older than any head she has ridden. */
+export const WOMAN = {
+	refs: 'Revelation 17:1-6, 18',
+	quote:
+		'And upon her forehead was a name written, MYSTERY, BABYLON THE GREAT, THE MOTHER OF HARLOTS AND ABOMINATIONS OF THE EARTH.',
+	lede: 'A woman in prophecy is a church. A faithful one is a bride; an unfaithful one is a harlot. This one is not a rider who happens to be religious - she is a religious body, set apart to serve God, that went to the beast instead.',
+	traits: [
+		{
+			term: 'What a woman is',
+			meaning:
+				'I have likened the daughter of Zion to a comely and delicate woman. I have espoused you to one husband, that I may present you as a chaste virgin to Christ. The figure is fixed before Revelation uses it - and so is its opposite: how is the faithful city become an harlot.',
+			refs: 'Jeremiah 6:2 · Isaiah 1:21 · 2 Corinthians 11:2 · Ephesians 5:23-27'
+		},
+		{
+			term: 'She rides what she does not own',
+			meaning:
+				'She sits on the beast; the beast carrieth her. She has no legs of her own in this picture and no horns of her own either. Everything that moves under her belongs to the body she is sitting on.',
+			refs: 'Revelation 17:3, 7'
+		},
+		{
+			term: 'She uses its power on the saints',
+			meaning:
+				'Drunken with the blood of the saints, and with the blood of the martyrs of Jesus. A church cannot execute anybody. It can borrow a state that will - and the kings of the earth have committed fornication with her: the exact word for a covenanted body going to another power.',
+			refs: 'Revelation 17:2, 4, 6'
+		},
+		{
+			term: 'She reigns over the kings she rides',
+			meaning:
+				'That great city, which reigneth over the kings of the earth. The rider steers. That is the whole point of drawing her seated rather than standing alongside.',
+			refs: 'Revelation 17:18'
+		}
+	],
+	reading: [
+		'That is why the papacy, on this reading, belongs with her and not with the animal under her. But she is larger than any one church. The woman here is Christendom and her daughters together - the mother of harlots - a system reaching back past Rome to Babel itself, which has ridden every head in turn.'
+	],
+	end: {
+		refs: 'Revelation 17:16-17',
+		quote:
+			'And the ten horns which thou sawest upon the beast, these shall hate the whore, and shall make her desolate and naked, and shall eat her flesh, and burn her with fire.',
+		note: 'The arrangement does not hold. The horns she used are on the beast, never on her, and they were never hers to keep - so the power she borrowed is the power that turns and destroys her.'
+	}
+};
+
+/* ----------------------------------------------------------------- The parts */
+
+/**
+ * The study is too long to read at one sitting, so /the-beast is the way in
+ * and the chapter itself is read in five parts, in verse order. Each part
+ * ends by pointing at the next.
+ */
+export const BEAST_PARTS = [
+	{
+		id: 'heads',
+		slug: 'seven-heads',
+		href: '/the-beast/seven-heads',
+		kicker: 'Part 01',
+		title: 'Seven heads',
+		titleEm: 'and an eighth',
+		passage: 'Revelation 13:1 · 17:3, 8-11',
+		blurb:
+			'Chapter 17 draws the same beast again and explains it. Seven empires, from Egypt to a Rome that comes back changed, and an eighth that is the beast itself, coming up out of the pit.',
+		intro:
+			'Verse 1 gives the beast seven heads and does not say what they are. Revelation 17 does: it draws the same animal with a woman on its back, and then stops to explain it. This part follows that explanation - what a head is, the seven of them by name, why the list starts at Egypt rather than Babylon, and the eighth that is no head at all.',
+		seo: {
+			title: 'Seven Heads and an Eighth — Revelation 13:1; 17:8-11',
+			description:
+				'The seven heads of the beast read from Revelation 17: heads, mountains and kings as one thing named three ways; Egypt, Assyria, Babylon, Medo-Persia, Greece, Rome and a modified Rome; and the eighth that is the beast itself, ascending out of the bottomless pit.',
+			keywords:
+				'seven heads, seven mountains, seven kings, five are fallen one is, egypt assyria babylon medo-persia greece rome, the eighth king, bottomless pit, was and is not and yet is, revelation 17:10'
+		},
+		contents: [
+			{ id: 'the-picture', label: 'The picture, drawn again' },
+			{ id: 'the-seven-heads', label: 'Heads, mountains, kings' },
+			{ id: 'the-seven-empires', label: 'The seven, by name' },
+			{ id: 'why-not-start-at-babylon', label: 'Why the list starts at Egypt' },
+			{ id: 'the-sea-and-the-pit', label: 'The eighth, and the pit' }
+		]
+	},
+	{
+		id: 'horns',
+		slug: 'horns-and-woman',
+		href: '/the-beast/horns-and-woman',
+		kicker: 'Part 02',
+		title: 'The ten horns',
+		titleEm: 'and the woman',
+		passage: 'Revelation 13:1 · 17:1-7, 12-18',
+		blurb:
+			'Ten horns on the body, not on the heads, with no kingdom until the last hour. A woman riding a power she does not own - and the horns that carry her turning to burn her.',
+		intro:
+			'The heads are the beast’s past. The horns are its last hour, and the woman is the one who has been riding it all along. This part takes the three together, because chapter 17 does: where the horns stand, what the woman is, and how the ride ends.',
+		seo: {
+			title: 'The Ten Horns and the Woman — Revelation 17',
+			description:
+				'The ten horns stand on the beast, not on its heads, and receive power one hour with it at the end. The woman who rides the beast is a religious body using a power she does not own - and the horns turn and burn her.',
+			keywords:
+				'ten horns, ten kings one hour with the beast, horns not on the heads, the woman on the scarlet beast, mystery babylon, mother of harlots, the horns hate the whore, revelation 17:16'
+		},
+		contents: [
+			{ id: 'the-ten-horns', label: 'Ten horns, and not one on a head' },
+			{ id: 'what-the-horns-do', label: 'What the ten do with their hour' },
+			{ id: 'the-woman', label: 'The woman, and what she rides' },
+			{ id: 'how-the-ride-ends', label: 'How the ride ends' }
+		]
+	},
+	{
+		id: 'power',
+		slug: 'power-and-worship',
+		href: '/the-beast/power-and-worship',
+		kicker: 'Part 03',
+		title: 'The dragon’s gift',
+		titleEm: 'and the world’s worship',
+		passage: 'Revelation 13:2-4, 8',
+		blurb:
+			'A body made of Daniel’s animals, the dragon handing over his seat, one head wounded to death and healed, and a whole earth giving its allegiance - including the people who worship nothing.',
+		intro:
+			'With the heads and horns identified, the chapter goes back to verse 2 and carries on. This part reads the body of the beast, the power the dragon gives it, the head that is wounded and healed, and what it means for the whole earth to worship it.',
+		seo: {
+			title: 'The Dragon’s Gift and the World’s Worship — Revelation 13:2-4',
+			description:
+				'Revelation 13:2-4 and 8: the leopard, bear and lion of Daniel in one body, the dragon giving the beast his power and seat, the deadly wound healed, and worship read as allegiance rather than a service.',
+			keywords:
+				'like unto a leopard, feet of a bear, mouth of a lion, the dragon gave him his power and his seat, deadly wound healed, all the world wondered after the beast, who is like unto the beast, worship the beast'
+		},
+		contents: [
+			{ id: 'the-body-of-the-beast', label: 'Four animals in one body' },
+			{ id: 'the-dragon-gave-him-his-seat', label: 'His power, and his seat' },
+			{ id: 'the-deadly-wound', label: 'The deadly wound, healed' },
+			{ id: 'what-worship-means', label: 'What worship means here' }
+		]
+	},
+	{
+		id: 'saints',
+		slug: 'war-on-the-saints',
+		href: '/the-beast/war-on-the-saints',
+		kicker: 'Part 04',
+		title: 'Forty-two months',
+		titleEm: 'and the patience of the saints',
+		passage: 'Revelation 13:5-10',
+		blurb:
+			'The verse usually folded into Daniel 7, read where Revelation puts it. A mouth that blasphemes the way an Assyrian did, a war the saints lose, and two verses addressed to the losing side.',
+		intro:
+			'The second half of the passage is about what the beast says and what it does. It is also where this reading costs the most, because verse 5 is the one most often collapsed into Daniel 7. This part takes the cost openly, then follows the chapter to its last line.',
+		seo: {
+			title: 'Forty-Two Months and the Patience of the Saints — Revelation 13:5-10',
+			description:
+				'Revelation 13:5-10: the forty-two months read as the last crisis rather than the 1,260 years, blasphemy defined from Isaiah 36, and the patience of the saints as an instruction to the people losing the war.',
+			keywords:
+				'forty and two months, mouth speaking great things, blasphemy, rabshakeh, isaiah 36, war with the saints, he that leadeth into captivity, patience and faith of the saints, daniel 7 little horn'
+		},
+		contents: [
+			{ id: 'the-forty-two-months', label: 'Forty-two months' },
+			{ id: 'the-name-of-blasphemy', label: 'What blasphemy means' },
+			{ id: 'the-patience-of-the-saints', label: 'The patience of the saints' }
+		]
+	},
+	{
+		id: 'not',
+		slug: 'what-it-is-not',
+		href: '/the-beast/what-it-is-not',
+		kicker: 'Part 05',
+		title: 'What the beast is not',
+		titleEm: 'and what the chapter is for',
+		passage: 'Revelation 13:1-10',
+		blurb:
+			'Ten readings turned down along the way and the reason for each, and what the whole of it is for.',
+		intro:
+			'The study ends at verse 10. This part gathers what it has turned down, and says what the chapter is for.',
+		seo: {
+			title: 'What the Beast Is Not — Revelation 13',
+			description:
+				'The readings of Revelation 13 the study turns down - the papacy, a single Antichrist, the United Nations, Satan in person - and why; and what the chapter is for.',
+			keywords:
+				'the beast is not the papacy, antichrist, the beast is not the united nations, revelation 13'
+		},
+		contents: [
+			{ id: 'what-the-beast-is-not', label: 'Ten readings turned down' },
+			{ id: 'what-the-chapter-is-for', label: 'What the chapter is for' }
+		]
+	}
+];
+
+/** @param {string} id */
+export const getBeastPart = (id) => BEAST_PARTS.find((part) => part.id === id) ?? null;
+
+/**
+ * Where a part sits in the five, and what sits either side of it.
+ * @param {string} id
+ */
+export function beastPosition(id) {
+	const index = BEAST_PARTS.findIndex((part) => part.id === id);
+	if (index < 0) return null;
+	return {
+		number: index + 1,
+		total: BEAST_PARTS.length,
+		previous: BEAST_PARTS[index - 1] ?? null,
+		next: BEAST_PARTS[index + 1] ?? null
+	};
+}

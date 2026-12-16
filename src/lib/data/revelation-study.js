@@ -99,7 +99,7 @@ export const HARVEST = {
 	here: {
 		reference: 'Revelation 17',
 		body: 'That is where this study now stands.',
-		href: '/beast',
+		href: '/the-beast/horns-and-woman',
 		linkLabel: 'The beast and the woman'
 	}
 };

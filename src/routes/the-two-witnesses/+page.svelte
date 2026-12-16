@@ -398,7 +398,7 @@
                 </a>
                 <a href="/the-little-book" class="doc-sd__btn doc-sd__btn--quiet">The little book</a>
                 <a href="/the-144000" class="doc-sd__btn doc-sd__btn--quiet">The 144,000</a>
-                <a href="/beast" class="doc-sd__btn doc-sd__btn--quiet">The beast</a>
+                <a href="/the-beast" class="doc-sd__btn doc-sd__btn--quiet">The beast</a>
                 <a href="/flashbacks" class="doc-sd__btn doc-sd__btn--quiet">The flashbacks</a>
                 <a href="/symbols" class="doc-sd__btn doc-sd__btn--quiet">The lexicon</a>
             </div>

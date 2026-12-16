@@ -16,7 +16,7 @@
     const HERO_ROUTES = [
         '/faoundations', '/the-kingdom', '/the-beast', '/the-false-prophet',
         '/the-dragon', '/the-little-book', '/the-144000', '/temple-measured', '/the-two-witnesses',
-        '/seals', '/seventh-seal', '/beast', '/videos'
+        '/seals', '/seventh-seal', '/videos'
     ];
     let heroPage = $derived(
         landing || HERO_ROUTES.some((route) => $page.url.pathname.startsWith(route))
@@ -66,7 +66,7 @@
                     title: "Beast's Kingdom",
                     items: [
                         { href: '/the-dragon', label: 'The Dragon' },
-                        // { href: '/the-beast', label: 'The Beast' },
+                        { href: '/the-beast', label: 'The Beast' },
                         // { href: '/the-false-prophet', label: 'The False Prophet'},
                         // { href: '/666', label: '666'}
 

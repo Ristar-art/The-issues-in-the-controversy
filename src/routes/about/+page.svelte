@@ -67,7 +67,7 @@
             title: 'The kingdom of the beast',
             items: [
                 {
-                    href: '/beast',
+                    href: '/the-beast/horns-and-woman',
                     label: 'The beast and the woman',
                     note: 'Revelation 17 - seven heads, ten horns set on the beast and not on the heads, and a woman who rides a power she does not own.'
                 }

@@ -297,7 +297,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
                     </svg>
                 </a>
-                <a href="/beast" class="doc-ch__btn doc-ch__btn--quiet">The mark of the beast</a>
+                <a href="/the-false-prophet#held-over" class="doc-ch__btn doc-ch__btn--quiet">The mark of the beast</a>
             </div>
         </section>
 

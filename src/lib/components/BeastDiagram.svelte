@@ -1,5 +1,8 @@
 <script>
-    import { HEADS } from '$lib/data/beast.js';
+    import { HEADS } from '$lib/data/the-beast.js';
+
+    /** Where the legend's horns and woman entries lead; the heads link within the page. */
+    let { hornsHref = '#the-ten-horns', womanHref = '#the-woman' } = $props();
 
     // The chart the page is built on, redrawn: one body, seven heads sitting on
     // it, ten horns rooted in the same top edge as the heads but well clear of
@@ -153,7 +156,7 @@
 
     <div class="bh__legend">
         <a
-            href="#the-horns"
+            href={hornsHref}
             class="bh__legend-item"
             data-dim={dim('horns')}
             onmouseenter={() => (hovered = 'horns')}
@@ -167,7 +170,7 @@
             </span>
         </a>
         <a
-            href="#the-woman"
+            href={womanHref}
             class="bh__legend-item"
             data-dim={dim('woman')}
             onmouseenter={() => (hovered = 'woman')}
