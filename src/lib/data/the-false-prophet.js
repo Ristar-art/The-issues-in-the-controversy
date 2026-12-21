@@ -12,18 +12,9 @@
  * the first never reaches: the wonders, the image, and the image given life.
  * Between them the page has verses 11 to 15, and it follows them in order.
  *
- * Where the two pull against each other the primary series is kept and the
- * other is noted rather than merged. That happens in one place that matters:
- * what "the earth" means from verse 12 onwards. The primary sitting leans
- * towards the Americas and then says out loud that verse 8 counts against it
- * and that he is not giving a definitive answer. The companion sitting reads
- * it as the new world throughout without raising the problem. Both are on the
- * page, under THE_EARTH_QUESTION, with his own hesitation left in.
- *
  * Verses 16, 17 and 18 - the mark, the buying and selling, and the number -
  * are in neither sitting. One of them stops at 15 by the clock and the other
- * stops at 12. They are listed at the end as held over, not filled in from
- * elsewhere. The number has its own route.
+ * stops at 12. The number has its own route.
  *
  * Several things here are identifications rather than proofs, and he says so
  * himself each time: the United States, the European Union as the healed
@@ -67,10 +58,9 @@ export const WHERE_IT_STANDS = {
 		}
 	],
 	reading: [
-		'Both sittings open the same way, with a plea to come to the chapter without the answer already in hand. “The greatest insights I’ve gained in studying the Bible have been because I dared to question things that I was always taught.” The reformers and the pioneers are not the argument. The Bible is.',
-		'That matters here more than anywhere else in Revelation, because the second beast is the one passage where almost everybody arrives with a conclusion already fitted. The study keeps the conclusion that a long tradition reached - the United States - and throws out most of the road that tradition took to get there.'
+		'Come to the chapter ready to have your assumptions challenged. Some of the deepest truths in Scripture only open up when we are willing to question what we have always been taught. However respected the reformers or the pioneers may be, they do not have the final word. The Bible does.',
+		'That matters here more than anywhere else in Revelation, because the second beast is the one passage where almost everybody arrives with a conclusion already fitted. The approach taken here keeps the conclusion that a long tradition reached - the United States - and throws out most of the road that tradition took to get there.'
 	],
-	note: 'He is explicit that this is not dogma. He holds a short list of things as closed - that Jesus is the Son of God, righteousness by faith - and says that on everything else the door stays open. “If you don’t get out of the box, you’re bound to stay in that narrow space for the rest of your life.”'
 };
 
 /* ----------------------------------------------------------- Verse 10 first */
@@ -78,24 +68,24 @@ export const WHERE_IT_STANDS = {
 export const THE_TEN = {
 	quote: 'He that leadeth into captivity shall go into captivity: he that killeth with the sword must be killed with the sword. Here is the patience and the faith of the saints.',
 	refs: 'Revelation 13:10, KJV',
-	lede: 'Both sittings spend their first twenty minutes here, before the second beast arrives at all. The reason is that this verse decides what kind of expectation you bring to everything after it.',
+	lede: 'Before the second beast arrives at all, this verse decides what kind of expectation you bring to everything after it.',
 	keys: [
 		{
-			term: 'The reading he turns down',
+			term: 'The reading that has been turned down',
 			meaning:
-				'That the verse is a sentence passed on the papacy: it led into captivity, so it went into captivity, taken by Napoleon’s army. His objection is not the Greek. It is that this reading leaves the last line of the verse with nothing to do. Why would that require patience and faith from the saints?',
+				'That the verse is a sentence passed on the papacy: it led into captivity, so it went into captivity, taken by Napoleon’s army. The objection is not the Greek manuscript. It is that this reading leaves the last line of the verse with nothing to do. Why would that require patience and faith from the saints?',
 			refs: 'Revelation 13:10'
 		},
 		{
-			term: 'The reading he takes',
+			term: 'The reading that has been taken',
 			meaning:
-				'“If anyone is meant for captivity, into captivity he will go. If anyone is to be killed by the sword, by the sword he must be killed.” Now the last line follows: it is addressed to the people it is going to happen to. “It’s not a matter of the Greek manuscript. It’s a question of how you understand what you’re looking at.”',
+				'“If anyone is meant for captivity, into captivity he will go. If anyone is to be killed by the sword, by the sword he must be killed.” Now the last line follows: it is addressed to the people it is going to happen to. It’s not a matter of the Greek manuscript. It’s a question of how you understand what you’re looking at.',
 			refs: 'Revelation 13:10'
 		},
 		{
 			term: 'What it rules out',
 			meaning:
-				'An escape. Not a rapture before the trouble, and not a way of surviving it by preparation - land, stores, a place in the hills. “Our safety in the coming crisis is not to run away to different places.”',
+				'An escape. Not a rapture before the trouble, and not a way of surviving it by preparation - land, stores, a place in the hills. Our safety in the coming crisis is not to run away to different places.',
 			refs: 'Revelation 13:10'
 		},
 		{
@@ -106,16 +96,16 @@ export const THE_TEN = {
 		}
 	],
 	reading: [
-		'“Some of us are going to jail. Some of us are going to die. The Bible says it clearly.” He does not soften it and he does not dramatise it. The verse says what it says, and the only thing offered against it is the patience and the faith of the saints.',
-		'The pastoral turn he takes from it is the opposite of fear. “When God Almighty is your friend” you can laugh at the storm and smile at demons; fear of death and of persecution he calls a sign of little faith. “Our safety is in Jesus, not in the earthly resources that we are able to muster.”'
+		'Some of us are going to jail. Some of us are going to die. The Bible says it clearly. The verse says what it says, and the only thing offered against it is the patience and the faith of the saints.',
+		'The pastoral turn that should be taken from it is the opposite of fear. When God Almighty is your friend you can laugh at the storm and smile at demons; fear of death and of persecution is a sign of little faith. Our safety is in Jesus, not in the earthly resources that we are able to muster.'
 	],
-	note: 'This is why the page does not start at verse 11. The study does not either. Whatever the second beast turns out to be, the chapter has already said that the saints are inside what it does, not lifted out above it.'
+	note: 'The point is this: whoever the second beast proves to be, the chapter has already made clear that the saints will not be lifted out of its reach. They will be here, in the middle of what it does.'
 };
 
 /* ------------------------------------------------------------- Not a man */
 
 export const NOT_A_MAN = {
-	lede: 'Before any identification is attempted, one thing is settled: the thing being identified is not a person.',
+	lede: 'Before any identification is attempted, one thing need to be settled: the thing being identified is not a person.',
 	items: [
 		{
 			term: 'What a beast is',
@@ -132,21 +122,21 @@ export const NOT_A_MAN = {
 		{
 			term: 'So the false prophet is not a man either',
 			meaning:
-				'“These two beasts are not individuals, they are kingdoms or they are empires.” The widely held picture - an Antichrist who appears at the end and a miracle-working prophet at his side telling the world to worship him - has no symbol behind it.',
+				'These two beasts are not individuals, they are kingdoms or they are empires. The widely held picture - an Antichrist who appears at the end and a miracle-working prophet at his side telling the world to worship him - has no symbol behind it.',
 			refs: 'Revelation 13:11; Revelation 19:20'
 		},
 		{
 			term: 'And it is not a church',
 			meaning:
-				'A religious power is drawn as a woman in this book, never as a beast. The beast in Daniel is always political. That rules out the reading that makes the second beast a religious body - which is the reading he himself was taught, and held for years.',
+				'A religious power is drawn as a woman in this book, never as a beast. The beast in Daniel is always political. That rules out the reading that makes the second beast a religious body - which is the reading those of Adventist background are taught.',
 			refs: 'Revelation 17:3-5'
 		}
 	],
 	reading: [
-		'He is not casual about disagreeing with the majority here. Millions of sincere Christians are waiting for a man, and he says so before he says the reading is nonsensical. What he will not do is let an image that scripture has defined be redefined by expectation.',
-		'The second sitting puts the same rule as a method rather than a conclusion: “God is not careless in what he’s saying.” If the book uses two words, it means two things. If it names an animal that Daniel has already decoded, the decoding stands.'
+		'Unfortunatly, millions of sincere Christians are waiting for a man, dispite this reading being nonsensical. The image that scripture has defined cannot be redefined by expectation.',
+		'God is not careless in what he’s saying. If the book uses two words, it means two things. If it names an animal that Daniel has already decoded, the decoding stands.'
 	],
-	note: 'This single rule does most of the work on this page. Nearly every reading turned down later is turned down because it needs a beast to mean something other than a political power.'
+	note: 'This single rule does most of the work in this reading. Nearly every reading turned down later is turned down because it needs a beast to mean something other than a political power.'
 };
 
 /* --------------------------------------------------------- Sea and earth */
@@ -182,10 +172,10 @@ export const SEA_AND_EARTH = {
 		}
 	],
 	reading: [
-		'“When God deliberately gives you two different locations, the sea and in the earth, he’s saying something. It’s not coincidence.” That is the whole of the argument at this stage, and he presents it as a clue rather than a proof - the first of several pointers that have to agree before anything is named.',
-		'There is a qualification he makes carefully. The Bible is not a world history and does not pretend to be. It follows the nations that bore on God’s purposes and on the development of the gospel, which is why great civilisations elsewhere are simply absent from it. “There’s nothing about this beast that involves what today is 50% of the world.” The new world enters the record later, as Christianity moves into it.'
+		// '“When God deliberately gives you two different locations, the sea and in the earth, he’s saying something. It’s not coincidence.” That is the whole of the argument at this stage, and he presents it as a clue rather than a proof - the first of several pointers that have to agree before anything is named.',
+		'When reading this part the Bible, there are some considerations that must taken seriously. The Bible is not a world history and it does not pretend to be. It follows the nations that bore on God’s purposes and on the development of the gospel, which is why great civilisations elsewhere are simply absent from it. There’s nothing about this beast that involves what today is 50% of the world. The new world enters the record later, as Christianity moves into it.'
 	],
-	note: 'The companion sitting makes one more distinction out of the same verse. The first beast has seven heads - a panorama of empires across millennia. The second has one. “A single empire or a single great kingdom... one moment of time that is going to come into being, blaze, live and then die. No other head.”'
+	note: 'One the things to take note of is that the first beast has seven heads - a panorama of empires across millennia. The second has one. A single empire or a single great kingdom - one moment of time that is going to come into being, blaze, live and then die. No other head.'
 };
 
 /* ----------------------------------------------------------- Which power */
@@ -202,7 +192,7 @@ export const WHICH_POWER = {
 		{
 			term: 'Empire, not kingdom',
 			meaning:
-				'“An empire is a nation that controls other nations.” On that definition the United States qualifies, and he names the territories. It is smaller than Babylon, Persia, Greece, Rome or Britain were in reach - but it is the only thing of the kind the new world has produced.',
+				'“An empire is a nation that controls other nations.” On that definition the United States qualifies. It is smaller than Babylon, Persia, Greece, or Rome were in reach - but it is the only thing of the kind the new world has produced.',
 			refs: 'Daniel 7:23'
 		},
 		{
@@ -214,52 +204,50 @@ export const WHICH_POWER = {
 		{
 			term: 'What is left',
 			meaning:
-				'“There’s only one power in the new world that has that kind of influence and that kind of power... the United States of America.” He puts it as the only candidate rather than as a discovery.',
+				'There’s only one power in the new world that has that kind of influence and that kind of power; the United States of America. It the only candidate considering the its impact in the Christian world.',
 			refs: 'Revelation 13:11'
 		}
 	],
 	reading: [
-		'He invites the objection rather than closing it off: “if anybody can suggest any country that fits better...” Nobody in either sitting does. His own summary keeps the honest shape of the argument - “I think when you put all the pointers together, it’s difficult to escape the idea that we are looking at the United States of America.”',
-		'What he will not do is arrive here from the news. The traditional teaching is that the second beast is America, and specifically American Protestantism, and the last few years have made that look prophetic to a lot of people. He treats that as a danger rather than a confirmation: “it’s not safe to take that position when you’re looking at the Bible... look at what are the biblical principles and then you make a decision, and don’t watch the news, because the news comes and goes.”'
-	],
-	note: 'His illustration of the danger is from inside his own tradition. In the nineteen-seventies, with John Paul II newly in office, everybody he knew was certain a Sunday law was weeks away. It was not. Reading the prophecy by the headlines gets the headline right and the prophecy wrong.'
+		'Objections are always welcome to this understanding. if anybody can suggest any country that fits better, it could only be a good thing. So far, it has been difficult to escape the idea that this power is the United States of America.',
+		'It is also unwise to arrive here from the news. The traditional teaching is that the second beast is America, and specifically American Protestantism, and the last few years have made that look prophetic to a lot of people. However this is a danger rather than a confirmation: it’s not safe to take that position when you’re looking at the Bible; it is safer to look at what the biblical principles are and then make a decision, rather than to watch the news, because the news comes and goes.'
+	]
 };
 
 /* ------------------------------------------------- Not in the prophecy */
 
 export const NOT_IN_THE_PROPHECY = {
-	lede: 'A long stretch of the first sitting is spent on powers that are plainly shaping the world and are plainly not in this chapter. The distinction he draws is the useful part.',
+	lede: 'Ther are powers that are plainly shaping the world and are plainly not in this chapter. Here are some of the distinction that can be drawn.',
 	items: [
 		{
 			term: 'China',
 			meaning:
-				'“I cannot find China in these prophecies.” Enormous, and rising, and almost absent from the development of Christianity, which is what these visions track. There are two beasts in the chapter, and neither of them is China.',
+				'China cannot be found in these prophecies. It is enormous, and rising, and almost absent from the development of Christianity, which is what these visions track. There are two beasts in the chapter, and neither of them is China.',
 			refs: 'Revelation 13:1, 11'
 		},
 		{
 			term: 'Islam',
 			meaning:
-				'He grants it is the most militant movement in the world for global dominance, and he has looked hard at the suggestion that the king of the south in Daniel 11 is Islam. He does not see it. “I’m not going to say it isn’t” - but he is leaning the other way.',
+				'It is arguably the most militant movement in the world for global dominance, and there are some that are suggesting that the king of the south in Daniel 11 is Islam. How they came to that conclusion is hard to understand, and can be looked further into.',
 			refs: 'Daniel 11:40'
 		},
 		{
 			term: 'Israel',
 			meaning:
-				'Raised in the form that is usually raised - that Israel has taken over America. His answer is a rule rather than a denial: “there is a difference between something having a strong influence and being significant enough to be placed in the prophecy.”',
+				'Raised in the form that is usually raised - that Israel has taken over America. However, there is a difference between something having a strong influence and being significant enough to be placed in the prophecy.',
 			refs: 'Revelation 13:11-12'
 		},
 		{
 			term: 'Hinduism and Buddhism',
 			meaning:
-				'Both capable of persecution, and Buddhist persecution in Myanmar is named. Neither appears in the vision. The coming crisis in this chapter is aimed at Christians, which is what fixes which powers are in frame.',
+				'Both capable of persecution, Buddhist persecution in Myanmar for example. Hoever neither appears in the vision. The coming crisis in this chapter is aimed at Christians, which is what fixes which powers are in frame.',
 			refs: 'Revelation 13:7'
 		}
 	],
 	reading: [
-		'The positive reason he gives for why these two and no others: “Europe and America. These are the strongholds of Christianity.” The conflict will reach everywhere, but it grows out of those two centres, and the prophecy draws the two powers that stand over them.',
-		'And the discipline he draws from it: “we can say that Islam is influencing the beast... but we can say this because we are looking at global affairs, not from prophecy. When we interpret the prophecy we must be strict to what the prophecy is saying.” Influence is a fact about the world. Being in the vision is a different claim, and it needs the vision’s own evidence.'
-	],
-	note: 'One thing he leaves openly unfinished: how the beast of Revelation 13 relates to the little horn of Daniel 7. He has an answer and says it does not satisfy him. He is waiting for a clearer one.'
+		'There is a good reason reason for choosign these two powers and no others: “Europe and America.” These are the strongholds of Christianity. The conflict will reach everywhere, but it grows out of those two centres, and the prophecy draws the two powers that stand over them.',
+		// 'And the discipline he draws from it: “we can say that Islam is influencing the beast... but we can say this because we are looking at global affairs, not from prophecy. When we interpret the prophecy we must be strict to what the prophecy is saying.” Influence is a fact about the world. Being in the vision is a different claim, and it needs the vision’s own evidence.'
+	]
 };
 
 /* ------------------------------------------------------------ Lamb horns */
@@ -272,47 +260,47 @@ export const LAMB_HORNS = {
 		{
 			term: 'The Lamb is Jesus',
 			meaning:
-				'There is no ambiguity about that symbol anywhere in the book - the Lamb stands before the throne from chapter 5 on. So the second beast’s outward appearance is a Christ-like one. “It has the look of Jesus outwardly. It seems to be embracing Christian principles, but it has the heart of Satan.”',
+				'There is no ambiguity about that symbol anywhere in the book - the Lamb stands before the throne from chapter 5 on. So the second beast’s outward appearance is a Christ-like one. It has the look of Jesus outwardly. It seems to be embracing Christian principles, but it has the heart of Satan.',
 			refs: 'Revelation 5:6'
 		},
 		{
 			term: 'Not a decline',
 			meaning:
-				'The common reading is that America began lamb-like and gradually became dragon-like. He is not persuaded by the sentence itself: “it has two horns like a lamb and speaks as a dragon, which means that right from the start it has these dragon principles.”',
+				'The common reading is that America began lamb-like and gradually became dragon-like. This is contradicted by the sentence itself: “it has two horns like a lamb and speaks as a dragon,” meaning that the dragon had these principles right from the start.',
 			refs: 'Revelation 13:11'
 		},
 		{
 			term: 'Why that has to be so',
 			meaning:
-				'Satan offered Jesus all the kingdoms of the world and said the glory of them was delivered to him to give to whom he will. He was telling the truth. “The only way you can become great in the world is when you have submitted yourself to the control of the principles of Satan.”',
+				'Satan offered Jesus all the kingdoms of the world and said the glory of them was delivered to him to give to whom he will. He was telling the truth. The only way a person can become great in the world is when they have submitted themselves to the control of the principles of Satan.',
 			refs: 'Luke 4:5-7'
 		},
 		{
 			term: 'The three pointers together',
 			meaning:
-				'Supreme political and military power in its region; the principles of the dragon; and a lamb-like appearance. Any one of them alone proves little. “The third point, when you combine it with the other two, is where you can’t get away.”',
+				'Supreme political and military power in its region; the principles of the dragon; and a lamb-like appearance. Any one of them alone proves little. Taken together with the first two, the third point makes the conclusion to which this power could be inescapable: it is the United States of America.',
 			refs: 'Revelation 13:11-12'
 		}
 	],
 	reading: [
-		'He is careful to say he is not anti-American, and he grants the history that earned the lamb’s face: a refuge for the persecuted, religious liberty written into the founding, the home of the free. That appearance is real. It is also, on this reading, the thing the verse is pointing at - “it gives you more as a matter of a disguise.”',
-		'Then he generalises past America. “Maybe what God is saying to us is that there’s no nation on this earth that ever can be a Christian nation.” A nation is Christian only if the people in it are born again, and no nation’s population is. Even Israel, with laws given by God, was never a godly nation. Inherent in worldly politics is a principle of the dragon, whoever is holding office.',
-		'Which makes the evangelical idea that America is a new Israel, a new favoured people, the thing he treats as most dangerous in the whole discussion. “The idea that God still deals with nations on a national basis - those days are done away with and gone.”'
-	],
-	note: 'A group member put the other half of it: the founders were largely deists and masons, so the God-language in the founding documents was itself part of the appearance. “Why call it a false prophet? Because it seems Christian, but the ideologies weren’t Christian.”'
+        'It is important to understand that this is not a campaign against America. The same spirit at work in America is found in every political power in the world. America simply happens to hold a position significant enough that God chose to include it in this prophecy.',
+        'America earned its lamb-like face because it became a refuge for the persecuted. Religious liberty was written into its founding, and it became the land of the free. That appearance is real. Altimatly, though, it works as a disguise.',
+		'Maybe the biggest lesson in all this is that there’s no nation on this earth that ever can be a Christian nation. A nation is Christian only if the people in it are born again, and no nation’s population is. Even Israel, with laws given by God, was never a godly nation. Inherent in worldly politics is a principle of the dragon, whoever is holding office.',
+		'Which makes the evangelical idea that America is a new Israel, a new favoured people, one of the most dangerous ideas ther is. The idea that God still deals with nations on a national basis is false - those days are done away with and gone.'
+	]
 };
 
 /* ---------------------------------------------------------- The two horns */
 
 export const THE_TWO_HORNS = {
-	lede: 'And then the detail he cannot place. Asked directly what the two horns are, he says he does not know, and walks through the answers he has given up.',
+	lede: 'The two horns are hard to place. If the United States of America is the second beast, the false prophet, it is not obvious what they could represent. Several ideas have been explored, though none has proved convincing.',
 	points: [
-		'Republicanism and Protestantism - the traditional pair, read as the two founding principles of the American system. He does not hold it: a horn in Daniel is a kingdom, not a principle, and the whole page depends on keeping that scale consistent.',
+		'Republicanism and Protestantism. This is the traditional reading, which takes the horns as the two founding principles of the American system. The objection is that a horn in Daniel is a kingdom, not a principle, and this whole study depends on keeping that scale consistent.',
 		'The two political parties. Rejected on the same ground. They are divisions of opinion inside one country, not two kingdoms - “they’re the same country.”',
-		'The United States and Canada, as two powers acting as one. This was his own previous suggestion, and he regards current events as having killed it: the relationship has been alienated rather than merged.',
-		'So the honest position is no position. “At the moment my previous suggestion appears to be shot to pieces... I am a little bit up in limbo now about those two horns.”'
+		'The United States and Canada, seen as two powers acting as one. The difficulty is that in recent years the two countries have drifted apart rather than drawn closer together.',
+		// 'So the honest position is no position. “At the moment my previous suggestion appears to be shot to pieces... I am a little bit up in limbo now about those two horns.”'
 	],
-	note: 'It is worth seeing what he does not do here. The identification of the beast does not get softened to make the horns fit, and the horns do not get assigned a meaning to complete the set. The gap is left open with a label on it.'
+	note: 'The identification of the beast should not be softened to make the horns fit, and the horns should not be given a meaning just to complete the picture. For now, the question is left open and acknowledged as unanswered.'
 };
 
 /* --------------------------------------------------------- Dragon speech */
@@ -344,8 +332,7 @@ export const DRAGON_VOICE = {
 				'Deception, before force. He is the deceiver of the whole world before he is the accuser or the destroyer, and a power that looks like a lamb and speaks like him is deception in its exact form.',
 			refs: 'Revelation 12:9'
 		}
-	],
-	note: 'He does not claim to know the content of the dragon speech - what the system says that gives it away. He argues the heart from the voice, and leaves the specifics to the part of the chapter that is still ahead of him.'
+	]
 };
 
 /* --------------------------------------------------------------- Before him */
@@ -364,13 +351,13 @@ export const BEFORE_HIM = {
 		{
 			term: 'Not a succession',
 			meaning:
-				'“This is not saying, all right, the first beast had his chance, and then he came to his end, and then the second beast took over. That’s not what it is saying.” Both beasts are alive and operating at the same time, in two parts of the world.',
+				'The verse does not describe the first beast having its turn, coming to an end, and the second beast then taking over. Both beasts are alive and at work at the same time, in two different parts of the world.',
 			refs: 'Revelation 13:12'
 		},
 		{
 			term: 'Where the power comes from',
 			meaning:
-				'All the power of the first beast is the power the dragon gave it - his power, his seat, and great authority. Which means the second beast is running on the same current. “Whatever you saw happening through the power of Babylon, Medo-Persia, Greece, Rome, it’s the same power that is now being exercised.”',
+				'All the power of the first beast is the power the dragon gave it - his power, his seat, and great authority. Which means the second beast is running on the same current. The same power that was seen at work through Babylon, Medo-Persia, Greece and Rome is the power now being exercised.',
 			refs: 'Revelation 13:2'
 		},
 		{
@@ -382,9 +369,8 @@ export const BEFORE_HIM = {
 	],
 	reading: [
 		'Satan himself is not the actor in any of this. He does not intervene personally - no lightning bolts, no energy balls, and God does not permit it. He works on hearts and plants principles, and then uses whatever power has taken them up. He has done it through a serpent, and through every empire since.',
-		'The companion sitting is asked whether the wound has to be healed before any of this can happen, since the verse names the first beast as the one whose deadly wound was healed. He calls it a hard question and answers it: the wound is the fragmenting of the Roman empire from the fifth century - a beast exists as a cohesive kingdom, and once fragmented it no longer exists as the beast. Charlemagne and Napoleon tried to mend it by conquest and failed. The European Union is “the closest Europe has ever come to a reunified empire”, and weak in precisely the way Daniel described: the strength of iron and the brittleness of clay, mingled but not cleaving. “I think it already happened.”'
-	],
-	note: 'That last identification is one he marks as his own view rather than a demonstration, and the two series behind the companion page do not agree on it either. It is here because verse 12 names the healed wound, not because the page needs it settled.'
+		// 'The companion sitting is asked whether the wound has to be healed before any of this can happen, since the verse names the first beast as the one whose deadly wound was healed. He calls it a hard question and answers it: the wound is the fragmenting of the Roman empire from the fifth century - a beast exists as a cohesive kingdom, and once fragmented it no longer exists as the beast. Charlemagne and Napoleon tried to mend it by conquest and failed. The European Union is “the closest Europe has ever come to a reunified empire”, and weak in precisely the way Daniel described: the strength of iron and the brittleness of clay, mingled but not cleaving. “I think it already happened.”'
+	]
 };
 
 /* ----------------------------------------------------------- Why a prophet */
@@ -401,13 +387,13 @@ export const WHY_PROPHET = {
 		{
 			term: 'The counter-example',
 			meaning:
-				'“The greatest prophet of all, according to Jesus, never did any miracles. And yet he was a prophet.” John the Baptist foretold almost nothing - one line about baptising with the Holy Ghost and with fire - and Christ called him the greatest born of women.',
+				'According to Jesus, the greatest prophet of all performed no miracles, yet he was still a prophet. John the Baptist foretold very little, little more than a single line about baptising with the Holy Ghost and with fire, and still Christ called him the greatest among those born of women.',
 			refs: 'Matthew 11:11; John 10:41'
 		},
 		{
 			term: 'What a prophet actually is',
 			meaning:
-				'Two things: he receives his message from somebody else, and his work is to turn attention onto that somebody. “John the Baptist is not just a prophet. He’s Jesus’s prophet. His entire prophetic ministry was to say, look at Jesus.”',
+				'Two things: he receives his message from somebody else, and his work is to turn attention onto that somebody. John the Baptist was not simply a prophet, he was the prophet of Jesus. The whole purpose of his ministry was to say, look to Jesus.',
 			refs: 'John 1:29-36'
 		},
 		{
@@ -418,47 +404,45 @@ export const WHY_PROPHET = {
 		}
 	],
 	reading: [
-		'The word false is doing the other half of the work. A true prophet gets his message from God; this one does not, and the one he points to is not Christ. He is the photographic negative of John - “an emissary, an ambassador who brings glory to the first beast.”',
+		'The word false is doing the other half of the work. A true prophet gets his message from God; this one does not, and the one he points to is not Christ. This power is the photographic negative of John the Baptist: an emissary and ambassador who brings glory to the first beast.',
 		'What that does to the page is considerable. The title stops being evidence that the power is religious, and starts being a description of its function: a mouthpiece that goes before the face of another and asks the world to fall in behind it. A political empire can do that, and on this reading is doing it.'
 	],
-	note: 'One of the group put it in a sentence during the companion sitting: John pointed to Christ, and the false prophet points to the first beast. Same office, opposite direction.'
+	note: 'John pointed to Christ, and the false prophet points to the first beast. Same office, opposite direction.'
 };
 
 /* ------------------------------------------------------------- The worship */
 
 export const THE_WORSHIP = {
-	lede: 'There is an obvious objection to all of it, and he puts it himself: America does not ask anybody to admire Europe. It asks the world to follow America.',
+	lede: 'There is an obvious objection to all of it: America does not ask anybody to admire Europe. It asks the world to follow America.',
 	keys: [
 		{
 			term: 'What worship is not',
 			meaning:
-				'Not shrines, incense, prayers or bowing. Nobody in this chapter is described doing any of that, and the people who would are a tiny minority of the world. “Revelation is dealing with the subtle spiritual implications.”',
+				'This worship is not a matter of shrines, incense, prayers or bowing down. The chapter does not describe anyone doing these things, and only a small fraction of the world ever would. What Revelation has in view is something far more subtle and spiritual.',
 			refs: 'Revelation 13:4'
 		},
 		{
 			term: 'What worship is',
 			meaning:
-				'Allegiance, shown by obedience. “We worship God by obedience to God.” And conversely: “the one that you yield yourself to, to obey above God - that person is who you worship.” Worshipping the dragon means accepting his principles and building on them.',
+				'Allegiance, shown by obedience. We worship God by obeying God. In the same way, whoever you yield yourself to and obey above God is the one you truly worship. Worshipping the dragon means accepting his principles and building on them.',
 			refs: 'Revelation 13:4, 8'
 		},
 		{
 			term: 'How it works secondhand',
 			meaning:
-				'“There is some way in which America will promote principles that came from Europe... it is not telling anybody to worship Europe, but in a secondhand way it is bringing worship to Europe. It is following the lead of Europe.”',
+				'In some way, America will promote principles that came from Europe. It tells no one to worship Europe, yet by following Europe’s lead it brings worship to Europe secondhand.',
 			refs: 'Revelation 13:12'
 		},
 		{
 			term: 'What the principle is',
 			meaning:
-				'Not military supremacy and not economic weight - America wants those for itself. Something in the first beast’s system that stands in defiance of God, which the second beast takes up and pushes on everybody else. He will not name it yet; it belongs with the mark.',
+				'Not military supremacy and not economic weight - America wants those for itself. Something in the first beast’s system that stands in defiance of God, which the second beast takes up and pushes on everybody else.',
 			refs: 'Revelation 13:12, 16'
 		}
 	],
 	reading: [
-		'The one example he offers, he hedges before he gives it: “I’m in no way saying that this is it.” Evolution came out of Europe, out of an Englishman, and is embedded in American education and exported from there - a European principle that America carries to the world without ever naming its origin. He offers it to show the shape of the thing, not to identify it.',
-		'The companion sitting reaches the same place from the geography. The first beast is strong in the old world and weaker in the new. In the half of the world where its influence is thin, the second beast exerts the first beast’s power and brings that half into line. Same principle, delivered by the power that half of the world actually listens to.'
-	],
-	note: 'Both sittings leave the principle unnamed on purpose. It is the content of the mark, and the mark is the part neither of them reaches.'
+		'One possible example is evolution, which came out of Europe, from an Englishman, and is embedded in American education and exported from there - a European principle that America carries to the world without ever naming its origin. This shows the shape of the thing; it is not a firm identification.'
+	]
 };
 
 /* ------------------------------------------------------------- The wonders */
@@ -466,18 +450,18 @@ export const THE_WORSHIP = {
 export const THE_WONDERS = {
 	quote: 'And he doeth great wonders, so that he maketh fire come down from heaven on the earth in the sight of men.',
 	refs: 'Revelation 13:13, KJV',
-	lede: 'He warns that he is about to be controversial, and he is - this is where he parts company with the interpretation he grew up on.',
+	lede: 'What follows may be controversial, because this is where the study departs from the traditional interpretation.',
 	keys: [
 		{
 			term: 'The default is symbolic',
 			meaning:
-				'Four living creatures, seven lamps, a slain Lamb standing, four horses, souls under an altar. Nobody reads those literally. “Revelation is absolutely a book of symbols” - so the burden falls on anyone who wants the fire to be real fire.',
+				'Four living creatures, seven lamps, a slain Lamb standing, four horses, souls under an altar. Nobody reads those literally. Revelation is clearly a book of symbols, so the burden falls on anyone who wants the fire to be real fire.',
 			refs: 'Revelation 4:6-8; Revelation 5:6; Revelation 6:9'
 		},
 		{
-			term: 'The reading he abandoned',
+			term: 'The reading that has been abandoned',
 			meaning:
-				'That these are literal miracles performed by television evangelists, the second beast being American Protestantism. He held it for years. It fails on the same rule as everything else: a beast is a political empire, and this beast is the one doing the wonders.',
+				'One view holds that these are literal miracles performed by television evangelists, with American Protestantism as the second beast. It fails by the same rule applied throughout: a beast is a political empire, and it is this beast that performs the wonders.',
 			refs: 'Revelation 13:13'
 		},
 		{
@@ -489,14 +473,14 @@ export const THE_WONDERS = {
 		{
 			term: 'What a wonder does',
 			meaning:
-				'This is the hinge of his reading. “Miracles impress people. Miracles cause people to put down their defence” and turn their attention wherever it is directed. So the question is not what the fire is, but what it accomplishes - and what it accomplishes is compliance.',
+				'This is the hinge of the whole reading. Miracles impress people and lead them to lower their defences, so that their attention turns wherever it is directed. So the question is not what the fire is, but what it accomplishes - and what it accomplishes is compliance.',
 			refs: 'Revelation 13:13-14'
 		}
 	],
 	reading: [
-		'So the wonders are events: things done by this power, on a scale and with a drama that disarms people and moves them into line. “It amazes you to the point where you say, this is irresistible, I submit.” Not a trick performed on a stage, but something happening to a whole population at once.',
-		'He then gives examples, and he fences them before and after. He says plainly that he does not know whether these things are what they appear to be, and that he speaks carefully because the platform removes videos. What he lists is the pattern he is pointing at: the run of mass shootings, the response to the recent health crisis - in which, he says, people asked their governments to take away their own rights and to lock up their neighbours - and, further back, the Twin Towers. “I don’t know if this is real or a hoax or a setup.”',
-		'The point he draws from them is not about any one event. It is about what followed. Severe restrictions were accepted, and the governments that imposed them were re-elected. “The majority of the people are with the system; the majority of the people have been deceived.” He describes his own position on this as living on the fringes: “not a great conspiracy theorist, but I believe in some of them.”'
+		'So the wonders are events: things done by this power, on a scale and with a drama that disarms people and moves them into line. People are so amazed that they find it irresistible and submit. Not a trick performed on a stage, but something happening to a whole population at once.',
+		'Examples of the pattern include the run of mass shootings, the response to the recent health crisis, during which many people asked their governments to restrict their own rights and to confine their neighbours, and, further back, the fall of the Twin Towers. No claim is made here that any of these was a hoax or a setup.',
+		'The point is not about any one event but about what followed. Severe restrictions were accepted, and many of the governments that imposed them were re-elected. Most people stand with the system, having been deceived.'
 	],
 	note: 'These are his illustrations, offered as illustrations. The claim the page is carrying is the mechanism - that the wonders are events which move a population to submit - not any particular identification of which events they were.'
 };
@@ -517,7 +501,7 @@ export const THE_IMAGE = {
 		{
 			term: 'Who builds it',
 			meaning:
-				'Not a dictator who seizes it. The people. “Americans are persuaded to create a similar system in America - a democracy, not a dictatorship.” The false prophet says to them that dwell on the earth that they should make it.',
+				'The system is not seized by a dictator but made by the people. Americans are persuaded to set up a similar system in their own country, through democracy rather than dictatorship. The false prophet tells those who dwell on the earth that they should make it.',
 			refs: 'Revelation 13:14'
 		},
 		{
@@ -529,7 +513,7 @@ export const THE_IMAGE = {
 		{
 			term: 'What it ends up being',
 			meaning:
-				'“A system of government that follows the same principles that existed in Europe in the time when it persecuted people - that has the power to take away your liberty, to persecute people because of your loyalty to the principles of God.”',
+				'It is a system of government built on the same principles that existed in Europe when it persecuted people, with the power to take away liberty and to persecute people for their loyalty to the principles of God.',
 			refs: 'Revelation 13:14-15'
 		}
 	],
@@ -546,7 +530,7 @@ export const THE_LIFE = {
 		{
 			term: 'Given life',
 			meaning:
-				'“It is not just a token system, not a paper government. It will have teeth.” An arrangement with the actual capacity to do what the old system did, rather than the form of it on paper.',
+				'This is no token system or paper government: it will have teeth. It will have the real capacity to do what the old system did, not merely its outward form.',
 			refs: 'Revelation 13:15'
 		},
 		{
@@ -558,7 +542,7 @@ export const THE_LIFE = {
 		{
 			term: 'And it kills',
 			meaning:
-				'He weighs the symbolic reading and comes down the other way: “there are so many references in the book of Revelation, in different settings, of God’s people being killed, that I’m tempted to believe that this is a literal statement.”',
+				'The symbolic reading has been weighed, but the evidence leans the other way. Revelation refers so often, and in so many different settings, to God’s people being killed that this statement is probably to be taken literally.',
 			refs: 'Revelation 12:11; Revelation 13:10; Revelation 14:12'
 		},
 		{
@@ -569,34 +553,9 @@ export const THE_LIFE = {
 		}
 	],
 	reading: [
-		'He admits he finds it hard to credit - that the most advanced civilisation on earth would execute its own citizens over a point of conscience. Then he says the recent crisis changed his mind about what is credible: not what the authorities did, but what ordinary people said they wanted done to those who would not comply. “I was blown away.” On his reading the demand will come from below before it comes from above.',
-		'“Human beings are only civilised when there’s not a crisis.” Human nature is not converted by peace, only subdued by it. He puts the Lamentations picture beside it - the tender and delicate woman who ate her own children in the siege - as God’s own account of what the respectable become when the pressure is sufficient.',
-		'And he notes how fast a society can move. Things he never expected to see in law or in a school curriculum arrived, as he puts it, overnight. Whatever else is uncertain, the speed is not the implausible part.'
-	],
-	note: 'This is where the companion sitting stops, by the clock rather than by the argument. The verse it stops on is the one the whole chapter has been building towards, and the next verse is the one everybody wants.'
-};
-
-/* ----------------------------------------------------- What the earth means */
-
-export const THE_EARTH_QUESTION = {
-	lede: 'One question runs underneath verses 12 to 15 and is not settled in either sitting: from verse 12 onwards, does “the earth” still mean the new world, or has it widened to the whole planet?',
-	versions: [
-		{
-			term: 'Still the Americas',
-			meaning:
-				'The word was given a location in verse 11 and ought to keep it. On this reading the crisis of verses 12 to 15 is an American crisis in the first place - the second beast works on the half of the world it stands in, while the first beast does its work in the old world. “I lean in the direction of saying this is referring to a crisis in the Americas.”',
-			refs: 'Revelation 13:11-14'
-		},
-		{
-			term: 'The whole world',
-			meaning:
-				'Verse 8 has already said that all that dwell upon the earth shall worship him, and verse 7 gives the first beast power over all kindreds and tongues and nations. He raises this against his own lean: “that kind of defeats what I’m saying.”',
-			refs: 'Revelation 13:7-8'
-		}
-	],
-	reading: [
-		'He gives no verdict. “I’m not going to give a definitive answer... something to think about - maybe looking at it in this coming week, the ideas can be more strongly cemented.” The companion sitting reads the earth as the new world all the way through and never raises the objection, so it is not a resolution so much as the same lean without the hesitation attached.',
-		'It is left open on this page for the same reason he left it open: the answer changes the scale of verses 14 and 15 considerably, and nothing in either sitting settles it.'
+		'It may seem hard to believe that the most advanced civilisation on earth would execute its own citizens over a point of conscience. The recent health crisis, however, showed what is possible, not so much in what the authorities did as in what ordinary people said should be done to those who would not comply. The demand is likely to come from below before it comes from above.',
+		'People remain civilised only as long as there is no crisis. Peace does not convert human nature; it merely restrains it. Lamentations describes a siege in which tender and delicate women ate their own children, showing what even respectable people can become when the pressure is great enough.',
+		'Society can also change very quickly. Things once thought unimaginable have appeared in law and in school curricula almost overnight. Whatever else is uncertain, the speed of such change is not hard to believe.'
 	]
 };
 
@@ -608,12 +567,12 @@ export const REJECTED = {
 		{
 			claim: 'The false prophet is a man, working miracles at the Antichrist’s side.',
 			fails:
-				'Daniel defines the symbol twice: these great beasts are four kings, and the fourth beast is the fourth kingdom upon earth. “These two beasts are not individuals, they are kingdoms or they are empires.” A biography cannot be a beast, and neither can it be a seven-headed one.'
+				'Daniel defines the symbol twice: these great beasts are four kings, and the fourth beast is the fourth kingdom upon earth. The two beasts are therefore not individuals but kingdoms or empires. A single person’s life cannot make up a beast, let alone a seven-headed one.'
 		},
 		{
 			claim: 'The second beast is American Protestantism, or the churches of America.',
 			fails:
-				'This is the reading he was taught and used to hold. It needs a beast to stand for a religious body, and in this prophecy a religious body is drawn as a woman. Current events make it tempting, which is exactly why he distrusts it: “don’t watch the news, because the news comes and goes.”'
+				'This is a traditional reading, but it requires a beast to stand for a religious body, and in this prophecy a religious body is pictured as a woman. Current events make the reading tempting, which is exactly why it should be treated with caution: the news comes and goes.'
 		},
 		{
 			claim: 'He is called the false prophet because he predicts things, or because he works miracles.',
@@ -628,12 +587,12 @@ export const REJECTED = {
 		{
 			claim: 'America was lamb-like once and became dragon-like later.',
 			fails:
-				'The verse puts both in one breath, as description rather than sequence. “Right from the start it has these dragon principles.” The lamb is the appearance; the dragon is the heart that was always under it.'
+				'The verse puts both in one breath, as description rather than sequence. These dragon principles are present right from the start. The lamb is the appearance; the dragon is the heart that was always under it.'
 		},
 		{
 			claim: 'America is a Christian nation - a new Israel, with a special national standing before God.',
 			fails:
-				'No nation can be a Christian nation, because a nation is not born again. Israel had God’s own laws and was never a godly nation. “The idea that God still deals with nations on a national basis - those days are done away with and gone.”'
+				'No nation can be a Christian nation, because a nation is not born again. Israel had God’s own laws and was never a godly nation. The days when God dealt with nations on a national basis are over.'
 		},
 		{
 			claim: 'The first beast finishes, and then the second beast takes over.',
@@ -643,12 +602,12 @@ export const REJECTED = {
 		{
 			claim: 'The two horns are republicanism and Protestantism.',
 			fails:
-				'A horn in Daniel is a lesser kingdom, kept consistently throughout. Two principles of government are not two kingdoms. He has no replacement to offer and says so rather than keeping the old answer for the sake of having one.'
+				'Throughout Daniel, a horn consistently stands for a lesser kingdom, and two principles of government are not two kingdoms. No replacement is offered here; it is better to admit this than to keep the old answer simply for the sake of having one.'
 		},
 		{
 			claim: 'China, or Islam, or Israel, is the power in view.',
 			fails:
-				'Each is a real force in the world and none of them is in the vision. There are two beasts, not three or four, and the two stand over the two strongholds of Christianity. “There is a difference between something having a strong influence and being significant enough to be placed in the prophecy.”'
+				'Each is a real force in the world and none of them is in the vision. There are two beasts, not three or four, and the two stand over the two strongholds of Christianity. Having a strong influence is not the same as being significant enough to be placed in the prophecy.'
 		},
 		{
 			claim: 'Verse 10 means the persecuting power will itself be taken captive - it is a sentence on the papacy.',
@@ -659,37 +618,133 @@ export const REJECTED = {
 	refs: 'Daniel 7:17, 23; Revelation 5:6; Revelation 12:9; Revelation 13:10-15; Revelation 17:3, 15; Revelation 19:20'
 };
 
-/* ---------------------------------------------------------------- Held over */
-
-export const HELD_OVER = {
-	lede: 'One sitting stops at verse 12 and the other at verse 15. What is left is the part of the chapter everybody came for, and neither series reaches it.',
-	points: [
-		'The mark itself - in the right hand, or in the forehead. Untouched. The distinction between hand and forehead is never raised.',
-		'All, small and great, rich and poor, free and bond. The universality of it is assumed throughout and never studied.',
-		'That no man might buy or sell, save he that had the mark. Mentioned in passing as the shape of the crisis, never opened.',
-		'The name of the beast, the number of his name, and six hundred threescore and six. Not reached in either sitting. The number has its own route, and this page does not anticipate it.'
-	],
-	mark: {
-		eyebrow: 'What he will say about the mark in advance',
-		points: [
-			'That it is a moral issue. Twice, in both sittings, the unnamed principle behind everything the second beast does is deferred to the mark - something in the first beast’s system that stands in defiance of God, which America takes up and pushes upon the world.',
-			'That it is not about military or economic dominance. Those are what nations compete for; worship in this book is about submission and obedience, and the mark is where that submission is made visible.',
-			'That it belongs to both beasts, not one. “When the mark of the beast is established, it’s not just the American beast. It’s the American beast plus the first beast.”',
-			'That it is aimed at Christians. “I don’t believe the mark of the beast is against Hindus, or against Islam, or against atheists. It is focused against Christianity” - which is also his reason for why these two powers and no others are in the vision.'
-		],
-		note: 'He gives no identification of the mark in either sitting and does not hint at one. What he gives is the constraint: whatever it turns out to be, it has to be a moral question, pressed by a political power, on the people who are loyal to God.'
-	}
-};
-
 /* ----------------------------------------------------------------- Verdict */
 
 export const VERDICT = {
 	lede: 'The second beast has one head, one stretch of time, and a face borrowed from the Lamb. Everything the chapter says about it is said about its function, not its name.',
 	points: [
-		'It comes up where the Bible’s own story never ran, and it is the only power there large enough for the dragon to use. That is an identification and he treats it as one - offered with the invitation to suggest a better fit, and with the warning not to arrive at it from the headlines.',
-		'It is called a prophet because of what prophets do. Not foretelling - pointing. John the Baptist spent an entire ministry saying look at Jesus, and this power spends its entire existence saying look at something else, and asking the world to fall in behind it.',
-		'What it asks for is not a ritual. Worship in this book is allegiance given by obedience, which is why it can be given by people who would laugh at the idea that they worship anything at all.',
-		'And what it finally builds is a copy. The old world’s machinery for breaking people over their loyalty to God, rebuilt in a democracy, by consent, out of fear - given teeth, given a voice, and used.',
-		'Which puts verse 10 back where the study started. There is no reading of this chapter in which the saints are lifted out above it. There is patience, and faith, and a Friend who is worth the price of keeping.'
+		'This beast arises outside the lands where the Bible’s story had unfolded, and it is the only power there large enough for the dragon to use. This remains an identification rather than a proof: a better fit is welcome, and it should not be reached from the headlines.',
+		'It is called a prophet because of what prophets do, which is not so much to foretell as to point. John the Baptist’s whole ministry said, look to Jesus. This power says, look to something else, and asks the world to follow.',
+		'What it asks for is not a ritual. Worship in this book is allegiance shown by obedience, so it can be given even by people who would laugh at the idea that they worship anything.',
+		'What it finally builds is a copy: the old world’s machinery for breaking people over their loyalty to God, rebuilt in a democracy, by consent and out of fear, then given teeth and a voice, and used.',
+		'This brings us back to verse 10, where the study began. Nothing in this chapter suggests that the saints are lifted out before the crisis. What they have is patience, faith, and a Friend who is worth any price.'
 	]
+};
+
+/* ----------------------------------------------------------------- The parts */
+
+/**
+ * The chapter is too long to read at one sitting, so /the-false-prophet is the
+ * way in and the rest is read in five parts, in verse order.
+ */
+export const PROPHET_PARTS = [
+	{
+		id: 'power',
+		href: '/the-false-prophet/which-power',
+		kicker: 'Part 01',
+		title: 'Which power',
+		titleEm: 'out of the earth',
+		passage: 'Revelation 13:11',
+		blurb: 'The second beast rises where the Bible’s history never ran. Which power it is, and why the obvious candidates are not in the vision.',
+		intro: 'The second beast rises where the Bible’s history never ran. Which power it is, and why the obvious candidates are not in the vision.',
+		seo: {
+			title: 'Which power out of the earth — Revelation 13:11',
+			description: 'The second beast rises where the Bible’s history never ran. Which power it is, and why the obvious candidates are not in the vision.',
+			keywords: 'false prophet, second beast, revelation 13:11, out of the earth, which power it is, who is not in the vision'
+		},
+		contents: [
+			{ id: 'sea-and-earth', label: 'Out of the earth' },
+			{ id: 'which-power', label: 'Which power it is' },
+			{ id: 'not-in-the-prophecy', label: 'Who is not in the vision' }
+		]
+	},
+	{
+		id: 'horns',
+		href: '/the-false-prophet/lamb-and-dragon',
+		kicker: 'Part 02',
+		title: 'Horns like a lamb',
+		titleEm: 'voice like a dragon',
+		passage: 'Revelation 13:11',
+		blurb: 'The face of the Lamb, the two horns, and the voice underneath them.',
+		intro: 'The face of the Lamb, the two horns, and the voice underneath them.',
+		seo: {
+			title: 'Horns like a lamb voice like a dragon — Revelation 13:11',
+			description: 'The face of the Lamb, the two horns, and the voice underneath them.',
+			keywords: 'false prophet, second beast, revelation 13:11, the face of the lamb, the two horns, the voice of the dragon'
+		},
+		contents: [
+			{ id: 'two-horns-like-a-lamb', label: 'The face of the Lamb' },
+			{ id: 'the-two-horns', label: 'The two horns' },
+			{ id: 'spake-as-a-dragon', label: 'The voice of the dragon' }
+		]
+	},
+	{
+		id: 'prophet',
+		href: '/the-false-prophet/the-prophet',
+		kicker: 'Part 03',
+		title: 'Why a prophet?',
+		titleEm: 'and what worship means',
+		passage: 'Revelation 13:12',
+		blurb: 'It acts in front of the first beast, is called a prophet for it, and turns the world’s allegiance that way.',
+		intro: 'It acts in front of the first beast, is called a prophet for it, and turns the world’s allegiance that way.',
+		seo: {
+			title: 'Why a prophet and what worship means — Revelation 13:12',
+			description: 'It acts in front of the first beast, is called a prophet for it, and turns the world’s allegiance that way.',
+			keywords: 'false prophet, second beast, revelation 13:12, in front of the first beast, why it is called a prophet, what worship means'
+		},
+		contents: [
+			{ id: 'before-him', label: 'In front of the first beast' },
+			{ id: 'why-a-prophet', label: 'Why it is called a prophet' },
+			{ id: 'the-worship', label: 'What worship means' }
+		]
+	},
+	{
+		id: 'image',
+		href: '/the-false-prophet/wonders-and-image',
+		kicker: 'Part 04',
+		title: 'Fire from heaven',
+		titleEm: 'and the image',
+		passage: 'Revelation 13:13-15',
+		blurb: 'The wonders, the image of the beast, and the image given life.',
+		intro: 'The wonders, the image of the beast, and the image given life.',
+		seo: {
+			title: 'Fire from heaven and the image — Revelation 13:13-15',
+			description: 'The wonders, the image of the beast, and the image given life.',
+			keywords: 'false prophet, second beast, revelation 13:13-15, fire from heaven, the image, the image given life'
+		},
+		contents: [
+			{ id: 'fire-from-heaven', label: 'Fire from heaven' },
+			{ id: 'the-image', label: 'The image' },
+			{ id: 'the-image-lives', label: 'The image given life' }
+		]
+	},
+	{
+		id: 'not',
+		href: '/the-false-prophet/what-it-is-not',
+		kicker: 'Part 05',
+		title: 'What it is not',
+		titleEm: 'and what it is for',
+		passage: 'Revelation 13:11-18',
+		blurb: 'Ten readings turned down, and what the passage is for.',
+		intro: 'Ten readings turned down, and what the passage is for.',
+		seo: {
+			title: 'What it is not — Revelation 13:11-18',
+			description: 'Ten readings turned down, and what the passage is for.',
+			keywords: 'false prophet, second beast, revelation 13:11-18, ten readings turned down, what the passage is for'
+		},
+		contents: [
+			{ id: 'what-it-is-not', label: 'Ten readings turned down' },
+			{ id: 'what-the-passage-is-for', label: 'What the passage is for' }
+		]
+	}
+];
+
+/** What BeastPart and BeastNav need to frame this series. */
+export const PROPHET_SERIES = {
+	href: '/the-false-prophet',
+	name: 'The False Prophet',
+	crumb: 'The false prophet',
+	navKicker: 'Revelation 13',
+	image: '/the false prophet.jpg',
+	parts: PROPHET_PARTS
 };

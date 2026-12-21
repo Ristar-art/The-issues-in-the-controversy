@@ -4,20 +4,26 @@
     import BeastNav from '$lib/components/BeastNav.svelte';
     import { reveal } from '$lib/actions/reveal.js';
     import { SITE_URL, absolute } from '$lib/seo';
-    import { getBeastPart, beastPosition } from '$lib/data/the-beast.js';
+    import { BEAST_SERIES } from '$lib/data/the-beast.js';
     import '$lib/styles/dragon.css';
 
     /**
-     * The frame every part of the beast study shares: the switcher, the header
+     * The frame every part of a multi-part study shares: the switcher, the header
      * with its contents list, and the close that points to the next part. The
      * part's own bands go in between, as children. `art` is the header's
      * picture (or a placeholder for one); `close` replaces the default ending.
      */
-    /** @type {{ id: string, image?: string, art?: import('svelte').Snippet, close?: import('svelte').Snippet, children?: import('svelte').Snippet }} */
-    let { id, image = '/the dragon and the beast.png', art, close, children } = $props();
+    /** @type {{ id: string, series?: typeof BEAST_SERIES, image?: string, art?: import('svelte').Snippet, close?: import('svelte').Snippet, children?: import('svelte').Snippet }} */
+    let { id, series = BEAST_SERIES, image = series.image, art, close, children } = $props();
 
-    const part = $derived(/** @type {NonNullable<ReturnType<typeof getBeastPart>>} */ (getBeastPart(id)));
-    const position = $derived(beastPosition(id));
+    const index = $derived(series.parts.findIndex((p) => p.id === id));
+    const part = $derived(series.parts[index]);
+    const position = $derived({
+        number: index + 1,
+        total: series.parts.length,
+        previous: series.parts[index - 1] ?? null,
+        next: series.parts[index + 1] ?? null
+    });
 
     const jsonld = $derived({
         '@context': 'https://schema.org',
@@ -26,15 +32,15 @@
                 '@type': 'Article',
                 headline: `${part.title} ${part.titleEm} — ${part.passage}`,
                 description: part.seo.description,
-                articleSection: 'The Beast',
-                isPartOf: { '@type': 'WebPage', '@id': absolute('/the-beast') },
+                articleSection: series.name,
+                isPartOf: { '@type': 'WebPage', '@id': absolute(series.href) },
                 publisher: { '@id': `${SITE_URL}/#organization` }
             },
             {
                 '@type': 'BreadcrumbList',
                 itemListElement: [
                     { '@type': 'ListItem', position: 1, name: 'Home', item: absolute('/') },
-                    { '@type': 'ListItem', position: 2, name: 'The Beast', item: absolute('/the-beast') },
+                    { '@type': 'ListItem', position: 2, name: series.name, item: absolute(series.href) },
                     { '@type': 'ListItem', position: 3, name: part.title, item: absolute(part.href) }
                 ]
             }
@@ -52,15 +58,15 @@
 />
 
 <div class="doc-sd doc-sd--part">
-    <BeastNav current={id} />
+    <BeastNav current={id} {series} />
 
     <main>
         <header class="doc-sd__head bp-head" class:bp-head--art={!!art}>
             <div>
                 <nav class="doc-sd__crumbs" aria-label="Breadcrumb">
-                    <a href="/the-beast">The beast</a>
+                    <a href={series.href}>{series.crumb}</a>
                     <span aria-hidden="true">·</span>
-                    <span>Part {position?.number} of {position?.total}</span>
+                    <span>Part {position.number} of {position.total}</span>
                 </nav>
 
                 <p class="doc-sd__eyebrow"><LinkedText text={part.passage} /></p>
@@ -88,7 +94,7 @@
 
         {#if close}
             {@render close()}
-        {:else if position?.next}
+        {:else if position.next}
             <section class="doc-sd__close" use:reveal>
                 <p class="doc-sd__eyebrow">Next</p>
                 <h2 class="doc-sd__close-title"><LinkedText text={position.next.title} /> <LinkedText text={position.next.titleEm} /></h2>
@@ -104,7 +110,7 @@
                     {#if position.previous}
                         <a href={position.previous.href} class="doc-sd__btn doc-sd__btn--quiet">Back to {position.previous.title.toLowerCase()}</a>
                     {/if}
-                    <a href="/the-beast" class="doc-sd__btn doc-sd__btn--quiet">The chapter as a whole</a>
+                    <a href={series.href} class="doc-sd__btn doc-sd__btn--quiet">The chapter as a whole</a>
                 </div>
             </section>
         {/if}

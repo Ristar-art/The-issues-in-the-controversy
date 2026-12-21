@@ -146,7 +146,7 @@ export const ONE_BEAST = {
 		],
 		refs: 'Revelation 17:1-3; Revelation 17:16'
 	},
-	note: 'This settles what the beast is not. It cannot be the papacy, because the papacy belongs with the woman. It cannot be Satan, because the dragon gives the beast his power - “Satan is the one who gives his power to the beast. He’s not the beast.” And it decides the mark before the mark is reached: if the beast is political, the mark is the mark of a political power.'
+	note: 'This settles what the beast is not. It cannot be the papacy, because the papacy belongs with the woman. It cannot be Satan, because the dragon gives the beast his power. And it decides the mark before the mark is reached: if the beast is political, the mark is the mark of a political power.'
 };
 
 /* --------------------------------------------------------- One beast, four places */
@@ -1059,3 +1059,13 @@ export function beastPosition(id) {
 		next: BEAST_PARTS[index + 1] ?? null
 	};
 }
+
+/** What BeastPart and BeastNav need to frame this series. */
+export const BEAST_SERIES = {
+	href: '/the-beast',
+	name: 'The Beast',
+	crumb: 'The beast',
+	navKicker: 'Revelation 13',
+	image: '/the dragon and the beast.png',
+	parts: BEAST_PARTS
+};

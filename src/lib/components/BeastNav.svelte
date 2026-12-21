@@ -1,21 +1,21 @@
 <script>
     import LinkedText from '$lib/components/LinkedText.svelte';
-    import { BEAST_PARTS } from '$lib/data/the-beast.js';
+    import { BEAST_SERIES } from '$lib/data/the-beast.js';
 
     /** Which part is being read — that cell is not a link. */
-    let { current = '' } = $props();
+    let { current = '', series = BEAST_SERIES } = $props();
 </script>
 
-<!-- The beast study's switcher: the hub and its five parts, so a reader can see
+<!-- The beast study's switcher: the hub and its parts, so a reader can see
      the whole chapter at once and move between parts without going back.
      Built like DragonNav. -->
-<nav class="bn-nav" aria-label="The parts of Revelation 13">
-    <a class="bn-nav__cell bn-nav__cell--home" class:bn-nav__cell--current={current === 'hub'} href="/the-beast">
-        <span class="bn-nav__kicker">Revelation 13</span>
-        <span class="bn-nav__title">The Beast</span>
+<nav class="bn-nav" aria-label="The parts of {series.name}">
+    <a class="bn-nav__cell bn-nav__cell--home" class:bn-nav__cell--current={current === 'hub'} href={series.href}>
+        <span class="bn-nav__kicker">{series.navKicker}</span>
+        <span class="bn-nav__title">{series.name}</span>
     </a>
 
-    {#each BEAST_PARTS as part}
+    {#each series.parts as part}
         {#if part.id === current}
             <div class="bn-nav__cell bn-nav__cell--current" aria-current="page">
                 <span class="bn-nav__kicker"><LinkedText text={part.kicker} /> · Reading now</span>
