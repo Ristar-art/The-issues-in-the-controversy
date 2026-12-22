@@ -67,7 +67,7 @@
                     items: [
                         { href: '/the-dragon', label: 'The Dragon' },
                         { href: '/the-beast', label: 'The Beast' },
-                        // { href: '/the-false-prophet', label: 'The False Prophet'},
+                        { href: '/the-false-prophet', label: 'The False Prophet'},
                         // { href: '/666', label: '666'}
 
                     ]
