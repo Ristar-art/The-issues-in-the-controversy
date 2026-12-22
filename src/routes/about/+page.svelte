@@ -2,529 +2,453 @@
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
-    import { THESIS_ITEMS } from '$lib/data/thesis.js';
+    import { CHARGES } from '$lib/data/foundations.js';
+    import { PARABLES } from '$lib/data/kingdom-parables.js';
 
-    // What the site is made of, grouped the way the Explore menu groups it, and
-    // ordered the way a reader is meant to meet it. Keep this in step with the
-    // nav and the sitemap: every href below is a route that exists.
-    const PART_GROUPS = [
+    // Names, passages and answered/open status come from the Foundations study,
+    // so the two pages cannot disagree. Only the one-line summary is local.
+    /** @type {Record<string, string>} */
+    const CHARGE_LINES = {
+        character: 'That God is a liar, and does not mean His creatures well.',
+        government: 'That His way of ruling does not work, and another would be better.',
+        justice: 'That He is unfair, and the loyalty He receives has been bought.'
+    };
+
+    // The studies, set out as the site itself divides them: two kingdoms, each
+    // in reading order. Keep in step with Navigation.svelte and the sitemap.
+    const KINGDOMS = [
         {
-            title: 'Start here',
-            items: [
-                {
-                    href: '/faoundations',
-                    label: 'Foundations',
-                    note: 'What Revelation assumes before it begins: a government that rules by consent rather than force, a war fought with lies, three charges laid against God, and the judgment by which they are settled.'
-                }
-            ]
-        },
-        {
-            title: 'The maps',
-            items: [
-                {
-                    href: '/overview',
-                    label: 'The overviews',
-                    note: 'Three charts: Daniel and Revelation in parallel, the book of Revelation in four divisions, and the visions of Daniel side by side.'
-                },
-                {
-                    href: '/scene/revelation-4',
-                    label: 'The throne room',
-                    note: 'Revelation 4 as a scene rather than a diagram - every element of it pinned to the verse it is built from. The court of Daniel 7, seen from inside.'
-                },
-                {
-                    href: '/symbols',
-                    label: 'The lexicon',
-                    note: 'The prophetic vocabulary - beast, horn, waters, woman, a day for a year - each with the passage that defines it.'
-                }
-            ]
-        },
-        {
+            id: 'christ',
             title: 'The kingdom of Christ',
-            items: [
-                {
-                    href: '/churches',
-                    label: 'The seven churches',
-                    note: 'Revelation 2–3 read as seven conditions of one church. Each is given a starting point; not one is given an end, so all seven stand together now.'
-                },
-                {
-                    href: '/seals',
-                    label: 'The seven seals',
-                    note: 'The seals of Revelation 6–8 read as successive states of the church, one study at a time.'
-                },
-                {
-                    href: '/flashbacks',
-                    label: 'The flashbacks',
-                    note: 'Where the vision order is not the event order - the case for reading certain chapters earlier than the book prints them, and what changes when it is done.'
-                },
-                {
-                    href: '/the-144000',
-                    label: 'The 144,000',
-                    note: 'Chapter 6 ends by asking who shall be able to stand. Chapter 7 answers it, and the sealing has to fall before the day of wrath rather than after it.'
-                }
+            intro: 'What it is, how it grows, and the people through whom it is vindicated.',
+            studies: [
+                { href: '/the-kingdom', label: 'The Kingdom of God', ref: 'Luke 17', note: `Established at Pentecost, in people rather than in territory. Includes ${PARABLES.length} parables of the kingdom.` },
+                { href: '/churches', label: 'The Seven Churches', ref: 'Revelation 2-3', note: 'Seven conditions of one church, all of them standing together now.' },
+                { href: '/seals', label: 'The Seven Seals', ref: 'Revelation 6', note: 'The state of the church from its beginning until its perfection.' },
+                { href: '/the-144000', label: 'The 144,000', ref: 'Revelation 7', note: 'The answer to the question chapter 6 ends on: who shall be able to stand?' },
+                { href: '/seventh-seal', label: 'The Seventh Seal', ref: 'Revelation 8', note: 'The seal that opens into the seven trumpets, studied one by one.' },
+                { href: '/the-little-book', label: 'The Little Book', ref: 'Revelation 10', note: 'The book of Daniel, once sealed and now open in the angel’s hand.' },
+                { href: '/temple-measured', label: 'The Temple Measured', ref: 'Revelation 11:1-2', note: 'The church is measured, and the government of God is what is on trial.' },
+                { href: '/the-two-witnesses', label: 'The Two Witnesses', ref: 'Revelation 11', note: 'The word of God and the Spirit of God, speaking through a people.' }
             ]
         },
         {
+            id: 'beast',
             title: 'The kingdom of the beast',
-            items: [
-                {
-                    href: '/the-beast/horns-and-woman',
-                    label: 'The beast and the woman',
-                    note: 'Revelation 17 - seven heads, ten horns set on the beast and not on the heads, and a woman who rides a power she does not own.'
-                }
-            ]
-        },
-        {
-            title: 'The same ground, other forms',
-            items: [
-                {
-                    href: '/topics',
-                    label: 'The written studies',
-                    note: 'The written work in full, from the character of God to the gospel of the kingdom.'
-                },
-                {
-                    href: '/videos',
-                    label: 'The film series',
-                    note: 'The same ground walked on film, episode by episode.'
-                }
+            intro: 'Who stands behind it, the powers it works through, and how it ends.',
+            studies: [
+                { href: '/the-dragon', label: 'The Dragon', ref: 'Revelation 12', note: 'The woman, the child and the war in heaven: the judgment of Satan’s kingdom opens.' },
+                { href: '/the-beast', label: 'The Beast', ref: 'Revelation 13:1-10', note: 'Seven heads read as seven empires, and the woman of Revelation 17 who rides them.' },
+                { href: '/the-false-prophet', label: 'The False Prophet', ref: 'Revelation 13:11-15', note: 'A second power, with the face of a lamb, that turns the world towards the first.' }
             ]
         }
     ];
 
-    const PART_COUNT = PART_GROUPS.reduce((n, g) => n + g.items.length, 0);
+    const TOOLS = [
+        { href: '/overview', label: 'Daniel beside Revelation', note: 'Four prophecies laid over one timeline.' },
+        { href: '/overview/daniel', label: 'The visions of Daniel', note: 'The image, the four beasts, the ram and goat, and the kings of north and south.' },
+        { href: '/overview/revelation', label: 'The shape of Revelation', note: 'The whole book on one chart.' },
+        { href: '/flashbacks', label: 'The flashbacks', note: 'Where the order of the visions is not the order of events.' },
+        { href: '/scene/revelation-4', label: 'The throne room', note: 'Revelation 4 as a scene you can move through.' },
+        { href: '/symbols', label: 'The symbols', note: 'Each one with the passage that defines it.' }
+    ];
 
-    // How the studies are meant to be checked — the working rules of the project.
-    const METHOD = [
-        {
-            num: '01',
-            title: 'The Bible defines its own symbols',
-            body: 'No figure is guessed at. Where a beast, a woman or a day means something, the meaning is taken from another passage - and that passage is printed beside it.'
-        },
-        {
-            num: '02',
-            title: 'Every claim carries its passage',
-            body: 'Charts, studies and captions all name the text they rest on, so a reader can check the claim rather than take it.'
-        },
-        {
-            num: '03',
-            title: 'The prophecies are read as one',
-            body: 'Daniel and Revelation cover the same ground repeatedly, each pass adding what the last left out. The charts are built to show that rather than assert it - and where a chapter is read out of the order the book prints it in, the reason is argued in the open.'
-        }
+    const STARTS = [
+        { need: 'I am new to Revelation', href: '/faoundations', label: 'Read the Foundations' },
+        { need: 'I want to see the whole picture', href: '/overview', label: 'Open the overview' },
+        { need: 'I would rather watch', href: '/videos', label: 'Watch the series' },
+        { need: 'I have a question', href: '/community', label: 'Ask the community' }
     ];
 </script>
 
 <Seo
     title="About"
-    description="What this project is: a study of the great controversy through the prophecies of Daniel and Revelation - foundations, the seven churches, the seven seals, the 144,000 and the beast - published as written studies, a film series, and reference charts anyone can check."
-    keywords="about, open face fellowship, great controversy, daniel and revelation study, foundations of revelation, seven churches, seven seals, the 144000, bible prophecy ministry"
+    description="What The Endgame of Heaven is, how its studies of Daniel and Revelation are made, where to begin, and who is behind it: a study of two kingdoms, and of the three charges laid against God."
+    keywords="about, open face fellowship, great controversy, daniel and revelation study, character of god, government of god, kingdom of christ, kingdom of the beast, bible prophecy"
+    image="/courtroom.jpg"
 />
 
-
-<div class="doc-ab">
-    <main>
-        <!-- ============================ HEADER ============================ -->
-        <section class="doc-ab__head">
-            <p class="doc-ab__eyebrow">About</p>
+<div class="ab">
+    <!-- ============================== OPENING ============================== -->
+    <section class="ab__open">
+        <div class="ab__open-text">
             <TitleLockup lead="The Endgame of" word="Heaven" />
-            <p class="doc-ab__lede">
-                A study of the endgame of heaven - the charges laid against the character of God, and
-                the answer the prophecies of Daniel and Revelation give to them. The work is published
-                here in three forms: written studies, a film series, and reference charts anyone can
-                check for themselves.
+            <p class="ab__statement">
+                Daniel and Revelation are about a trial, and the one on trial is God.
             </p>
-        </section>
-
-        <!-- ============================ PURPOSE ============================ -->
-        <section class="doc-ab__purpose">
-            <div class="doc-ab__col">
-                <h2 class="doc-ab__h2">Why the prophecies</h2>
-                <p class="doc-ab__p">
-                    Daniel and Revelation are usually read for their calendar - who the beast is, when
-                    the end comes. That is not what they are for. Behind every kingdom, every seal and
-                    every trumpet stands a question about what kind of person God is, and whether the
-                    charge brought against Him is true.
-                </p>
-                <p class="doc-ab__p">
-                    The charge comes in three parts: that God's character is not what He says it is,
-                    that His government cannot work, and that His justice is a sham. Read that way,
-                    the prophecies stop being a puzzle to be solved and become a case being tried.
-                    The court sits in <LinkedText text="Daniel 7" />. The books are opened. Everything else in both books
-                    happens around that.
-                </p>
-                <p class="doc-ab__p">
-                    That is the ground the <a class="doc-ab__inlink" href="/faoundations">Foundations</a>
-                    study lays, and the rest of the work here assumes it. It is the place to start.
-                </p>
-            </div>
-            <div class="doc-ab__col">
-                <h2 class="doc-ab__h2">Who it is for</h2>
-                <p class="doc-ab__p">
-                    For anyone willing to check the text. Nothing here asks to be believed on the
-                    strength of the person saying it - every study names its passages, and the charts
-                    show their working so the reasoning can be followed or refused.
-                </p>
-                <p class="doc-ab__p">
-                    Some of it is long. The questions underneath it are old ones, and they have not
-                    been answered quickly by anyone.
-                </p>
-            </div>
-        </section>
-
-        <!-- ============================ THESIS ============================ -->
-        <section class="doc-ab__thesis">
-            <p class="doc-ab__eyebrow">The argument</p>
-            <h2 class="doc-ab__h2 doc-ab__h2--wide">The issue, the answer, our part</h2>
-            <div class="doc-ab__grid">
-                {#each THESIS_ITEMS as item}
-                    <article class="doc-ab__panel">
-                        <span class="doc-ab__num"><LinkedText text={item.num} /></span>
-                        <h3 class="doc-ab__panel-title"><LinkedText text={item.title} /></h3>
-                        <p class="doc-ab__panel-desc"><LinkedText text={item.description} /></p>
-                        <a href={`/${item.cta.href}`} class="doc-ab__textlink">{item.cta.label}</a>
-                    </article>
-                {/each}
-            </div>
-        </section>
-
-        <!-- ============================ METHOD ============================ -->
-        <section class="doc-ab__method">
-            <p class="doc-ab__eyebrow">How the work is done</p>
-            <h2 class="doc-ab__h2 doc-ab__h2--wide">Three rules the studies keep</h2>
-            <div class="doc-ab__rules">
-                {#each METHOD as rule}
-                    <article class="doc-ab__rule">
-                        <span class="doc-ab__num"><LinkedText text={rule.num} /></span>
-                        <h3 class="doc-ab__rule-title"><LinkedText text={rule.title} /></h3>
-                        <p class="doc-ab__p"><LinkedText text={rule.body} /></p>
-                    </article>
-                {/each}
-            </div>
-        </section>
-
-        <!-- ============================= PARTS ============================= -->
-        <section class="doc-ab__parts">
-            <p class="doc-ab__eyebrow">What is here</p>
-            <h2 class="doc-ab__h2 doc-ab__h2--wide">The work, part by part</h2>
-            <p class="doc-ab__p doc-ab__parts-lede">
-                <LinkedText text={PART_COUNT} /> pieces, in the order they are meant to be met. Foundations comes first
-                because everything after it leans on what that study settles; the two kingdoms can
-                then be read in either order.
+            <p class="ab__p">
+                Most people come to these books to find out who the beast is and when the end will come.
+                Those questions matter, and they are studied here. But underneath them is a
+                larger one: is God who He says He is, and does He deserve to rule? This site follows
+                that question through both books, passage by passage.
             </p>
-            {#each PART_GROUPS as group}
-                <div class="doc-ab__group">
-                    <h3 class="doc-ab__group-title"><LinkedText text={group.title} /></h3>
-                    <ul class="doc-ab__partlist">
-                        {#each group.items as part}
+            <a href="/faoundations" class="ab__btn">Start with the Foundations</a>
+        </div>
+        <figure class="ab__open-figure">
+            <img
+                src="/Clouds of heaven.jpg"
+                width="736"
+                height="1104"
+                alt="The court of Daniel 7: the Ancient of days on a throne of fire, the books lying open, the Son of man coming on the clouds, and the beast given to the flames"
+            />
+            <figcaption>
+                <LinkedText text="Daniel 7:9-14" />. The court sits, the books are opened, one kingdom
+                is ended and another is given.
+            </figcaption>
+        </figure>
+    </section>
+
+    <!-- ============================== CHARGES ============================== -->
+    <section class="ab__band ab__band--alt">
+        <h2 class="ab__h2">The three charges against God</h2>
+        <p class="ab__p ab__intro">
+            The war in heaven is fought with accusations rather than weapons. God does not rule by
+            force, so He does not answer by force. He answers with evidence, and part of that evidence
+            is still being given.
+        </p>
+        <dl class="ab__charges">
+            {#each CHARGES as charge (charge.id)}
+                <div class="ab__charge" class:is-answered={charge.answered}>
+                    <dt>{charge.name}</dt>
+                    <dd>
+                        <p class="ab__p">{CHARGE_LINES[charge.id]}</p>
+                        <p class="ab__status">{charge.status}</p>
+                        <p class="ab__ref"><LinkedText text={charge.refs} /></p>
+                    </dd>
+                </div>
+            {/each}
+        </dl>
+    </section>
+
+    <!-- ============================== KINGDOMS ============================== -->
+    <section class="ab__band">
+        <h2 class="ab__h2">Two kingdoms, side by side</h2>
+        <p class="ab__p ab__intro">
+            Revelation sets two kingdoms against each other and lets each show what it is. The studies
+            are divided the same way. Within each kingdom they follow the order of the book.
+        </p>
+        <div class="ab__kingdoms">
+            {#each KINGDOMS as kingdom (kingdom.id)}
+                <div class="ab__kingdom ab__kingdom--{kingdom.id}">
+                    <h3 class="ab__h3">{kingdom.title}</h3>
+                    <p class="ab__p">{kingdom.intro}</p>
+                    <ul class="ab__studies">
+                        {#each kingdom.studies as study (study.href)}
                             <li>
-                                <a href={part.href} class="doc-ab__part">
-                                    <span class="doc-ab__part-label">
-                                        {part.label}
-                                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
-                                        </svg>
-                                    </span>
-                                    <span class="doc-ab__part-note">{part.note}</span>
+                                <a href={study.href} class="ab__study">
+                                    <span class="ab__study-name">{study.label}</span>
+                                    <span class="ab__study-ref">{study.ref}</span>
+                                    <span class="ab__study-note">{study.note}</span>
                                 </a>
                             </li>
                         {/each}
                     </ul>
                 </div>
             {/each}
-        </section>
+        </div>
 
-        <!-- ============================== WHO ============================== -->
-        <!-- The specifics of the fellowship — where it meets, how long it has
-             been at this, who does the teaching — belong in this section. It is
-             deliberately left general rather than invented. -->
-        <section class="doc-ab__who">
-            <div class="doc-ab__who-text">
-                <p class="doc-ab__eyebrow">Who is behind it</p>
-                <h2 class="doc-ab__h2">Open Face Fellowship</h2>
-                <p class="doc-ab__p">
-                    This site is the work of the family at Open Face Fellowship. It is a fellowship
-                    rather than an institution: the studies here are what we have found in the text
-                    and are still finding, put out openly so they can be weighed.
+        <h3 class="ab__h3 ab__tools-title">Charts and tools for both</h3>
+        <ul class="ab__tools">
+            {#each TOOLS as tool (tool.href)}
+                <li>
+                    <a href={tool.href} class="ab__study">
+                        <span class="ab__study-name">{tool.label}</span>
+                        <span class="ab__study-note">{tool.note}</span>
+                    </a>
+                </li>
+            {/each}
+        </ul>
+    </section>
+
+    <!-- =============================== METHOD =============================== -->
+    <section class="ab__band ab__band--alt ab__method">
+        <h2 class="ab__h2">How we read</h2>
+        <div class="ab__rules">
+            <div>
+                <h3 class="ab__h3">The Bible explains its own symbols</h3>
+                <p class="ab__p">
+                    A beast is a kingdom because <LinkedText text="Daniel 7:23" /> says so. Meanings are
+                    taken from Scripture, not from the news, and collected in
+                    <a class="ab__link" href="/symbols">the symbols</a>.
                 </p>
-                <p class="doc-ab__p">
-                    The name is taken from the manner of the thing - with open face, beholding as in a
-                    glass. Nothing in these studies is offered as settled beyond question, and
-                    corrections are welcome; several of them have already changed what is written here.
-                </p>
-                <a href="/contact" class="doc-ab__btn">
-                    Write to us
-                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
-                    </svg>
-                </a>
             </div>
-            <figure class="doc-ab__who-figure">
-                <img src="/openface.jpg" alt="Open Face Fellowship" loading="lazy" />
-            </figure>
-        </section>
-    </main>
+            <div>
+                <h3 class="ab__h3">You can check the work</h3>
+                <p class="ab__p">
+                    Passages are named beside the claims that rest on them, and the references are
+                    links. Open them, read the context, and judge the study by the text.
+                </p>
+            </div>
+            <div>
+                <h3 class="ab__h3">Other readings get a hearing</h3>
+                <p class="ab__p">
+                    Where we turn down a common view, we say which one and why. The studies of
+                    <a class="ab__link" href="/the-beast/what-it-is-not">the beast</a> and
+                    <a class="ab__link" href="/the-false-prophet/what-it-is-not">the false prophet</a>
+                    each end with a list.
+                </p>
+            </div>
+            <div>
+                <h3 class="ab__h3">Unanswered questions stay unanswered</h3>
+                <p class="ab__p">
+                    We do not yet know what
+                    <a class="ab__link" href="/the-false-prophet/lamb-and-dragon#the-two-horns">the two horns of the lamb-like beast</a>
+                    stand for, so that study says so. An honest gap is better than a forced answer.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============================== START =============================== -->
+    <section class="ab__band">
+        <h2 class="ab__h2">Where to begin</h2>
+        <ul class="ab__starts">
+            {#each STARTS as start (start.href)}
+                <li>
+                    <a href={start.href} class="ab__start">
+                        <span class="ab__start-need">{start.need}</span>
+                        <span class="ab__start-go">
+                            {start.label}
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                            </svg>
+                        </span>
+                    </a>
+                </li>
+            {/each}
+        </ul>
+    </section>
+
+    <!-- ================================ WHO ================================ -->
+    <!-- Where the fellowship meets, its history and who teaches belong here.
+         Left general rather than invented. -->
+    <section class="ab__band ab__band--alt ab__who">
+        <img src="/openface.jpg" alt="Open Face Fellowship logo" width="160" height="160" loading="lazy" />
+        <div class="ab__who-text">
+            <h2 class="ab__h2">Open Face Fellowship</h2>
+            <p class="ab__p">
+                This site is the work of Open Face Fellowship. We are a fellowship rather than an
+                institution, and these studies are what we have found in the text so far. Our name
+                comes from <LinkedText text="2 Corinthians 3:18" />: “we all, with open face beholding
+                as in a glass the glory of the Lord, are changed into the same image.”
+            </p>
+            <p class="ab__p">
+                We are still learning. If you think we have a passage wrong, show us from the text.
+                Corrections are welcome.
+            </p>
+            <a href="/contact" class="ab__btn">Write to us</a>
+        </div>
+    </section>
 </div>
 
 <style>
-    .doc-ab {
+    .ab {
         --nav-h: 5.2rem;
-        /* Landing-page palette (see .doc-root in src/routes/+page.svelte): purple
-           grounds in the dark theme, gold in the light theme below. The page reads
-           the --doc-* variables throughout, so repointing them here retints it. */
+        --gutter: clamp(1.5rem, 6vw, 7rem);
+        /* Landing-page palette: purple in the dark theme, gold in the light. */
         --doc-bg: #2a1670;
         --doc-bg-2: #140836;
-        --doc-bg-3: #1e0e50;
+        --doc-muted: #cbc3d9;
+        --doc-line: rgba(241, 235, 224, 0.2);
+        --christ: #f9c65a;
+        --beast: #ff8d6b;
         min-height: 100vh;
+        padding-top: var(--nav-h);
         background: var(--doc-bg);
         color: var(--doc-ink);
-        padding-top: var(--nav-h);
         font-family: 'Public Sans', sans-serif;
         transition: background 0.4s ease, color 0.4s ease;
     }
-    .doc-ab :where(h1, h2, h3) {
-        font-family: 'Newsreader', Georgia, serif;
-        font-weight: 400;
-        color: var(--doc-ink);
-        letter-spacing: -0.018em;
-        line-height: 1.05;
-        margin: 0;
-    }
-
-    /* Light theme: the landing gold, with near-black text so body copy keeps
-     its contrast. */
-    :global(:root[data-doc-theme='light']) .doc-ab {
+    :global(:root[data-doc-theme='light']) .ab {
         --doc-bg: #f3cf7a;
         --doc-bg-2: #e6ba5c;
-        --doc-bg-3: #d9a94a;
         --doc-ink: #140d03;
         --doc-muted: #241a0a;
-        --doc-dim: #4a3a1c;
-        --doc-ember: #7a3410;
-        --doc-ember-soft: #6a2c0c;
-        --doc-line: rgba(31, 22, 8, 0.3);
-        --doc-line-soft: rgba(31, 22, 8, 0.18);
+        --doc-line: rgba(31, 22, 8, 0.32);
+        --christ: #4a2a8c;
+        --beast: #8a1f10;
     }
-    /* Headings in the landing page's condensed caps (Antonio). */
-    .doc-ab :where(h2, h3) {
+
+    /* Type */
+    .ab :where(h2, h3) {
         font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        font-weight: 400;
         text-transform: uppercase;
         letter-spacing: 0.04em;
         line-height: 1.18;
+        color: var(--doc-ink);
+        margin: 0;
+        text-wrap: balance;
     }
-
-
-    /* Header */
-    .doc-ab__head {
-        padding: clamp(3.5rem, 8vw, 6rem) clamp(1.5rem, 6vw, 7rem) clamp(2.5rem, 5vw, 4rem);
-        max-width: 64rem;
-    }
-    .doc-ab__eyebrow {
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.6875rem;
-        letter-spacing: 0.34em;
-        text-transform: uppercase;
-        color: var(--doc-ember);
-        margin: 0 0 1.5rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.85rem;
-    }
-    .doc-ab__eyebrow::before {
-        content: '';
-        width: 28px;
-        height: 1px;
-        background: var(--doc-ember);
-        opacity: 0.7;
-    }
-    .doc-ab__lede {
-        font-size: clamp(1rem, 1.6vw, 1.2rem);
+    .ab__h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .ab__h3 { font-size: 1.3rem; }
+    .ab__p {
+        font-size: 1.02rem;
+        line-height: 1.75;
         color: var(--doc-muted);
-        max-width: 44rem;
-        line-height: 1.7;
         margin: 0;
     }
+    .ab__intro { max-width: 42rem; margin-top: 1.25rem; }
+    .ab__link {
+        color: var(--doc-ink);
+        text-decoration: underline;
+        text-decoration-color: var(--christ);
+        text-underline-offset: 0.2em;
+    }
+    .ab__link:hover { color: var(--christ); }
+    .ab a:focus-visible { outline: 2px solid var(--christ); outline-offset: 4px; }
 
-    /* Shared type */
-    .doc-ab__h2 {
-        font-size: clamp(1.5rem, 3vw, 2.1rem);
-        margin-bottom: 1.25rem !important;
+    .ab__band {
+        padding: clamp(3.5rem, 7vw, 6rem) var(--gutter);
     }
-    .doc-ab__h2--wide { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 2.5rem !important; }
-    .doc-ab__p {
-        font-size: 1.02rem;
-        line-height: 1.8;
+    .ab__band--alt { background: var(--doc-bg-2); }
+
+    .ab__btn {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.95rem 1.6rem;
+        border: 1px solid var(--christ);
+        border-radius: 2px;
+        color: var(--doc-ink);
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.25s ease, color 0.25s ease;
+    }
+    .ab__btn:hover { background: var(--christ); color: var(--doc-bg-2); }
+
+    /* Opening */
+    .ab__open {
+        display: grid;
+        gap: clamp(2.5rem, 5vw, 5rem);
+        align-items: center;
+        padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) clamp(3.5rem, 7vw, 6rem);
+    }
+    .ab__open-text { min-width: 0; }
+    .ab__open-text .ab__p { max-width: 38rem; }
+    .ab__statement {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+        line-height: 1.25;
+        max-width: 24ch;
+        margin: 0 0 1.5rem;
+        text-wrap: balance;
+    }
+    .ab__open-figure { margin: 0; max-width: 28rem; }
+    .ab__open-figure img { display: block; width: 100%; height: auto; }
+    .ab__open-figure figcaption {
+        margin-top: 0.9rem;
+        font-size: 0.9rem;
+        line-height: 1.6;
         color: var(--doc-muted);
-        margin: 0 0 1.25rem;
     }
-    .doc-ab__p:last-of-type { margin-bottom: 0; }
-    .doc-ab__inlink {
+    @media (min-width: 960px) {
+        .ab__open { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+        /* The lockup is sized for a full-width page; here it has a column. */
+        .ab__open-text :global(.lockup) { --eg: min(13.5vw, 10rem); }
+        .ab__open-figure { justify-self: end; }
+    }
+
+    /* Charges */
+    .ab__charges {
+        display: grid;
+        gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+        margin: clamp(2rem, 4vw, 3rem) 0 0;
+    }
+    @media (min-width: 800px) { .ab__charges { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .ab__charge dt {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+        margin-bottom: 0.6rem;
+    }
+    .ab__charge dd { margin: 0; }
+    .ab__status { margin: 1rem 0 0.25rem; font-weight: 600; color: var(--beast); }
+    .is-answered .ab__status { color: var(--christ); }
+    .ab__ref { margin: 0; font-size: 0.9rem; color: var(--doc-muted); }
+
+    /* Kingdoms */
+    .ab__kingdoms {
+        display: grid;
+        gap: clamp(3rem, 5vw, 5rem);
+        align-items: start;
+        margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    }
+    @media (min-width: 900px) { .ab__kingdoms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ab__kingdom .ab__h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin-bottom: 0.6rem; }
+    .ab__kingdom--christ { --accent: var(--christ); }
+    .ab__kingdom--beast { --accent: var(--beast); }
+    .ab__kingdom .ab__h3 { color: var(--accent); }
+    .ab__studies, .ab__tools, .ab__starts { list-style: none; margin: 0; padding: 0; }
+    .ab__studies { margin-top: 1.5rem; }
+    .ab__studies li { border-top: 1px solid var(--doc-line); }
+    .ab__study {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.3rem 1rem;
+        align-items: baseline;
+        padding: 1.1rem 0;
         color: var(--doc-ink);
         text-decoration: none;
-        border-bottom: 1px solid var(--doc-ember);
-        transition: color 0.3s ease;
     }
-    .doc-ab__inlink:hover { color: var(--doc-ember-soft); }
-    .doc-ab__num {
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.24em;
-        color: var(--doc-ember);
-        display: block;
-        margin-bottom: 1rem;
+    .ab__study-name {
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: 1.35rem;
+        text-decoration: underline transparent;
+        text-underline-offset: 0.2em;
+        transition: text-decoration-color 0.25s ease;
+    }
+    .ab__study:hover .ab__study-name { text-decoration-color: var(--accent, var(--christ)); }
+    .ab__study-ref { font-size: 0.88rem; color: var(--doc-muted); }
+    .ab__study-note {
+        grid-column: 1 / -1;
+        line-height: 1.6;
+        color: var(--doc-muted);
     }
 
-    /* Purpose — two columns of prose */
-    .doc-ab__purpose {
+    .ab__tools-title { margin-top: clamp(3rem, 5vw, 4.5rem) !important; }
+    .ab__tools {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: clamp(2.5rem, 5vw, 4.5rem);
-        border-top: 1px solid var(--doc-line);
-        padding: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 7rem);
+        gap: 0 clamp(2rem, 4vw, 3.5rem);
+        margin-top: 0.75rem;
     }
-    @media (min-width: 860px) { .doc-ab__purpose { grid-template-columns: 1fr 1fr; } }
-    .doc-ab__col { max-width: 34rem; }
-
-    /* Thesis */
-    .doc-ab__thesis {
-        border-top: 1px solid var(--doc-line);
-        padding: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 7rem);
-    }
-    .doc-ab__grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: clamp(2rem, 4vw, 3rem);
-    }
-    @media (min-width: 800px) { .doc-ab__grid { grid-template-columns: repeat(3, 1fr); } }
-    .doc-ab__panel {
-        display: flex;
-        flex-direction: column;
-        border-top: 1px solid var(--doc-line);
-        padding-top: 1.5rem;
-        transition: border-color 0.4s ease;
-    }
-    .doc-ab__panel:hover { border-top-color: var(--doc-ember); }
-    .doc-ab__panel-title { font-size: clamp(1.35rem, 2.4vw, 1.75rem); margin-bottom: 0.85rem !important; }
-    .doc-ab__panel-desc { flex: 1; line-height: 1.7; color: var(--doc-muted); margin: 0 0 1.5rem; }
-    .doc-ab__textlink {
-        align-self: flex-start;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.625rem;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        color: var(--doc-ember-soft);
-        text-decoration: none;
-        border-bottom: 1px solid var(--doc-line);
-        padding-bottom: 0.35rem;
-        transition: border-color 0.3s ease, color 0.3s ease;
-    }
-    .doc-ab__textlink:hover { border-bottom-color: var(--doc-ember); color: var(--doc-ember); }
+    @media (min-width: 640px) { .ab__tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1000px) { .ab__tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
     /* Method */
-    .doc-ab__method {
-        border-top: 1px solid var(--doc-line);
-        padding: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 7rem);
-    }
-    .doc-ab__rules {
+    .ab__rules {
         display: grid;
-        grid-template-columns: 1fr;
-        gap: clamp(2rem, 4vw, 3rem);
+        gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
+        margin-top: clamp(2rem, 4vw, 3rem);
     }
-    @media (min-width: 800px) { .doc-ab__rules { grid-template-columns: repeat(3, 1fr); } }
-    .doc-ab__rule { max-width: 26rem; }
-    .doc-ab__rule-title {
-        font-size: clamp(1.2rem, 2.2vw, 1.5rem);
-        line-height: 1.2;
-        margin-bottom: 0.9rem !important;
-    }
+    @media (min-width: 800px) { .ab__rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ab__rules .ab__p { max-width: 34rem; margin-top: 0.75rem; }
 
-    /* Parts */
-    .doc-ab__parts {
+    /* Where to begin */
+    .ab__starts { margin-top: 2rem; border-bottom: 1px solid var(--doc-line); }
+    .ab__start {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.4rem 2rem;
+        padding: 1.4rem 0;
         border-top: 1px solid var(--doc-line);
-        padding: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 6vw, 7rem);
-    }
-    .doc-ab__p.doc-ab__parts-lede { max-width: 42rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
-    /* Groups rather than one flat list, so eleven destinations read as five
-       collections — the same grouping the Explore menu uses. */
-    .doc-ab__group + .doc-ab__group { margin-top: clamp(2.25rem, 4.5vw, 3.25rem); }
-    .doc-ab__group-title {
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.6875rem;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-        color: var(--doc-ember);
-        margin: 0 0 0.75rem !important;
-    }
-    .doc-ab__partlist { list-style: none; margin: 0; padding: 0; }
-    .doc-ab__part {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-        padding: clamp(1.25rem, 2.5vw, 1.8rem) 0;
-        border-top: 1px solid var(--doc-line);
+        color: var(--doc-ink);
         text-decoration: none;
-        transition: border-color 0.35s ease;
     }
-    @media (min-width: 760px) {
-        .doc-ab__part { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 2rem; align-items: baseline; }
-    }
-    .doc-ab__partlist li:last-child .doc-ab__part { border-bottom: 1px solid var(--doc-line); }
-    .doc-ab__part:hover { border-top-color: var(--doc-ember); }
-    .doc-ab__part-label {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
+    .ab__start-need {
         font-family: 'Newsreader', Georgia, serif;
-        font-size: clamp(1.3rem, 2.5vw, 1.75rem);
-        color: var(--doc-ink);
-        transition: color 0.3s ease;
+        font-size: clamp(1.35rem, 2.4vw, 1.8rem);
     }
-    .doc-ab__part-label svg { width: 1rem; height: 1rem; color: var(--doc-ember); transition: transform 0.3s ease; }
-    .doc-ab__part:hover .doc-ab__part-label { color: var(--doc-ember-soft); }
-    .doc-ab__part:hover .doc-ab__part-label svg { transform: translateX(4px); }
-    .doc-ab__part-note { color: var(--doc-muted); line-height: 1.7; }
+    .ab__start-go { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--christ); }
+    .ab__start-go svg { width: 1.1rem; height: 1.1rem; transition: transform 0.25s ease; }
+    .ab__start:hover .ab__start-go svg { transform: translateX(4px); }
 
-    /* Who */
-    .doc-ab__who {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: clamp(2rem, 5vw, 4rem);
-        align-items: center;
-        border-top: 1px solid var(--doc-line);
-        padding: clamp(3.5rem, 8vw, 6rem) clamp(1.5rem, 6vw, 7rem) clamp(4rem, 9vw, 7rem);
-    }
-    @media (min-width: 900px) { .doc-ab__who { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
-    .doc-ab__who-text { max-width: 36rem; }
-    .doc-ab__who-figure { margin: 0; }
-    .doc-ab__who-figure img {
-        width: 100%;
-        height: auto;
-        display: block;
-        border: 1px solid var(--doc-line);
-        filter: grayscale(0.4) contrast(1.05) brightness(0.92);
-        transition: filter 0.6s ease;
-    }
-    .doc-ab__who-figure img:hover { filter: grayscale(0) contrast(1.02) brightness(1); }
-
-    /* Buttons */
-    .doc-ab__btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        margin-top: 2rem;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.6875rem;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--doc-ink);
-        text-decoration: none;
-        border: 1px solid var(--doc-line);
-        border-radius: 2px;
-        padding: 1rem 1.6rem;
-        transition: border-color 0.3s ease, color 0.3s ease;
-    }
-    .doc-ab__btn:hover { border-color: var(--doc-ember); color: var(--doc-ember-soft); }
-    .doc-ab__btn svg { width: 1rem; height: 1rem; transition: transform 0.3s ease; }
-    .doc-ab__btn:hover svg { transform: translateX(4px); }
+    /* Who: the logo file is 160px square, so it is never drawn larger. */
+    .ab__who { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
+    @media (min-width: 720px) { .ab__who { grid-template-columns: 160px minmax(0, 40rem); } }
+    .ab__who .ab__p { margin-top: 1.25rem; }
 
     @media (prefers-reduced-motion: reduce) {
-        .doc-ab :where(a, img, svg) { transition: none !important; }
+        .ab, .ab :where(a, span, svg) { transition: none !important; }
     }
 </style>

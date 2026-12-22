@@ -16,7 +16,7 @@
     // arrives holding "Daniel 7:25" should find it as readily as one holding
     // the word "horn".
     let groups = $derived.by(() => {
-        const q = query.trim().toLowerCase();
+        const q = query.trim().toLowerCase().replace(/'/g, '’').replace(/–/g, '-');
         if (!q) return SYMBOL_GROUPS;
         return SYMBOL_GROUPS.map((group) => ({
             ...group,
@@ -24,6 +24,8 @@
                 (item) =>
                     item.term.toLowerCase().includes(q) ||
                     item.meaning.toLowerCase().includes(q) ||
+                    (item.detail ?? '').toLowerCase().includes(q) ||
+                    (item.study?.label ?? '').toLowerCase().includes(q) ||
                     item.refs.some((ref) => ref.toLowerCase().includes(q))
             )
         })).filter((group) => group.items.length);
@@ -34,7 +36,7 @@
 
 <Seo
     title="The Lexicon — Decoding the Symbols"
-    description="The prophetic lexicon of Daniel and Revelation — beasts, horns, waters, women, times and days, each defined by the passage that defines it."
+    description="The prophetic lexicon of Daniel and Revelation — 103 symbols, from beasts, horns and waters to seals, trumpets and numbers, each with the passage that defines it."
     keywords="prophetic symbols, biblical symbols, beast, horn, waters, woman, day for a year, babylon, daniel, revelation"
 />
 
@@ -95,6 +97,12 @@
                 </div>
             </div>
 
+            <nav class="doc-sy__jump" aria-label="Symbol groups">
+                {#each groups as group (group.id)}
+                    <a href="#{group.id}">{group.title} <span>{group.items.length}</span></a>
+                {/each}
+            </nav>
+
             {#if groups.length === 0}
                 <div class="doc-sy__state">
                     <p class="doc-sy__muted">Nothing in the lexicon matches "<LinkedText text={query} />"</p>
@@ -114,9 +122,13 @@
                                     <dt><LinkedText text={item.term} /></dt>
                                     <dd>
                                         <p class="doc-sy__meaning"><LinkedText text={item.meaning} /></p>
+                                        {#if item.detail}<p class="doc-sy__detail"><LinkedText text={item.detail} /></p>{/if}
                                         <p class="doc-sy__refs">
                                             {#each item.refs as ref, i}<span><LinkedText text={ref} /></span>{#if i < item.refs.length - 1}<span class="doc-sy__dot" aria-hidden="true">·</span>{/if}{/each}
                                         </p>
+                                        {#if item.study}
+                                            <a class="doc-sy__study" href={item.study.href}>Study: {item.study.label}</a>
+                                        {/if}
                                     </dd>
                                 </div>
                             {/each}
@@ -131,7 +143,7 @@
             <p class="doc-sy__eyebrow">How to use it</p>
             <h2 class="doc-sy__close-title">A symbol means what the Bible says it means.</h2>
             <p class="doc-sy__lede">
-                <LinkedText text={SYMBOLS_TITLE} /> is groundwork, not the study itself. Carry these definitions into the
+                <LinkedText text={SYMBOLS_TITLE} /> is groundwork, not the study itself. Carry these definitions into
                 the prophecies of Daniel and Revelation, and the prophetic pictures start fitting into a shape.
             </p>
             <div class="doc-sy__actions">
@@ -141,7 +153,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
                     </svg>
                 </a>
-                <a href="/topics" class="doc-sy__btn doc-sy__btn--quiet">All the studies</a>
+                <a href="/overview" class="doc-sy__btn doc-sy__btn--quiet">Daniel beside Revelation</a>
             </div>
         </section>
     </main>
@@ -271,7 +283,7 @@
         flex-wrap: wrap;
         border-bottom: 1px solid var(--doc-line);
         padding-bottom: 1.5rem;
-        margin-bottom: clamp(2.5rem, 5vw, 4rem);
+        margin-bottom: 1.5rem;
     }
     .doc-sy__count {
         font-family: 'JetBrains Mono', ui-monospace, monospace;
@@ -368,19 +380,40 @@
     .doc-sy__glossary dd { margin: 0; }
     .doc-sy__meaning {
         font-size: 1rem;
+        line-height: 1.6;
+        font-weight: 600;
+        color: var(--doc-ink);
+        margin: 0 0 0.4rem;
+    }
+    .doc-sy__detail {
         line-height: 1.7;
         color: var(--doc-muted);
+        max-width: 40rem;
         margin: 0 0 0.65rem;
     }
+    .doc-sy__study {
+        display: inline-block;
+        margin-top: 0.6rem;
+        font-size: 0.9rem;
+        color: var(--doc-ink);
+        text-decoration: underline;
+        text-decoration-color: var(--doc-ember);
+        text-underline-offset: 0.25em;
+    }
+    .doc-sy__study:hover { color: var(--doc-ember-soft); }
+
+    /* Jump links to each group */
+    .doc-sy__jump { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .doc-sy__jump a { color: var(--doc-ink); text-decoration: none; border-bottom: 1px solid var(--doc-line); padding: 0.3rem 0; }
+    .doc-sy__jump a:hover { border-color: var(--doc-ember); color: var(--doc-ember-soft); }
+    .doc-sy__jump span { color: var(--doc-muted); font-size: 0.85em; }
     .doc-sy__refs {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 0.5rem;
         font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.625rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
+        font-size: 0.8rem;
         color: var(--doc-ember-soft);
         margin: 0;
     }
