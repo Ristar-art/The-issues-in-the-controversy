@@ -1,4 +1,5 @@
 <script>
+    import InShort from '$lib/components/InShort.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import OverviewNav from '$lib/components/OverviewNav.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -131,6 +132,8 @@
             <p class="doc-rv__lede"><LinkedText text={INTRO.lede} /></p>
             <p class="doc-rv__caveat"><LinkedText text={INTRO.caveat} /></p>
         </section>
+
+        <InShort />
 
         <!-- ====================== PREMISE 01 · THE DAY ====================== -->
         <section class="doc-rv__day" use:reveal>

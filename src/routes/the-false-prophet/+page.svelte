@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -51,6 +53,8 @@
             </div>
         </section>
 
+        <InShort />
+
         <!-- ============================ WHERE IT STANDS ============================ -->
         <section class="doc-sd__band doc-sd__band--alt" id="where-the-chapter-is" use:reveal>
             <div class="doc-sd__wrap">
@@ -70,11 +74,13 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each WHERE_IT_STANDS.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="Half a chapter has already gone. This is the other half of it">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each WHERE_IT_STANDS.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -103,13 +109,15 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_TEN.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="Before the second beast, a verse is addressed to the saints">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_TEN.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
 
-                <p class="doc-sd__note"><LinkedText text={THE_TEN.note} /></p>
+                    <p class="doc-sd__note"><LinkedText text={THE_TEN.note} /></p>
+                </Fold>
             </div>
         </section>
 
@@ -132,13 +140,15 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each NOT_A_MAN.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="Whatever this is, it is not a person and not a church">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each NOT_A_MAN.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
 
-                <p class="doc-sd__note"><LinkedText text={NOT_A_MAN.note} /></p>
+                    <p class="doc-sd__note"><LinkedText text={NOT_A_MAN.note} /></p>
+                </Fold>
             </div>
         </section>
 

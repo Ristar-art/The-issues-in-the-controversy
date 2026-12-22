@@ -1,4 +1,6 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
     import { reveal } from '$lib/actions/reveal.js';
@@ -24,6 +26,8 @@
 
             <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={LAMB_HORNS.lede} /></p>
 
+            <StudyPlate id="lamb-that-speaks" />
+
             <dl class="doc-sd__keys doc-sd__keys--pair">
                 {#each LAMB_HORNS.keys as key}
                     <div class="doc-sd__key">
@@ -36,12 +40,13 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each LAMB_HORNS.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
-
+            <Fold about="The face of the Lamb, and the voice underneath it">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each LAMB_HORNS.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 

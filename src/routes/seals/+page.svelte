@@ -1,4 +1,5 @@
 <script>
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -65,6 +66,8 @@
                 </p>
             </div>
         </section>
+
+        <InShort />
 
         <!-- ========================== INTRODUCTION ========================== -->
         <!-- The seals are almost always read as disasters queued up for the last

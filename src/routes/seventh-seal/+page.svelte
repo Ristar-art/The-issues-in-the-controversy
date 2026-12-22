@@ -1,4 +1,5 @@
 <script>
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -106,6 +107,8 @@
                 </p>
             </div>
         </section>
+
+        <InShort />
 
         <!-- ========================== INTRODUCTION ========================== -->
         <section class="doc-ss__intro" id="silence" use:reveal>

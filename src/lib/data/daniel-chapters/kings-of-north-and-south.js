@@ -187,6 +187,7 @@ export default {
 		},
 		{
 			heading: 'The question Daniel asked, and what it dates',
+			plate: 'daniel-seals-the-book',
 			paragraphs: [
 				'“How long shall it be to the end of these wonders?” Which wonders? Whatever Daniel had just been shown — Michael standing up, the time of trouble such as never was, his people delivered, the dead awaking, the wise shining as the brightness of the firmament. Those are the wonders in view, and no other.',
 				'The answer: “it shall be for a time, times, and an half; and when he shall have accomplished to scatter the power of the holy people, all these things shall be finished.”',
@@ -235,6 +236,7 @@ export default {
 		},
 		{
 			heading: 'What the end actually is',
+			plate: 'michael-stands-up',
 			paragraphs: [
 				'The vision ends where none of the four visions ends in Palestine. Michael stands up. There is a time of trouble such as never was since there was a nation. And “thy people shall be delivered, every one that shall be found written in the book.”',
 				'That is the fourth restoration. Not territory, not a throne, not a temple — the people themselves, recovered out of a captivity that has lasted the whole age. The deliverance is not a journey home across a border; it is deliverance from this planet, and the resurrection in the next verse is how most of the delivered arrive.',

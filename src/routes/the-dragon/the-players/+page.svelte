@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import DragonNav from '$lib/components/DragonNav.svelte';
@@ -91,6 +93,8 @@
             />
         </header>
 
+        <InShort />
+
         <!-- ============================= BACK TO EDEN ============================= -->
         <section class="doc-sd__band" id="back-to-eden" use:reveal>
             <div class="doc-sd__wrap">
@@ -117,13 +121,15 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each BACK_TO_EDEN.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="A sentence spoken in a garden, four thousand years earlier">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each BACK_TO_EDEN.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
 
-                <p class="doc-sd__note"><LinkedText text={BACK_TO_EDEN.note} /></p>
+                    <p class="doc-sd__note"><LinkedText text={BACK_TO_EDEN.note} /></p>
+                </Fold>
             </div>
         </section>
 
@@ -152,22 +158,24 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_WOMAN.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
-
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_WOMAN.asked.k} /></p>
-                        <blockquote class="doc-sd__quote">
-                            <LinkedText text={THE_WOMAN.asked.quote} />
-                            <cite><LinkedText text={THE_WOMAN.asked.refs} /></cite>
-                        </blockquote>
-                        <p class="doc-sd__body doc-sd__body--after"><LinkedText text={THE_WOMAN.asked.note} /></p>
+                <Fold about="She is not a person. She is a timeline">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_WOMAN.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
                     </div>
-                </div>
+
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_WOMAN.asked.k} /></p>
+                            <blockquote class="doc-sd__quote">
+                                <LinkedText text={THE_WOMAN.asked.quote} />
+                                <cite><LinkedText text={THE_WOMAN.asked.refs} /></cite>
+                            </blockquote>
+                            <p class="doc-sd__body doc-sd__body--after"><LinkedText text={THE_WOMAN.asked.note} /></p>
+                        </div>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -194,11 +202,13 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_MAN_CHILD.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="A whole life in one verse, and a rod that is not a sceptre">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_MAN_CHILD.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -225,26 +235,28 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_DRAGON.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
-
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k">The tail, and a question put to it</p>
-                        <blockquote class="doc-sd__quote">
-                            <LinkedText text={THE_TAIL.quote} />
-                            <cite><LinkedText text={THE_TAIL.refs} /></cite>
-                        </blockquote>
-                        <p class="doc-sd__body doc-sd__body--after"><LinkedText text={THE_TAIL.lede} /></p>
-                        {#each THE_TAIL.reading as para}
+                <Fold about="Seven heads, ten horns, and seven crowns in the wrong place">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_DRAGON.reading as para}
                             <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
-                        <p class="doc-sd__body"><LinkedText text={THE_TAIL.note} /></p>
                     </div>
-                </div>
+
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k">The tail, and a question put to it</p>
+                            <blockquote class="doc-sd__quote">
+                                <LinkedText text={THE_TAIL.quote} />
+                                <cite><LinkedText text={THE_TAIL.refs} /></cite>
+                            </blockquote>
+                            <p class="doc-sd__body doc-sd__body--after"><LinkedText text={THE_TAIL.lede} /></p>
+                            {#each THE_TAIL.reading as para}
+                                <p class="doc-sd__body"><LinkedText text={para} /></p>
+                            {/each}
+                            <p class="doc-sd__body"><LinkedText text={THE_TAIL.note} /></p>
+                        </div>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -279,11 +291,13 @@
                     </div>
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each FOUR_THOUSAND_YEARS.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="Four thousand years, watching for one birth">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each FOUR_THOUSAND_YEARS.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 

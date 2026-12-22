@@ -1,4 +1,5 @@
 <script>
+    import InShort from '$lib/components/InShort.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import OverviewNav from '$lib/components/OverviewNav.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -131,6 +132,8 @@
                 </p>
             </div>
         </section>
+
+        <InShort />
 
         <!-- ================== THE PARALLEL, AND THE KINGDOM ================== -->
         <section class="doc-ov__gospel" use:reveal>

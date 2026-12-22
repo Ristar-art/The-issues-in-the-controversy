@@ -1,4 +1,7 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -72,6 +75,8 @@
             </div>
         </section>
 
+        <InShort />
+
         <!-- ============================ THE COMMISSION ============================ -->
         <section class="doc-sd__band doc-sd__band--alt" id="i-will-give-power" use:reveal>
             <div class="doc-sd__wrap">
@@ -118,6 +123,8 @@
 
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={NOT_TWO_BOOKS.lede} /></p>
 
+                <StudyPlate id="olive-trees-and-lampstand" />
+
                 <div class="doc-sd__turn">
                     <blockquote class="doc-sd__pull doc-sd__pull--quiet">
                         <LinkedText text={NOT_TWO_BOOKS.zechariah.quote} />
@@ -126,20 +133,22 @@
                     <p class="doc-sd__body"><LinkedText text={NOT_TWO_BOOKS.zechariah.note} /></p>
                 </div>
 
-                <!-- Three readings, and where each one breaks. -->
-                <div class="doc-sd__claims doc-sd__claims--after">
-                    {#each NOT_TWO_BOOKS.rejected as item}
-                        <article class="doc-sd__claim">
-                            <p class="doc-sd__claim-text">“<LinkedText text={item.claim} />”</p>
-                            <div class="doc-sd__claim-ans">
-                                <span class="doc-sd__claim-k">Why not</span>
-                                <p class="doc-sd__body"><LinkedText text={item.fails} /></p>
-                            </div>
-                        </article>
-                    {/each}
-                </div>
+                <Fold about="The olive trees were standing there already">
+                    <!-- Three readings, and where each one breaks. -->
+                    <div class="doc-sd__claims doc-sd__claims--after">
+                        {#each NOT_TWO_BOOKS.rejected as item}
+                            <article class="doc-sd__claim">
+                                <p class="doc-sd__claim-text">“<LinkedText text={item.claim} />”</p>
+                                <div class="doc-sd__claim-ans">
+                                    <span class="doc-sd__claim-k">Why not</span>
+                                    <p class="doc-sd__body"><LinkedText text={item.fails} /></p>
+                                </div>
+                            </article>
+                        {/each}
+                    </div>
 
-                <p class="doc-sd__note"><LinkedText text={NOT_TWO_BOOKS.note} /></p>
+                    <p class="doc-sd__note"><LinkedText text={NOT_TWO_BOOKS.note} /></p>
+                </Fold>
             </div>
         </section>
 
@@ -156,6 +165,8 @@
 
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={TWO_PROPHETS.lede} /></p>
 
+                <StudyPlate id="moses-and-elijah" />
+
                 <div class="doc-sd__grid doc-sd__grid--2">
                     {#each TWO_PROPHETS.pair as item}
                         <article class="doc-sd__card doc-sd__card--face">
@@ -167,25 +178,27 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__turn">
-                    <blockquote class="doc-sd__pull doc-sd__pull--quiet">
-                        <LinkedText text={TWO_PROPHETS.malachi.quote} />
-                        <cite><LinkedText text={TWO_PROPHETS.malachi.refs} /></cite>
-                    </blockquote>
-                    <p class="doc-sd__body"><LinkedText text={TWO_PROPHETS.malachi.note} /></p>
-                </div>
-
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">But sending Elijah never meant Elijah</p>
-                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={TWO_PROPHETS.spirit.lede} /></p>
-
-                    <div class="doc-sd__prose doc-sd__prose--wide">
-                        {#each TWO_PROPHETS.spirit.points as point}
-                            <p class="doc-sd__body"><LinkedText text={point} /></p>
-                        {/each}
-                        <p class="doc-sd__refs"><LinkedText text={TWO_PROPHETS.spirit.refs} /></p>
+                <Fold about="Two prophets, named without being named">
+                    <div class="doc-sd__turn">
+                        <blockquote class="doc-sd__pull doc-sd__pull--quiet">
+                            <LinkedText text={TWO_PROPHETS.malachi.quote} />
+                            <cite><LinkedText text={TWO_PROPHETS.malachi.refs} /></cite>
+                        </blockquote>
+                        <p class="doc-sd__body"><LinkedText text={TWO_PROPHETS.malachi.note} /></p>
                     </div>
-                </div>
+
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">But sending Elijah never meant Elijah</p>
+                        <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={TWO_PROPHETS.spirit.lede} /></p>
+
+                        <div class="doc-sd__prose doc-sd__prose--wide">
+                            {#each TWO_PROPHETS.spirit.points as point}
+                                <p class="doc-sd__body"><LinkedText text={point} /></p>
+                            {/each}
+                            <p class="doc-sd__refs"><LinkedText text={TWO_PROPHETS.spirit.refs} /></p>
+                        </div>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -205,14 +218,16 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each WORD_AND_SPIRIT.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                    <p class="doc-sd__refs"><LinkedText text={WORD_AND_SPIRIT.refs} /></p>
-                </div>
+                <Fold about="Christ named the two that testify of him">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each WORD_AND_SPIRIT.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                        <p class="doc-sd__refs"><LinkedText text={WORD_AND_SPIRIT.refs} /></p>
+                    </div>
 
-                <p class="doc-sd__note"><LinkedText text={WORD_AND_SPIRIT.note} /></p>
+                    <p class="doc-sd__note"><LinkedText text={WORD_AND_SPIRIT.note} /></p>
+                </Fold>
             </div>
         </section>
 
@@ -229,17 +244,19 @@
                     {/each}
                 </div>
 
-                <dl class="doc-sd__keys doc-sd__keys--pair">
-                    {#each THE_PROBLEM.threads as item}
-                        <div class="doc-sd__key">
-                            <dt><LinkedText text={item.term} /></dt>
-                            <dd>
-                                <LinkedText text={item.meaning} />
-                                {#if item.refs}<span class="doc-sd__key-refs"><LinkedText text={item.refs} /></span>{/if}
-                            </dd>
-                        </div>
-                    {/each}
-                </dl>
+                <Fold about="The 1,260 days, and no finished answer">
+                    <dl class="doc-sd__keys doc-sd__keys--pair">
+                        {#each THE_PROBLEM.threads as item}
+                            <div class="doc-sd__key">
+                                <dt><LinkedText text={item.term} /></dt>
+                                <dd>
+                                    <LinkedText text={item.meaning} />
+                                    {#if item.refs}<span class="doc-sd__key-refs"><LinkedText text={item.refs} /></span>{/if}
+                                </dd>
+                            </div>
+                        {/each}
+                    </dl>
+                </Fold>
             </div>
         </section>
 
@@ -257,6 +274,8 @@
                 <div class="doc-sd__turn">
                     <p class="doc-sd__eyebrow">What the close of probation is</p>
                     <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={FINISHED.probation.lede} /></p>
+
+                    <StudyPlate id="world-rejoices" />
                     <div class="doc-sd__prose doc-sd__prose--wide">
                         {#each FINISHED.probation.points as point}
                             <p class="doc-sd__body"><LinkedText text={point} /></p>
@@ -264,15 +283,17 @@
                     </div>
                 </div>
 
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">What is killed, and what is not</p>
-                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={FINISHED.killing.lede} /></p>
-                    <div class="doc-sd__prose doc-sd__prose--wide">
-                        {#each FINISHED.killing.points as point}
-                            <p class="doc-sd__body"><LinkedText text={point} /></p>
-                        {/each}
+                <Fold about="When they shall have finished their testimony">
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">What is killed, and what is not</p>
+                        <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={FINISHED.killing.lede} /></p>
+                        <div class="doc-sd__prose doc-sd__prose--wide">
+                            {#each FINISHED.killing.points as point}
+                                <p class="doc-sd__body"><LinkedText text={point} /></p>
+                            {/each}
+                        </div>
                     </div>
-                </div>
+                </Fold>
             </div>
         </section>
 
@@ -299,11 +320,13 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">Why a state makes war on a church</p>
-                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_BEAST.why.lede} /></p>
-                    <p class="doc-sd__body"><LinkedText text={THE_BEAST.why.note} /></p>
-                </div>
+                <Fold about="A bottomless pit is a condition, not a place">
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">Why a state makes war on a church</p>
+                        <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_BEAST.why.lede} /></p>
+                        <p class="doc-sd__body"><LinkedText text={THE_BEAST.why.note} /></p>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -330,11 +353,13 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_CITY.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="One city, three names">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_CITY.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 

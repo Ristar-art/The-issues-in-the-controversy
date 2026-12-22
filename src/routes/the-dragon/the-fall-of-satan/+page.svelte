@@ -1,4 +1,7 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import DragonNav from '$lib/components/DragonNav.svelte';
@@ -87,6 +90,8 @@
             </ol>
         </header>
 
+        <InShort />
+
         <!-- ================================ THE WAR ================================ -->
         <section class="doc-sd__band" id="when-was-the-war" use:reveal>
             <div class="doc-sd__wrap">
@@ -99,6 +104,8 @@
                 </blockquote>
 
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_WAR.lede} /></p>
+
+                <StudyPlate id="war-in-heaven" />
 
                 <div class="doc-sd__claims doc-sd__claims--after">
                     {#each THE_WAR.rejected as item}
@@ -130,6 +137,8 @@
 
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_ACCUSER.lede} /></p>
 
+                <StudyPlate id="the-accuser" />
+
                 <dl class="doc-sd__keys doc-sd__keys--pair">
                     {#each THE_ACCUSER.items as item}
                         <div class="doc-sd__key">
@@ -142,11 +151,13 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_ACCUSER.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="The title he lost says when he lost it">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_ACCUSER.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -162,6 +173,8 @@
                 </blockquote>
 
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_HEAD.lede} /></p>
+
+                <StudyPlate id="serpent-crushed" />
 
                 <div class="doc-sd__split">
                     <div class="doc-sd__prose doc-sd__prose--wide">
@@ -207,55 +220,57 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_FOURFOLD_NOW.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
-
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_FOURFOLD_NOW.adams.k} /></p>
-                        {#each THE_FOURFOLD_NOW.adams.points as point}
-                            <p class="doc-sd__body"><LinkedText text={point} /></p>
-                        {/each}
-                    </div>
-                </div>
-
-                <!-- The one verse the whole opposite case is built on. It
-                     belongs here, because what it denies is this verse. -->
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow"><LinkedText text="Revelation 13:8" /> · <LinkedText text="Revelation 17:8" /></p>
-                    <p class="doc-sd__body"><LinkedText text={THE_LAMB_SLAIN.lede} /></p>
-
-                    <div class="doc-sd__pairs">
-                        <div class="doc-sd__pairs-head">
-                            <span><LinkedText text={THE_LAMB_SLAIN.head.left} /></span>
-                            <span><LinkedText text={THE_LAMB_SLAIN.head.right} /></span>
-                        </div>
-                        {#each THE_LAMB_SLAIN.pairs as pair}
-                            <div class="doc-sd__pair">
-                                <p class="doc-sd__pair-side"><span class="doc-sd__pair-k"><LinkedText text="Revelation 13:8" /></span><LinkedText text={pair.a} /></p>
-                                <p class="doc-sd__pair-side doc-sd__pair-side--answer"><span class="doc-sd__pair-k"><LinkedText text="Revelation 17:8" /></span><LinkedText text={pair.b} /></p>
-                            </div>
-                        {/each}
-                    </div>
-
+                <Fold about="Four things arrived, and the verse says when">
                     <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                        {#each THE_LAMB_SLAIN.reading as para}
+                        {#each THE_FOURFOLD_NOW.reading as para}
                             <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
                     </div>
-                </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_LAMB_SLAIN.why.k} /></p>
-                        {#each THE_LAMB_SLAIN.why.points as point}
-                            <p class="doc-sd__body"><LinkedText text={point} /></p>
-                        {/each}
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_FOURFOLD_NOW.adams.k} /></p>
+                            {#each THE_FOURFOLD_NOW.adams.points as point}
+                                <p class="doc-sd__body"><LinkedText text={point} /></p>
+                            {/each}
+                        </div>
                     </div>
-                </div>
+
+                    <!-- The one verse the whole opposite case is built on. It
+                         belongs here, because what it denies is this verse. -->
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow"><LinkedText text="Revelation 13:8" /> · <LinkedText text="Revelation 17:8" /></p>
+                        <p class="doc-sd__body"><LinkedText text={THE_LAMB_SLAIN.lede} /></p>
+
+                        <div class="doc-sd__pairs">
+                            <div class="doc-sd__pairs-head">
+                                <span><LinkedText text={THE_LAMB_SLAIN.head.left} /></span>
+                                <span><LinkedText text={THE_LAMB_SLAIN.head.right} /></span>
+                            </div>
+                            {#each THE_LAMB_SLAIN.pairs as pair}
+                                <div class="doc-sd__pair">
+                                    <p class="doc-sd__pair-side"><span class="doc-sd__pair-k"><LinkedText text="Revelation 13:8" /></span><LinkedText text={pair.a} /></p>
+                                    <p class="doc-sd__pair-side doc-sd__pair-side--answer"><span class="doc-sd__pair-k"><LinkedText text="Revelation 17:8" /></span><LinkedText text={pair.b} /></p>
+                                </div>
+                            {/each}
+                        </div>
+
+                        <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                            {#each THE_LAMB_SLAIN.reading as para}
+                                <p class="doc-sd__body"><LinkedText text={para} /></p>
+                            {/each}
+                        </div>
+                    </div>
+
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_LAMB_SLAIN.why.k} /></p>
+                            {#each THE_LAMB_SLAIN.why.points as point}
+                                <p class="doc-sd__body"><LinkedText text={point} /></p>
+                            {/each}
+                        </div>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -282,11 +297,13 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each HOW_THEY_OVERCAME.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="The one instruction in the chapter">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each HOW_THEY_OVERCAME.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -309,39 +326,41 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={WOE_TO_THE_EARTH.refusal.k} /></p>
-                        <blockquote class="doc-sd__quote">
-                            <LinkedText text={WOE_TO_THE_EARTH.refusal.quote} />
-                            <cite><LinkedText text={WOE_TO_THE_EARTH.refusal.refs} /></cite>
-                        </blockquote>
-                        <p class="doc-sd__body doc-sd__body--after"><LinkedText text={WOE_TO_THE_EARTH.refusal.note} /></p>
+                <Fold about="Heaven is told to rejoice. The earth is given a warning">
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={WOE_TO_THE_EARTH.refusal.k} /></p>
+                            <blockquote class="doc-sd__quote">
+                                <LinkedText text={WOE_TO_THE_EARTH.refusal.quote} />
+                                <cite><LinkedText text={WOE_TO_THE_EARTH.refusal.refs} /></cite>
+                            </blockquote>
+                            <p class="doc-sd__body doc-sd__body--after"><LinkedText text={WOE_TO_THE_EARTH.refusal.note} /></p>
+                        </div>
                     </div>
-                </div>
 
-                <p class="doc-sd__note"><LinkedText text={WOE_TO_THE_EARTH.note} /></p>
+                    <p class="doc-sd__note"><LinkedText text={WOE_TO_THE_EARTH.note} /></p>
 
-                <!-- Why the war was moved down here rather than ended. -->
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">Why here, and not an ending</p>
-                    <p class="doc-sd__body"><LinkedText text={WHY_HERE.lede} /></p>
+                    <!-- Why the war was moved down here rather than ended. -->
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">Why here, and not an ending</p>
+                        <p class="doc-sd__body"><LinkedText text={WHY_HERE.lede} /></p>
 
-                    <ol class="doc-sd__reasons doc-sd__reasons--3 doc-sd__reasons--after">
-                        {#each WHY_HERE.points as point, i}
-                            <li class="doc-sd__reason">
-                                <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                                <p class="doc-sd__body"><LinkedText text={point} /></p>
-                            </li>
-                        {/each}
-                    </ol>
+                        <ol class="doc-sd__reasons doc-sd__reasons--3 doc-sd__reasons--after">
+                            {#each WHY_HERE.points as point, i}
+                                <li class="doc-sd__reason">
+                                    <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                                    <p class="doc-sd__body"><LinkedText text={point} /></p>
+                                </li>
+                            {/each}
+                        </ol>
 
-                    <blockquote class="doc-sd__pull doc-sd__pull--quiet doc-sd__prose--after">
-                        <LinkedText text={WHY_HERE.quote} />
-                        <cite><LinkedText text={WHY_HERE.refs} /></cite>
-                    </blockquote>
-                    <p class="doc-sd__body"><LinkedText text={WHY_HERE.note} /></p>
-                </div>
+                        <blockquote class="doc-sd__pull doc-sd__pull--quiet doc-sd__prose--after">
+                            <LinkedText text={WHY_HERE.quote} />
+                            <cite><LinkedText text={WHY_HERE.refs} /></cite>
+                        </blockquote>
+                        <p class="doc-sd__body"><LinkedText text={WHY_HERE.note} /></p>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -364,44 +383,46 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">Why the name changes</p>
-                    <div class="doc-sd__prose doc-sd__prose--wide">
-                        <p class="doc-sd__body"><LinkedText text={THE_NAME_CHANGES.lede} /></p>
-                        {#each THE_NAME_CHANGES.reading as para}
-                            <p class="doc-sd__body"><LinkedText text={para} /></p>
-                        {/each}
+                <Fold about="Angry with the woman. At war with the seed">
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">Why the name changes</p>
+                        <div class="doc-sd__prose doc-sd__prose--wide">
+                            <p class="doc-sd__body"><LinkedText text={THE_NAME_CHANGES.lede} /></p>
+                            {#each THE_NAME_CHANGES.reading as para}
+                                <p class="doc-sd__body"><LinkedText text={para} /></p>
+                            {/each}
+                        </div>
                     </div>
-                </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_NAME_CHANGES.virgins.k} /></p>
-                        <blockquote class="doc-sd__quote">
-                            <LinkedText text={THE_NAME_CHANGES.virgins.quote} />
-                            <cite><LinkedText text={THE_NAME_CHANGES.virgins.refs} /></cite>
-                        </blockquote>
-                        <p class="doc-sd__body doc-sd__body--after"><LinkedText text={THE_NAME_CHANGES.virgins.note} /></p>
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_NAME_CHANGES.virgins.k} /></p>
+                            <blockquote class="doc-sd__quote">
+                                <LinkedText text={THE_NAME_CHANGES.virgins.quote} />
+                                <cite><LinkedText text={THE_NAME_CHANGES.virgins.refs} /></cite>
+                            </blockquote>
+                            <p class="doc-sd__body doc-sd__body--after"><LinkedText text={THE_NAME_CHANGES.virgins.note} /></p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_REMNANT.notBabylon.k} /></p>
-                        <p class="doc-sd__body"><LinkedText text={THE_REMNANT.notBabylon.note} /></p>
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_REMNANT.notBabylon.k} /></p>
+                            <p class="doc-sd__body"><LinkedText text={THE_REMNANT.notBabylon.note} /></p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">Why he bothers</p>
-                    <p class="doc-sd__body"><LinkedText text={WHY_THE_REMNANT.lede} /></p>
-                    <div class="doc-sd__prose doc-sd__prose--wide">
-                        {#each WHY_THE_REMNANT.reading as para}
-                            <p class="doc-sd__body"><LinkedText text={para} /></p>
-                        {/each}
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">Why he bothers</p>
+                        <p class="doc-sd__body"><LinkedText text={WHY_THE_REMNANT.lede} /></p>
+                        <div class="doc-sd__prose doc-sd__prose--wide">
+                            {#each WHY_THE_REMNANT.reading as para}
+                                <p class="doc-sd__body"><LinkedText text={para} /></p>
+                            {/each}
+                        </div>
+                        <p class="doc-sd__note"><LinkedText text={WHY_THE_REMNANT.note} /></p>
                     </div>
-                    <p class="doc-sd__note"><LinkedText text={WHY_THE_REMNANT.note} /></p>
-                </div>
+                </Fold>
             </div>
         </section>
 
@@ -467,19 +488,21 @@
                     </div>
                 </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_TESTIMONY.what.k} /></p>
-                        <p class="doc-sd__body"><LinkedText text={THE_TESTIMONY.what.note} /></p>
+                <Fold about="Two marks, and neither of them is a badge">
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_TESTIMONY.what.k} /></p>
+                            <p class="doc-sd__body"><LinkedText text={THE_TESTIMONY.what.note} /></p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_TESTIMONY.ellenWhite.k} /></p>
-                        <p class="doc-sd__body"><LinkedText text={THE_TESTIMONY.ellenWhite.note} /></p>
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_TESTIMONY.ellenWhite.k} /></p>
+                            <p class="doc-sd__body"><LinkedText text={THE_TESTIMONY.ellenWhite.note} /></p>
+                        </div>
                     </div>
-                </div>
+                </Fold>
             </div>
         </section>
 

@@ -1,4 +1,5 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
     import BeastDiagram from '$lib/components/BeastDiagram.svelte';
@@ -70,11 +71,13 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each THE_HEADS.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="Heads, mountains and kings: one thing, named three ways">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each THE_HEADS.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 
@@ -130,10 +133,9 @@
                 {#each NOT_BABYLON.claims as item}
                     <article class="doc-sd__claim">
                         <p class="doc-sd__claim-text">“<LinkedText text={item.claim} />”</p>
-                        <div class="doc-sd__claim-ans">
-                            <span class="doc-sd__claim-k">Why not</span>
+                        <Fold label="Why not" tight>
                             <p class="doc-sd__body"><LinkedText text={item.fails} /></p>
-                        </div>
+                        </Fold>
                     </article>
                 {/each}
             </div>
@@ -171,25 +173,28 @@
                     </figcaption>
                 </figure>
             </div>
-            <p class="doc-sd__body bh-pit-lede"><LinkedText text={SEA_AND_PIT.lede} /></p>
 
-            <div class="doc-sd__grid doc-sd__grid--4">
-                {#each SEA_AND_PIT.keys as item}
-                    <article class="doc-sd__card doc-sd__card--slim doc-sd__card--face">
-                        <h3 class="doc-sd__card-title"><LinkedText text={item.term} /></h3>
-                        <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
-                        <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
-                    </article>
-                {/each}
-            </div>
+            <Fold about="Counted eighth, never drawn as a head - and it comes up somewhere else">
+                <p class="doc-sd__body bh-pit-lede"><LinkedText text={SEA_AND_PIT.lede} /></p>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each SEA_AND_PIT.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+                <div class="doc-sd__grid doc-sd__grid--4">
+                    {#each SEA_AND_PIT.keys as item}
+                        <article class="doc-sd__card doc-sd__card--slim doc-sd__card--face">
+                            <h3 class="doc-sd__card-title"><LinkedText text={item.term} /></h3>
+                            <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
+                            <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
+                        </article>
+                    {/each}
+                </div>
 
-            <p class="doc-sd__note"><LinkedText text={SEA_AND_PIT.note} /></p>
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each SEA_AND_PIT.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+
+                <p class="doc-sd__note"><LinkedText text={SEA_AND_PIT.note} /></p>
+            </Fold>
         </div>
     </section>
 </BeastPart>

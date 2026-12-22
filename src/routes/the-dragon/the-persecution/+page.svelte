@@ -1,4 +1,7 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import DragonNav from '$lib/components/DragonNav.svelte';
@@ -80,6 +83,8 @@
                 {/each}
             </ol>
         </header>
+
+        <InShort />
 
         <!-- ============================ THE NEW ENTITY ============================ -->
         <section class="doc-sd__band" id="he-persecuted-the-woman" use:reveal>
@@ -174,6 +179,8 @@
 
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_WILDERNESS.lede} /></p>
 
+                <StudyPlate id="into-the-wilderness" />
+
                 <div class="doc-sd__grid doc-sd__grid--3">
                     {#each THE_WILDERNESS.items as item}
                         <article class="doc-sd__card doc-sd__card--slim">
@@ -184,11 +191,13 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_WILDERNESS.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="A wilderness is a condition before it is a place">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_WILDERNESS.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -207,62 +216,64 @@
                     {/each}
                 </div>
 
-                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={DAYS_AND_TIMES.lede} /></p>
+                <Fold about="The same years, counted twice, in two different units">
+                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={DAYS_AND_TIMES.lede} /></p>
 
-                <div class="doc-sd__grid doc-sd__grid--3">
-                    {#each DAYS_AND_TIMES.units as unit}
-                        <article class="doc-sd__card doc-sd__card--slim">
-                            <h3 class="doc-sd__card-title"><LinkedText text={unit.term} /></h3>
-                            <p class="doc-sd__body"><LinkedText text={unit.meaning} /></p>
-                            <p class="doc-sd__refs"><LinkedText text={unit.refs} /></p>
-                        </article>
-                    {/each}
-                </div>
-
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each DAYS_AND_TIMES.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
-
-                <!-- The arithmetic behind the two numbers, which the study did
-                     out loud rather than handing over as a result. -->
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">Doing the arithmetic</p>
-                    <p class="doc-sd__body"><LinkedText text={THE_ARITHMETIC.lede} /></p>
-
-                    <ol class="doc-sd__reasons doc-sd__reasons--3 doc-sd__reasons--after">
-                        {#each THE_ARITHMETIC.steps as step, i}
-                            <li class="doc-sd__reason">
-                                <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                                <p class="doc-sd__body"><LinkedText text={step} /></p>
-                            </li>
+                    <div class="doc-sd__grid doc-sd__grid--3">
+                        {#each DAYS_AND_TIMES.units as unit}
+                            <article class="doc-sd__card doc-sd__card--slim">
+                                <h3 class="doc-sd__card-title"><LinkedText text={unit.term} /></h3>
+                                <p class="doc-sd__body"><LinkedText text={unit.meaning} /></p>
+                                <p class="doc-sd__refs"><LinkedText text={unit.refs} /></p>
+                            </article>
                         {/each}
-                    </ol>
-
-                    <p class="doc-sd__note"><LinkedText text={THE_ARITHMETIC.note} /></p>
-                </div>
-
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_ARITHMETIC.dayYear.k} /></p>
-                        <p class="doc-sd__body"><LinkedText text={THE_ARITHMETIC.dayYear.note} /></p>
                     </div>
-                </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={DAYS_AND_TIMES.era.k} /></p>
-                        <p class="doc-sd__body"><LinkedText text={DAYS_AND_TIMES.era.note} /></p>
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each DAYS_AND_TIMES.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
                     </div>
-                </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={DAYS_AND_TIMES.names.k} /></p>
-                        <p class="doc-sd__body"><LinkedText text={DAYS_AND_TIMES.names.note} /></p>
+                    <!-- The arithmetic behind the two numbers, which the study did
+                         out loud rather than handing over as a result. -->
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">Doing the arithmetic</p>
+                        <p class="doc-sd__body"><LinkedText text={THE_ARITHMETIC.lede} /></p>
+
+                        <ol class="doc-sd__reasons doc-sd__reasons--3 doc-sd__reasons--after">
+                            {#each THE_ARITHMETIC.steps as step, i}
+                                <li class="doc-sd__reason">
+                                    <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                                    <p class="doc-sd__body"><LinkedText text={step} /></p>
+                                </li>
+                            {/each}
+                        </ol>
+
+                        <p class="doc-sd__note"><LinkedText text={THE_ARITHMETIC.note} /></p>
                     </div>
-                </div>
+
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_ARITHMETIC.dayYear.k} /></p>
+                            <p class="doc-sd__body"><LinkedText text={THE_ARITHMETIC.dayYear.note} /></p>
+                        </div>
+                    </div>
+
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={DAYS_AND_TIMES.era.k} /></p>
+                            <p class="doc-sd__body"><LinkedText text={DAYS_AND_TIMES.era.note} /></p>
+                        </div>
+                    </div>
+
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={DAYS_AND_TIMES.names.k} /></p>
+                            <p class="doc-sd__body"><LinkedText text={DAYS_AND_TIMES.names.note} /></p>
+                        </div>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -279,6 +290,8 @@
 
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_FLOOD.lede} /></p>
 
+                <StudyPlate id="flood-swallowed" />
+
                 <div class="doc-sd__split">
                     <div class="doc-sd__prose doc-sd__prose--wide">
                         <blockquote class="doc-sd__pull doc-sd__pull--quiet">
@@ -294,53 +307,55 @@
                     </div>
                 </div>
 
-                <ol class="doc-sd__reasons doc-sd__reasons--after">
-                    {#each THE_FLOOD.method as step, i}
-                        <li class="doc-sd__reason">
-                            <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                            <p class="doc-sd__body"><LinkedText text={step} /></p>
-                        </li>
-                    {/each}
-                </ol>
-
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_FLOOD.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
-
-                <!-- The same deduction, pressed against the way the next
-                     chapter uses the two words. -->
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">Sea and earth, across the book</p>
-                    <p class="doc-sd__body"><LinkedText text={THE_NEW_WORLD.lede} /></p>
-
-                    <div class="doc-sd__pairs">
-                        <div class="doc-sd__pairs-head">
-                            <span>What the book says</span>
-                            <span>Where that puts it</span>
-                        </div>
-                        {#each THE_NEW_WORLD.pairs as pair}
-                            <div class="doc-sd__pair">
-                                <p class="doc-sd__pair-side"><span class="doc-sd__pair-k">The text</span><LinkedText text={pair.a} /></p>
-                                <p class="doc-sd__pair-side doc-sd__pair-side--answer"><span class="doc-sd__pair-k">Reading it</span><LinkedText text={pair.b} /></p>
-                            </div>
+                <Fold about="A flood out of his mouth, and an earth that swallowed it">
+                    <ol class="doc-sd__reasons doc-sd__reasons--after">
+                        {#each THE_FLOOD.method as step, i}
+                            <li class="doc-sd__reason">
+                                <span class="doc-sd__reason-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                                <p class="doc-sd__body"><LinkedText text={step} /></p>
+                            </li>
                         {/each}
-                    </div>
+                    </ol>
 
                     <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                        {#each THE_NEW_WORLD.reading as para}
+                        {#each THE_FLOOD.reading as para}
                             <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
                     </div>
-                </div>
 
-                <div class="doc-sd__turn">
-                    <div class="doc-sd__aside">
-                        <p class="doc-sd__aside-k"><LinkedText text={THE_FLOOD.aside.k} /></p>
-                        <p class="doc-sd__body"><LinkedText text={THE_FLOOD.aside.note} /></p>
+                    <!-- The same deduction, pressed against the way the next
+                         chapter uses the two words. -->
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">Sea and earth, across the book</p>
+                        <p class="doc-sd__body"><LinkedText text={THE_NEW_WORLD.lede} /></p>
+
+                        <div class="doc-sd__pairs">
+                            <div class="doc-sd__pairs-head">
+                                <span>What the book says</span>
+                                <span>Where that puts it</span>
+                            </div>
+                            {#each THE_NEW_WORLD.pairs as pair}
+                                <div class="doc-sd__pair">
+                                    <p class="doc-sd__pair-side"><span class="doc-sd__pair-k">The text</span><LinkedText text={pair.a} /></p>
+                                    <p class="doc-sd__pair-side doc-sd__pair-side--answer"><span class="doc-sd__pair-k">Reading it</span><LinkedText text={pair.b} /></p>
+                                </div>
+                            {/each}
+                        </div>
+
+                        <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                            {#each THE_NEW_WORLD.reading as para}
+                                <p class="doc-sd__body"><LinkedText text={para} /></p>
+                            {/each}
+                        </div>
                     </div>
-                </div>
+
+                    <div class="doc-sd__turn">
+                        <div class="doc-sd__aside">
+                            <p class="doc-sd__aside-k"><LinkedText text={THE_FLOOD.aside.k} /></p>
+                            <p class="doc-sd__body"><LinkedText text={THE_FLOOD.aside.note} /></p>
+                        </div>
+                    </div>
+                </Fold>
             </div>
         </section>
 

@@ -27,6 +27,7 @@ export default {
 	sections: [
 		{
 			heading: '“Thou art this head of gold” — a man standing for his kingdom',
+			plate: 'great-image',
 			paragraphs: [
 				'Daniel tells Nebuchadnezzar, “Thou art this head of gold.” Read that alone and the head is one man. Two verses later the prophecy itself corrects the impression: “And after thee shall arise another kingdom.” Not another king — another kingdom. The head of gold is Babylon, and Nebuchadnezzar is named because he is its head of state.',
 				'That is a principle worth carrying into the harder prophecies. When these visions speak of a king, or address someone as “thou,” they are often describing a kingdom through the man who personifies it. Later, when Daniel 7 and Daniel 8 put a horn where a power should be, and Daniel 11 traces kings of the north and the south, the same convention is still running.'
@@ -86,6 +87,7 @@ export default {
 		},
 		{
 			heading: 'The stone, the mountain, and the hands that had no part in it',
+			plate: 'stone-and-mountain',
 			paragraphs: [
 				'Daniel does not simply say a stone struck the image. He says it was cut out of a mountain, and that it was cut out without hands, and both details are there to be read.',
 				'In the Old Testament a mountain stands for a kingdom or a people — the mountain of the Lord’s house exalted above the hills, Zion, and Babylon itself called a mountain. So the mountain the stone comes out of is the body of God’s people. God does not import a kingdom from somewhere else; He carves this one out of what is already here. And “without hands” says how: not by human method, human design or human organisation.',

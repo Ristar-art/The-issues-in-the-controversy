@@ -1,4 +1,6 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
     import { reveal } from '$lib/actions/reveal.js';
@@ -24,6 +26,8 @@
 
             <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_WONDERS.lede} /></p>
 
+            <StudyPlate id="fire-from-heaven" />
+
             <dl class="doc-sd__keys doc-sd__keys--pair">
                 {#each THE_WONDERS.keys as key}
                     <div class="doc-sd__key">
@@ -36,13 +40,15 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each THE_WONDERS.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="Fire out of the sky, and what fire is for">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each THE_WONDERS.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
 
-            <p class="doc-sd__note"><LinkedText text={THE_WONDERS.note} /></p>
+                <p class="doc-sd__note"><LinkedText text={THE_WONDERS.note} /></p>
+            </Fold>
         </div>
     </section>
 
@@ -58,6 +64,8 @@
             </blockquote>
 
             <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_IMAGE.lede} /></p>
+
+            <StudyPlate id="image-of-the-beast" />
 
             <dl class="doc-sd__keys doc-sd__keys--pair">
                 {#each THE_IMAGE.keys as key}
@@ -100,11 +108,13 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each THE_LIFE.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="It speaks, and it has teeth">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each THE_LIFE.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 </BeastPart>

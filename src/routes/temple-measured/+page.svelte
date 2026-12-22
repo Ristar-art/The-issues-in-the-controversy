@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -65,6 +67,8 @@
             </div>
         </section>
 
+        <InShort />
+
         <!-- ============================= CONTINUITY ============================= -->
         <section class="doc-sd__band doc-sd__band--alt" id="read-straight-on" use:reveal>
             <div class="doc-sd__wrap">
@@ -110,19 +114,21 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_TEMPLE.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="A reed like a rod, and a temple to measure">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_TEMPLE.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
 
-                <div class="doc-sd__turn">
-                    <blockquote class="doc-sd__pull doc-sd__pull--quiet">
-                        <LinkedText text={THE_TEMPLE.court.quote} />
-                        <cite><LinkedText text={THE_TEMPLE.court.refs} /></cite>
-                    </blockquote>
-                    <p class="doc-sd__body"><LinkedText text={THE_TEMPLE.court.note} /></p>
-                </div>
+                    <div class="doc-sd__turn">
+                        <blockquote class="doc-sd__pull doc-sd__pull--quiet">
+                            <LinkedText text={THE_TEMPLE.court.quote} />
+                            <cite><LinkedText text={THE_TEMPLE.court.refs} /></cite>
+                        </blockquote>
+                        <p class="doc-sd__body"><LinkedText text={THE_TEMPLE.court.note} /></p>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -143,12 +149,14 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_GOVERNMENT.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                    <p class="doc-sd__refs"><LinkedText text={THE_GOVERNMENT.refs} /></p>
-                </div>
+                <Fold about="It is not you in the dock. It is the government of God">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_GOVERNMENT.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                        <p class="doc-sd__refs"><LinkedText text={THE_GOVERNMENT.refs} /></p>
+                    </div>
+                </Fold>
             </div>
         </section>
 

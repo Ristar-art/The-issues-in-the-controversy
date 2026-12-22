@@ -46,6 +46,7 @@ export default {
 		},
 		{
 			heading: 'The goat from the west that touched not the ground',
+			plate: 'ram-and-goat',
 			paragraphs: [
 				'The he-goat is named too: “the rough goat is the king of Grecia, and the great horn that is between his eyes is the first king.” Note that the goat is a king and the horn is a king — more evidence that these prophecies say king and mean kingdom; the goat is the kingdom, the horn is its first ruler.',
 				'The first king is Alexander, who took the known world in roughly five years, on foot and on horseback, which is why the vision has him crossing the earth without touching the ground. He runs at the ram in the fury of his power, breaks both horns and tramples it.',

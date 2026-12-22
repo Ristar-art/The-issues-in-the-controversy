@@ -1,4 +1,7 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -84,6 +87,8 @@
             </div>
         </section>
 
+        <InShort />
+
         <!-- ============================ THE QUESTION ============================ -->
         <section class="doc-sd__band doc-sd__band--alt" id="the-question" use:reveal>
             <div class="doc-sd__wrap">
@@ -110,6 +115,8 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow"><LinkedText text="Revelation 7:1–3" /></p>
                 <h2 class="doc-sd__h2">Four angels, holding four winds.</h2>
+
+                <StudyPlate id="four-winds-held" />
 
                 <blockquote class="doc-sd__pull">
                     <LinkedText text={WINDS.quote} />
@@ -158,16 +165,18 @@
                     {/each}
                 </ol>
 
-                <p class="doc-sd__note"><LinkedText text={PLACEMENT.flashback} /></p>
+                <Fold about="One window, and no other">
+                    <p class="doc-sd__note"><LinkedText text={PLACEMENT.flashback} /></p>
 
-                <dl class="doc-sd__keys">
-                    {#each PLACEMENT.consequences as item}
-                        <div class="doc-sd__key">
-                            <dt><LinkedText text={item.term} /></dt>
-                            <dd><LinkedText text={item.meaning} /></dd>
-                        </div>
-                    {/each}
-                </dl>
+                    <dl class="doc-sd__keys">
+                        {#each PLACEMENT.consequences as item}
+                            <div class="doc-sd__key">
+                                <dt><LinkedText text={item.term} /></dt>
+                                <dd><LinkedText text={item.meaning} /></dd>
+                            </div>
+                        {/each}
+                    </dl>
+                </Fold>
             </div>
         </section>
 
@@ -187,19 +196,21 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">And which seal this is not</p>
-                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={SECOND_SEAL.lede} /></p>
+                <Fold about="Approval, guarantee, and the end of the matter">
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">And which seal this is not</p>
+                        <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={SECOND_SEAL.lede} /></p>
 
-                    <dl class="doc-sd__keys">
-                        {#each SECOND_SEAL.reasons as item}
-                            <div class="doc-sd__key">
-                                <dt><LinkedText text={item.term} /></dt>
-                                <dd><LinkedText text={item.meaning} /></dd>
-                            </div>
-                        {/each}
-                    </dl>
-                </div>
+                        <dl class="doc-sd__keys">
+                            {#each SECOND_SEAL.reasons as item}
+                                <div class="doc-sd__key">
+                                    <dt><LinkedText text={item.term} /></dt>
+                                    <dd><LinkedText text={item.meaning} /></dd>
+                                </div>
+                            {/each}
+                        </dl>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -220,16 +231,18 @@
                     {/each}
                 </div>
 
-                <!-- Two marks, set opposite each other the way the book sets them. -->
-                <div class="doc-sd__grid doc-sd__grid--2">
-                    {#each THE_MARK.pair as item}
-                        <article class="doc-sd__card doc-sd__card--face">
-                            <h3 class="doc-sd__card-title"><LinkedText text={item.term} /></h3>
-                            <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
-                            <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
-                        </article>
-                    {/each}
-                </div>
+                <Fold about="A character, not a stamp">
+                    <!-- Two marks, set opposite each other the way the book sets them. -->
+                    <div class="doc-sd__grid doc-sd__grid--2">
+                        {#each THE_MARK.pair as item}
+                            <article class="doc-sd__card doc-sd__card--face">
+                                <h3 class="doc-sd__card-title"><LinkedText text={item.term} /></h3>
+                                <p class="doc-sd__body"><LinkedText text={item.meaning} /></p>
+                                <p class="doc-sd__refs"><LinkedText text={item.refs} /></p>
+                            </article>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -245,6 +258,8 @@
                     sight that is doing the teaching - and both are true at once.
                 </p>
 
+                <StudyPlate id="heard-and-saw" />
+
                 <!-- The rule in three lines, before it is used twice. -->
                 <ol class="doc-sd__reasons doc-sd__reasons--3">
                     {#each PRINCIPLE as step, i}
@@ -256,68 +271,70 @@
                     {/each}
                 </ol>
 
-                {#if precedent}
-                    <div class="doc-sd__case">
-                        <p class="doc-sd__eyebrow">The precedent · <LinkedText text="Revelation 5" /></p>
-                        <h3 class="doc-sd__h3"><LinkedText text={precedent.label} /></h3>
-                        <p class="doc-sd__body doc-sd__body--intro"><LinkedText text={precedent.intro} /></p>
-                        <HeardSeen item={precedent} />
-                    </div>
-                {/if}
-
-                {#if application}
-                    <div class="doc-sd__case">
-                        <p class="doc-sd__eyebrow">The same turn · <LinkedText text="Revelation 7" /></p>
-                        <h3 class="doc-sd__h3"><LinkedText text={application.label} /></h3>
-                        <p class="doc-sd__body doc-sd__body--intro"><LinkedText text={application.intro} /></p>
-                        <HeardSeen item={application} />
-
-                        <div class="doc-sd__split doc-sd__split--reading">
-                            <div class="doc-sd__prose">
-                                <p class="doc-sd__eyebrow">What it means</p>
-                                {#each application.reading as para}
-                                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                                {/each}
-                            </div>
-
-                            <dl class="doc-sd__keys">
-                                {#each application.keys as key}
-                                    <div class="doc-sd__key">
-                                        <dt><LinkedText text={key.term} /></dt>
-                                        <dd>
-                                            <LinkedText text={key.meaning} />
-                                            <span class="doc-sd__key-refs"><LinkedText text={key.refs} /></span>
-                                        </dd>
-                                    </div>
-                                {/each}
-                            </dl>
+                <Fold about="John heard one thing. He turned, and saw another">
+                    {#if precedent}
+                        <div class="doc-sd__case">
+                            <p class="doc-sd__eyebrow">The precedent · <LinkedText text="Revelation 5" /></p>
+                            <h3 class="doc-sd__h3"><LinkedText text={precedent.label} /></h3>
+                            <p class="doc-sd__body doc-sd__body--intro"><LinkedText text={precedent.intro} /></p>
+                            <HeardSeen item={precedent} />
                         </div>
-                    </div>
-                {/if}
+                    {/if}
 
-                <!-- The illustration that settles it, and the phrase that is
-                     often read as though it were a measurement. -->
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow">Two descriptions of one crowd</p>
-                    <p class="doc-sd__body">
-                        Put a photograph of a crowd of children in front of anyone and ask where they
-                        come from, and they will answer from the skin, the eyes, the hair: Ethiopia,
-                        China, the Caribbean, the United States. Now say the children are all
-                        Christians - and then say they are all of Israel. Both statements are true.
-                        The eyes gave a physical description and the voice gave a spiritual one, and
-                        neither cancels the other.
-                    </p>
-                    <p class="doc-sd__body">
-                        That is exactly the position John is in. The voice gives him tribes and
-                        twelve thousands, which is the spiritual description. Then he turns, and what
-                        his eyes report is every nation, kindred, people and tongue. A great
-                        multitude which no man could number is a man’s way of speaking - the way a
-                        crowd is called countless, or people like sand. Anyone in a stadium of a
-                        hundred thousand says the same. It is not a statement that the saved are
-                        beyond arithmetic; it is a statement of what a crowd looks like to a pair of
-                        eyes.
-                    </p>
-                </div>
+                    {#if application}
+                        <div class="doc-sd__case">
+                            <p class="doc-sd__eyebrow">The same turn · <LinkedText text="Revelation 7" /></p>
+                            <h3 class="doc-sd__h3"><LinkedText text={application.label} /></h3>
+                            <p class="doc-sd__body doc-sd__body--intro"><LinkedText text={application.intro} /></p>
+                            <HeardSeen item={application} />
+
+                            <div class="doc-sd__split doc-sd__split--reading">
+                                <div class="doc-sd__prose">
+                                    <p class="doc-sd__eyebrow">What it means</p>
+                                    {#each application.reading as para}
+                                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                                    {/each}
+                                </div>
+
+                                <dl class="doc-sd__keys">
+                                    {#each application.keys as key}
+                                        <div class="doc-sd__key">
+                                            <dt><LinkedText text={key.term} /></dt>
+                                            <dd>
+                                                <LinkedText text={key.meaning} />
+                                                <span class="doc-sd__key-refs"><LinkedText text={key.refs} /></span>
+                                            </dd>
+                                        </div>
+                                    {/each}
+                                </dl>
+                            </div>
+                        </div>
+                    {/if}
+
+                    <!-- The illustration that settles it, and the phrase that is
+                         often read as though it were a measurement. -->
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow">Two descriptions of one crowd</p>
+                        <p class="doc-sd__body">
+                            Put a photograph of a crowd of children in front of anyone and ask where they
+                            come from, and they will answer from the skin, the eyes, the hair: Ethiopia,
+                            China, the Caribbean, the United States. Now say the children are all
+                            Christians - and then say they are all of Israel. Both statements are true.
+                            The eyes gave a physical description and the voice gave a spiritual one, and
+                            neither cancels the other.
+                        </p>
+                        <p class="doc-sd__body">
+                            That is exactly the position John is in. The voice gives him tribes and
+                            twelve thousands, which is the spiritual description. Then he turns, and what
+                            his eyes report is every nation, kindred, people and tongue. A great
+                            multitude which no man could number is a man’s way of speaking - the way a
+                            crowd is called countless, or people like sand. Anyone in a stadium of a
+                            hundred thousand says the same. It is not a statement that the saved are
+                            beyond arithmetic; it is a statement of what a crowd looks like to a pair of
+                            eyes.
+                        </p>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -372,11 +389,13 @@
                     </aside>
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide">
-                    {#each TRIBES.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="Twelve tribes - but not Israel’s twelve">
+                    <div class="doc-sd__prose doc-sd__prose--wide">
+                        {#each TRIBES.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -410,10 +429,9 @@
                     {#each MISREADINGS as item}
                         <article class="doc-sd__claim">
                             <p class="doc-sd__claim-text">“<LinkedText text={item.claim} />”</p>
-                            <div class="doc-sd__claim-ans">
-                                <span class="doc-sd__claim-k">Why not</span>
+                            <Fold label="Why not" tight>
                                 <p class="doc-sd__body"><LinkedText text={item.fails} /></p>
-                            </div>
+                            </Fold>
                         </article>
                     {/each}
                 </div>
@@ -433,23 +451,25 @@
 
                 <p class="doc-sd__note"><LinkedText text={TRIBULATION.article} /></p>
 
-                <div class="doc-sd__split">
-                    <div class="doc-sd__prose">
-                        {#each TRIBULATION.reading as para}
-                            <p class="doc-sd__body"><LinkedText text={para} /></p>
-                        {/each}
-                    </div>
+                <Fold about="The great tribulation - with the article">
+                    <div class="doc-sd__split">
+                        <div class="doc-sd__prose">
+                            {#each TRIBULATION.reading as para}
+                                <p class="doc-sd__body"><LinkedText text={para} /></p>
+                            {/each}
+                        </div>
 
-                    <aside class="doc-sd__aside">
-                        <p class="doc-sd__aside-k">The time it names</p>
-                        {#each TRIBULATION.witnesses as w}
-                            <blockquote class="doc-sd__quote">
-                                <LinkedText text={w.quote} />
-                                <cite><LinkedText text={w.refs} /></cite>
-                            </blockquote>
-                        {/each}
-                    </aside>
-                </div>
+                        <aside class="doc-sd__aside">
+                            <p class="doc-sd__aside-k">The time it names</p>
+                            {#each TRIBULATION.witnesses as w}
+                                <blockquote class="doc-sd__quote">
+                                    <LinkedText text={w.quote} />
+                                    <cite><LinkedText text={w.refs} /></cite>
+                                </blockquote>
+                            {/each}
+                        </aside>
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -471,11 +491,13 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide">
-                    {#each ROBES.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="Given, and washed">
+                    <div class="doc-sd__prose doc-sd__prose--wide">
+                        {#each ROBES.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -484,6 +506,8 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow">What the washing removes</p>
                 <h2 class="doc-sd__h2">The pollution of sin, and the day it is dealt with.</h2>
+
+                <StudyPlate id="day-of-atonement" />
 
                 <blockquote class="doc-sd__pull">
                     <LinkedText text={BLOTTING.quote} />
@@ -496,18 +520,20 @@
                     {/each}
                 </div>
 
-                <!-- The feasts, because they are where the sequence is set. -->
-                <div class="doc-sd__grid doc-sd__grid--4">
-                    {#each BLOTTING.feasts as feast}
-                        <article class="doc-sd__card doc-sd__card--slim">
-                            <h3 class="doc-sd__card-title doc-sd__card-title--sm"><LinkedText text={feast.term} /></h3>
-                            <p class="doc-sd__body"><LinkedText text={feast.meaning} /></p>
-                            <p class="doc-sd__refs"><LinkedText text={feast.refs} /></p>
-                        </article>
-                    {/each}
-                </div>
+                <Fold about="The pollution of sin, and the day it is dealt with">
+                    <!-- The feasts, because they are where the sequence is set. -->
+                    <div class="doc-sd__grid doc-sd__grid--4">
+                        {#each BLOTTING.feasts as feast}
+                            <article class="doc-sd__card doc-sd__card--slim">
+                                <h3 class="doc-sd__card-title doc-sd__card-title--sm"><LinkedText text={feast.term} /></h3>
+                                <p class="doc-sd__body"><LinkedText text={feast.meaning} /></p>
+                                <p class="doc-sd__refs"><LinkedText text={feast.refs} /></p>
+                            </article>
+                        {/each}
+                    </div>
 
-                <p class="doc-sd__note"><LinkedText text={BLOTTING.closing} /></p>
+                    <p class="doc-sd__note"><LinkedText text={BLOTTING.closing} /></p>
+                </Fold>
             </div>
         </section>
 
@@ -526,19 +552,21 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide">
-                    {#each TEMPLE.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="Day and night in his temple">
+                    <div class="doc-sd__prose doc-sd__prose--wide">
+                        {#each TEMPLE.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
 
-                <div class="doc-sd__turn">
-                    <blockquote class="doc-sd__pull doc-sd__pull--quiet">
-                        <LinkedText text={TEMPLE.promises.quote} />
-                        <cite><LinkedText text={TEMPLE.promises.refs} /></cite>
-                    </blockquote>
-                    <p class="doc-sd__body"><LinkedText text={TEMPLE.promises.note} /></p>
-                </div>
+                    <div class="doc-sd__turn">
+                        <blockquote class="doc-sd__pull doc-sd__pull--quiet">
+                            <LinkedText text={TEMPLE.promises.quote} />
+                            <cite><LinkedText text={TEMPLE.promises.refs} /></cite>
+                        </blockquote>
+                        <p class="doc-sd__body"><LinkedText text={TEMPLE.promises.note} /></p>
+                    </div>
+                </Fold>
             </div>
         </section>
 

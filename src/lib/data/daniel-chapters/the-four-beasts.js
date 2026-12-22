@@ -51,6 +51,7 @@ export default {
 		},
 		{
 			heading: 'Four beasts, four kings — which is to say four empires',
+			plate: 'four-beasts',
 			paragraphs: [
 				'The interpreting angel says the four beasts are “four kings, which shall arise out of the earth.” Read it as four individual men and you have men who were not born of women but came up out of the ground. Six verses later the angel settles it himself: “the fourth beast shall be the fourth kingdom upon earth.” The beasts are kingdoms, named through their kings.',
 				'One further distinction matters later. In Bible usage there is no separate word for empire; today there is a difference — a kingdom is one state, an empire is a state that rules other states, as Britain ruled the Caribbean, India and much else. These four beasts are empires. That is exactly why the fourth one can carry ten horns: an empire can have kingdoms on it.'
@@ -152,6 +153,7 @@ export default {
 		},
 		{
 			heading: 'Thrones set, and the books opened',
+			plate: 'books-opened',
 			paragraphs: [
 				'The King James has “I beheld till the thrones were cast down”; other versions have “I kept looking until thrones were set up.” The difference is worth the trouble, because the second makes clear there is no scene break here. Daniel is watching the horn; he keeps watching; and while he is still watching, thrones are set in place.',
 				'What he is looking into is the throne room of heaven. The Ancient of Days takes His seat — God the Father, clothed in white as snow, the hair of His head like pure wool, His throne a fiery flame. A stream of fire goes out from before Him. Thousands minister to Him; ten thousand times ten thousand stand before Him. “The judgment was set, and the books were opened.”'

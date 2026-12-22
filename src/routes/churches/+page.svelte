@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -72,6 +74,8 @@
                 />
             </figure>
         </section>
+
+        <InShort />
 
         <!-- ========================= THE LITERAL SEVEN ========================= -->
         <!-- Settled first, and then left behind: the congregations were real, and
@@ -213,36 +217,40 @@
 
                     <p class="doc-ch__body"><LinkedText text={church.body} /></p>
 
-                    {#if church.second}
-                        <!-- Several of the letters address two parties at once: God's
-                             people, and something standing among them that is not. -->
-                        <p class="doc-ch__second" data-church={church.id}>
-                            <span class="doc-ch__second-k">The other party addressed</span>
-                            <LinkedText text={church.second} />
-                        </p>
-                    {/if}
+                    <Fold about={church.name}>
+                        <div class="doc-ch__more">
+                            {#if church.second}
+                                <!-- Several of the letters address two parties at once: God's
+                                     people, and something standing among them that is not. -->
+                                <p class="doc-ch__second" data-church={church.id}>
+                                    <span class="doc-ch__second-k">The other party addressed</span>
+                                    <LinkedText text={church.second} />
+                                </p>
+                            {/if}
 
-                    {#if church.today}
-                        <p class="doc-ch__today">
-                            <span class="doc-ch__today-k">Where it is found now</span>
-                            <LinkedText text={church.today} />
-                        </p>
-                    {/if}
+                            {#if church.today}
+                                <p class="doc-ch__today">
+                                    <span class="doc-ch__today-k">Where it is found now</span>
+                                    <LinkedText text={church.today} />
+                                </p>
+                            {/if}
 
-                    <dl class="doc-ch__lines">
-                        <div>
-                            <dt>The verdict</dt>
-                            <dd><LinkedText text={church.verdict} /></dd>
+                            <dl class="doc-ch__lines">
+                                <div>
+                                    <dt>The verdict</dt>
+                                    <dd><LinkedText text={church.verdict} /></dd>
+                                </div>
+                                <div>
+                                    <dt>The counsel</dt>
+                                    <dd><LinkedText text={church.counsel} /></dd>
+                                </div>
+                                <div>
+                                    <dt>To him that overcometh</dt>
+                                    <dd><LinkedText text={church.promise} /></dd>
+                                </div>
+                            </dl>
                         </div>
-                        <div>
-                            <dt>The counsel</dt>
-                            <dd><LinkedText text={church.counsel} /></dd>
-                        </div>
-                        <div>
-                            <dt>To him that overcometh</dt>
-                            <dd><LinkedText text={church.promise} /></dd>
-                        </div>
-                    </dl>
+                    </Fold>
 
                     <a href="/churches/{church.id}" class="doc-ch__btn doc-ch__btn--quiet doc-ch__letter-link">
                         The letter to {church.name}

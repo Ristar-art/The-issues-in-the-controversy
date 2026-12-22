@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -126,6 +128,8 @@
             <HeroExpand src={study.hero.src} alt={study.hero.alt} caption={study.hero.caption} />
         </section>
 
+        <InShort />
+
         <!-- =========================== THE QUESTION ========================== -->
         <section class="doc-kd__whole" use:reveal>
             <div>
@@ -197,9 +201,20 @@
 
                 <div class:doc-kd__split={!!section.quote}>
                     <div class="doc-kd__stack">
-                        {#each section.paragraphs ?? [] as paragraph}
-                            <p class="doc-kd__body"><LinkedText text={paragraph} /></p>
-                        {/each}
+                        {#if section.paragraphs?.length > 1}
+                            <p class="doc-kd__body"><LinkedText text={section.paragraphs[0]} /></p>
+                            <Fold about={section.heading ?? ''}>
+                                <div class="doc-kd__stack">
+                                    {#each section.paragraphs.slice(1) as paragraph}
+                                        <p class="doc-kd__body"><LinkedText text={paragraph} /></p>
+                                    {/each}
+                                </div>
+                            </Fold>
+                        {:else}
+                            {#each section.paragraphs ?? [] as paragraph}
+                                <p class="doc-kd__body"><LinkedText text={paragraph} /></p>
+                            {/each}
+                        {/if}
                     </div>
                     {#if section.quote}
                         <blockquote class="doc-kd__pull">

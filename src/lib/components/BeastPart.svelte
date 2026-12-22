@@ -1,4 +1,5 @@
 <script>
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import BeastNav from '$lib/components/BeastNav.svelte';
@@ -89,6 +90,8 @@
                 <div class="bp-head__art">{@render art()}</div>
             {/if}
         </header>
+
+        <InShort />
 
         {@render children?.()}
 

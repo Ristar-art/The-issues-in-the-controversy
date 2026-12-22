@@ -1,4 +1,5 @@
 <script>
+    import InShort from '$lib/components/InShort.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import OverviewNav from '$lib/components/OverviewNav.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -147,6 +148,8 @@
             </h1>
             <p class="doc-dn__lede"><LinkedText text={INTRO.lede} /></p>
         </section>
+
+        <InShort />
 
         <!-- ======================== WHY DANIEL MATTERS ===================== -->
         <section class="doc-dn__why" use:reveal>

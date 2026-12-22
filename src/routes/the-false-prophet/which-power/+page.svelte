@@ -1,4 +1,6 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
     import { reveal } from '$lib/actions/reveal.js';
@@ -24,6 +26,8 @@
 
             <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={SEA_AND_EARTH.lede} /></p>
 
+            <StudyPlate id="two-beasts" />
+
             <dl class="doc-sd__keys doc-sd__keys--pair">
                 {#each SEA_AND_EARTH.keys as key}
                     <div class="doc-sd__key">
@@ -36,13 +40,15 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each SEA_AND_EARTH.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="One beast came out of the sea. This one comes out of the earth">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each SEA_AND_EARTH.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
 
-            <p class="doc-sd__note"><LinkedText text={SEA_AND_EARTH.note} /></p>
+                <p class="doc-sd__note"><LinkedText text={SEA_AND_EARTH.note} /></p>
+            </Fold>
         </div>
     </section>
 
@@ -65,12 +71,13 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each WHICH_POWER.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
-
+            <Fold about="Only one power in that half of the world is large enough to be used">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each WHICH_POWER.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 
@@ -91,12 +98,13 @@
                 {/each}
             </div>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each NOT_IN_THE_PROPHECY.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
-
+            <Fold about="The powers everybody expects to find here, and why they are not">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each NOT_IN_THE_PROPHECY.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 </BeastPart>

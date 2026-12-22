@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -54,6 +56,8 @@
             </div>
         </section>
 
+        <InShort />
+
         <!-- ============================== PART TWO ============================== -->
         <section class="doc-sd__band doc-sd__band--alt" id="where-the-book-turns" use:reveal>
             <div class="doc-sd__wrap">
@@ -73,12 +77,13 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each PART_TWO.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
-
+                <Fold about="One kingdom has been examined. This is the other one’s record">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each PART_TWO.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -105,13 +110,15 @@
                     {/each}
                 </div>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each THE_STANDING.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="Somebody is standing on the shore. The versions disagree about who">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each THE_STANDING.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
 
-                <p class="doc-sd__note"><LinkedText text={THE_STANDING.note} /></p>
+                    <p class="doc-sd__note"><LinkedText text={THE_STANDING.note} /></p>
+                </Fold>
             </div>
         </section>
 
@@ -134,25 +141,27 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each ONE_BEAST.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
-
-                <!-- The one argument the whole reading rests on. -->
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow"><LinkedText text={ONE_BEAST.turn.eyebrow} /></p>
-                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={ONE_BEAST.turn.lede} /></p>
-                    <div class="doc-sd__prose doc-sd__prose--wide">
-                        {#each ONE_BEAST.turn.points as point}
-                            <p class="doc-sd__body"><LinkedText text={point} /></p>
+                <Fold about="The beast is a kingdom, not a church">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each ONE_BEAST.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
-                        <p class="doc-sd__refs"><LinkedText text={ONE_BEAST.turn.refs} /></p>
                     </div>
-                </div>
 
-                <p class="doc-sd__note"><LinkedText text={ONE_BEAST.note} /></p>
+                    <!-- The one argument the whole reading rests on. -->
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow"><LinkedText text={ONE_BEAST.turn.eyebrow} /></p>
+                        <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={ONE_BEAST.turn.lede} /></p>
+                        <div class="doc-sd__prose doc-sd__prose--wide">
+                            {#each ONE_BEAST.turn.points as point}
+                                <p class="doc-sd__body"><LinkedText text={point} /></p>
+                            {/each}
+                            <p class="doc-sd__refs"><LinkedText text={ONE_BEAST.turn.refs} /></p>
+                        </div>
+                    </div>
+
+                    <p class="doc-sd__note"><LinkedText text={ONE_BEAST.note} /></p>
+                </Fold>
             </div>
         </section>
 
@@ -175,24 +184,26 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each FOUR_PLACES.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
-
-                <div class="doc-sd__turn">
-                    <p class="doc-sd__eyebrow"><LinkedText text={FOUR_PLACES.turn.eyebrow} /></p>
-                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={FOUR_PLACES.turn.lede} /></p>
-                    <div class="doc-sd__prose doc-sd__prose--wide">
-                        {#each FOUR_PLACES.turn.points as point}
-                            <p class="doc-sd__body"><LinkedText text={point} /></p>
+                <Fold about="The book says “the beast”, and means the same one every time">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each FOUR_PLACES.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
                         {/each}
-                        <p class="doc-sd__refs"><LinkedText text={FOUR_PLACES.turn.refs} /></p>
                     </div>
-                </div>
 
-                <p class="doc-sd__note"><LinkedText text={FOUR_PLACES.note} /></p>
+                    <div class="doc-sd__turn">
+                        <p class="doc-sd__eyebrow"><LinkedText text={FOUR_PLACES.turn.eyebrow} /></p>
+                        <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={FOUR_PLACES.turn.lede} /></p>
+                        <div class="doc-sd__prose doc-sd__prose--wide">
+                            {#each FOUR_PLACES.turn.points as point}
+                                <p class="doc-sd__body"><LinkedText text={point} /></p>
+                            {/each}
+                            <p class="doc-sd__refs"><LinkedText text={FOUR_PLACES.turn.refs} /></p>
+                        </div>
+                    </div>
+
+                    <p class="doc-sd__note"><LinkedText text={FOUR_PLACES.note} /></p>
+                </Fold>
             </div>
         </section>
 

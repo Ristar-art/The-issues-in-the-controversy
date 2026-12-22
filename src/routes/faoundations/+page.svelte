@@ -1,4 +1,5 @@
 <script>
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import {
@@ -116,6 +117,8 @@
                 caption="The war in heaven - an artist’s impression."
             />
         </section>
+
+        <InShort />
 
         <!-- =========================== THE WHOLE ============================ -->
         <section class="doc-fd__whole" use:reveal>

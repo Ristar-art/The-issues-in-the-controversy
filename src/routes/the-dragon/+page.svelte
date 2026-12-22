@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -46,6 +48,8 @@
             </div>
         </section>
 
+        <InShort />
+
         <!-- ============================== PART TWO ============================== -->
         <section class="doc-sd__band doc-sd__band--alt" id="where-the-book-turns" use:reveal>
             <div class="doc-sd__wrap">
@@ -65,13 +69,15 @@
                     {/each}
                 </dl>
 
-                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                    {#each PART_TWO.reading as para}
-                        <p class="doc-sd__body"><LinkedText text={para} /></p>
-                    {/each}
-                </div>
+                <Fold about="One case has just closed. This is the other one opening">
+                    <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                        {#each PART_TWO.reading as para}
+                            <p class="doc-sd__body"><LinkedText text={para} /></p>
+                        {/each}
+                    </div>
 
-                <p class="doc-sd__note"><LinkedText text={PART_TWO.note} /></p>
+                    <p class="doc-sd__note"><LinkedText text={PART_TWO.note} /></p>
+                </Fold>
             </div>
         </section>
 
@@ -117,13 +123,15 @@
                     {/each}
                 </ol>
 
-                <div class="doc-sd__turn">
-                    <blockquote class="doc-sd__pull doc-sd__pull--quiet">
-                        <LinkedText text={THREE_ISSUES.quote} />
-                        <cite><LinkedText text={THREE_ISSUES.refs} /></cite>
-                    </blockquote>
-                    <p class="doc-sd__body"><LinkedText text={THREE_ISSUES.note} /></p>
-                </div>
+                <Fold about="One judgment. Three findings">
+                    <div class="doc-sd__turn">
+                        <blockquote class="doc-sd__pull doc-sd__pull--quiet">
+                            <LinkedText text={THREE_ISSUES.quote} />
+                            <cite><LinkedText text={THREE_ISSUES.refs} /></cite>
+                        </blockquote>
+                        <p class="doc-sd__body"><LinkedText text={THREE_ISSUES.note} /></p>
+                    </div>
+                </Fold>
             </div>
         </section>
 

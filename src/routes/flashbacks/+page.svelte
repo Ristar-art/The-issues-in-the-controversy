@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -89,6 +91,8 @@
             </nav>
         </section>
 
+        <InShort />
+
         <!-- ============================ THE PRINCIPLE ========================= -->
         <section class="doc-fb__principle" use:reveal>
             <div class="doc-fb__principle-text">
@@ -137,15 +141,17 @@
             <!-- What the seven are doing, in the order the text prints them. -->
             <div class="doc-fb__reading">
                 <p class="doc-fb__label">What each seal is doing</p>
-                <ol class="doc-fb__readlist">
-                    {#each SEAL_READING as seal}
-                        <li>
-                            <span class="doc-fb__read-label"><LinkedText text={seal.label} /></span>
-                            <span class="doc-fb__ref"><LinkedText text={seal.refs} /></span>
-                            <p class="doc-fb__body"><LinkedText text={seal.body} /></p>
-                        </li>
-                    {/each}
-                </ol>
+                <Fold about="What each seal is doing">
+                    <ol class="doc-fb__readlist">
+                        {#each SEAL_READING as seal}
+                            <li>
+                                <span class="doc-fb__read-label"><LinkedText text={seal.label} /></span>
+                                <span class="doc-fb__ref"><LinkedText text={seal.refs} /></span>
+                                <p class="doc-fb__body"><LinkedText text={seal.body} /></p>
+                            </li>
+                        {/each}
+                    </ol>
+                </Fold>
             </div>
 
             <div class="doc-fb__case">
@@ -159,14 +165,18 @@
                 </div>
             </div>
 
-            <div class="doc-fb__argument">
-                {#each SEALS_ARGUMENT as move}
-                    <article class="doc-fb__move">
-                        <p class="doc-fb__move-kicker"><LinkedText text={move.kicker} /></p>
-                        <h3 class="doc-fb__move-title"><LinkedText text={move.title} /></h3>
-                        <p class="doc-fb__move-body"><LinkedText text={move.body} /></p>
-                    </article>
-                {/each}
+            <div class="doc-fb__foldpad">
+                <Fold label="Read the argument" about="The argument for the seals">
+                    <div class="doc-fb__argument">
+                        {#each SEALS_ARGUMENT as move}
+                            <article class="doc-fb__move">
+                                <p class="doc-fb__move-kicker"><LinkedText text={move.kicker} /></p>
+                                <h3 class="doc-fb__move-title"><LinkedText text={move.title} /></h3>
+                                <p class="doc-fb__move-body"><LinkedText text={move.body} /></p>
+                            </article>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
         </section>
 
@@ -213,16 +223,18 @@
             <!-- The three things chapters 10–11 put in before the seventh. -->
             <div class="doc-fb__reading">
                 <p class="doc-fb__label">What the middle is made of</p>
-                <ol class="doc-fb__parts">
-                    {#each INTERLUDE_PARTS as part}
-                        <li>
-                            <span class="doc-fb__num"><LinkedText text={part.num} /></span>
-                            <h4 class="doc-fb__part-title"><LinkedText text={part.name} /></h4>
-                            <span class="doc-fb__ref"><LinkedText text={part.refs} /></span>
-                            <p class="doc-fb__body"><LinkedText text={part.body} /></p>
-                        </li>
-                    {/each}
-                </ol>
+                <Fold about="What the middle is made of">
+                    <ol class="doc-fb__parts">
+                        {#each INTERLUDE_PARTS as part}
+                            <li>
+                                <span class="doc-fb__num"><LinkedText text={part.num} /></span>
+                                <h4 class="doc-fb__part-title"><LinkedText text={part.name} /></h4>
+                                <span class="doc-fb__ref"><LinkedText text={part.refs} /></span>
+                                <p class="doc-fb__body"><LinkedText text={part.body} /></p>
+                            </li>
+                        {/each}
+                    </ol>
+                </Fold>
             </div>
 
             <div class="doc-fb__seamnote">
@@ -239,14 +251,18 @@
                 </p>
             </div>
 
-            <div class="doc-fb__argument">
-                {#each ARGUMENT as move}
-                    <article class="doc-fb__move">
-                        <p class="doc-fb__move-kicker"><LinkedText text={move.kicker} /></p>
-                        <h3 class="doc-fb__move-title"><LinkedText text={move.title} /></h3>
-                        <p class="doc-fb__move-body"><LinkedText text={move.body} /></p>
-                    </article>
-                {/each}
+            <div class="doc-fb__foldpad">
+                <Fold label="Read the argument" about="The argument for the trumpets">
+                    <div class="doc-fb__argument">
+                        {#each ARGUMENT as move}
+                            <article class="doc-fb__move">
+                                <p class="doc-fb__move-kicker"><LinkedText text={move.kicker} /></p>
+                                <h3 class="doc-fb__move-title"><LinkedText text={move.title} /></h3>
+                                <p class="doc-fb__move-body"><LinkedText text={move.body} /></p>
+                            </article>
+                        {/each}
+                    </div>
+                </Fold>
             </div>
 
             <blockquote class="doc-fb__quote doc-fb__quote--wide">
@@ -314,15 +330,17 @@
                 <h2 class="doc-fb__h2"><LinkedText text={CONTEXT.title} /></h2>
             </div>
 
-            <div class="doc-fb__cases">
-                {#each CONTEXT.cases as item}
-                    <article class="doc-fb__casecard">
-                        <span class="doc-fb__case-label"><LinkedText text={item.label} /></span>
-                        <span class="doc-fb__ref"><LinkedText text={item.refs} /></span>
-                        <p class="doc-fb__body"><LinkedText text={item.body} /></p>
-                    </article>
-                {/each}
-            </div>
+            <Fold about={CONTEXT.title}>
+                <div class="doc-fb__cases">
+                    {#each CONTEXT.cases as item}
+                        <article class="doc-fb__casecard">
+                            <span class="doc-fb__case-label"><LinkedText text={item.label} /></span>
+                            <span class="doc-fb__ref"><LinkedText text={item.refs} /></span>
+                            <p class="doc-fb__body"><LinkedText text={item.body} /></p>
+                        </article>
+                    {/each}
+                </div>
+            </Fold>
 
             <p class="doc-fb__body doc-fb__body--wide"><LinkedText text={CONTEXT.hint} /></p>
         </section>
@@ -334,14 +352,16 @@
                 <h2 class="doc-fb__h2"><LinkedText text={APPROACH.title} /></h2>
             </div>
 
-            <ol class="doc-fb__approachlist">
-                {#each APPROACH.points as point, i}
-                    <li>
-                        <span class="doc-fb__num">{String(i + 1).padStart(2, '0')}</span>
-                        <span><LinkedText text={point} /></span>
-                    </li>
-                {/each}
-            </ol>
+            <Fold about={APPROACH.title}>
+                <ol class="doc-fb__approachlist">
+                    {#each APPROACH.points as point, i}
+                        <li>
+                            <span class="doc-fb__num">{String(i + 1).padStart(2, '0')}</span>
+                            <span><LinkedText text={point} /></span>
+                        </li>
+                    {/each}
+                </ol>
+            </Fold>
 
             <p class="doc-fb__statement"><LinkedText text={APPROACH.close} /></p>
         </section>
@@ -582,6 +602,8 @@
         max-width: 52rem;
     }
 
+    .doc-fb__foldpad { padding: 0 var(--pad-x); }
+    .doc-fb__foldpad .doc-fb__argument { padding: 0; }
     .doc-fb__argument {
         padding: clamp(2rem, 4vw, 3rem) var(--pad-x) 0;
         display: grid;

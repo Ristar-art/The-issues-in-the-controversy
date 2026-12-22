@@ -1,4 +1,5 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
     import { reveal } from '$lib/actions/reveal.js';
@@ -41,20 +42,22 @@
                 {/each}
             </dl>
 
-            <figure class="hw-detail">
-                <div class="hw-detail__frame">
-                    <img
-                        src="/the woman on the beast.webp"
-                        alt="Detail of the beast: the ten crowned horns rising in a row out of its back and shoulders, behind and above the heads"
-                        width="1131"
-                        height="945"
-                        loading="lazy"
-                    />
-                </div>
-                <figcaption>
-                    This depiction is closer to the truth than most. The horns come up out of the shoulders - rooted in the body. Not one of them grows out of a head.
-                </figcaption>
-            </figure>
+            <Fold about="Ten horns, ten crowns, and not one of them on a head">
+                <figure class="hw-detail">
+                    <div class="hw-detail__frame">
+                        <img
+                            src="/the woman on the beast.webp"
+                            alt="Detail of the beast: the ten crowned horns rising in a row out of its back and shoulders, behind and above the heads"
+                            width="1131"
+                            height="945"
+                            loading="lazy"
+                        />
+                    </div>
+                    <figcaption>
+                        This depiction is closer to the truth than most. The horns come up out of the shoulders - rooted in the body. Not one of them grows out of a head.
+                    </figcaption>
+                </figure>
+            </Fold>
         </div>
     </section>
 
@@ -122,11 +125,13 @@
                 </figure>
             </div>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each WOMAN.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="She has no horns of her own. That is why she rides">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each WOMAN.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 

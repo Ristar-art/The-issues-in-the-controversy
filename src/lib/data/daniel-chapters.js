@@ -25,7 +25,7 @@ import kingsOfNorthAndSouth from './daniel-chapters/kings-of-north-and-south.js'
  * @property {string} ends       How the vision ends.
  * @property {string} intro
  * @property {string} pullQuote
- * @property {{ heading: string, paragraphs: string[], verses?: { ref: string, text?: string }[] }[]} sections
+ * @property {{ heading: string, plate?: string, paragraphs: string[], verses?: { ref: string, text?: string }[] }[]} sections
  * @property {{ ref: string, text?: string }[]} keyVerses
  * @property {string[]} takeaways
  */

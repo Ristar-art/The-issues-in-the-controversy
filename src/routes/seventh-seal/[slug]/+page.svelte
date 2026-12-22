@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
     import Seo from '$lib/components/Seo.svelte';
     import VerseRefs from '$lib/components/VerseRefs.svelte';
@@ -90,6 +92,8 @@
             </div>
         </header>
 
+        <InShort />
+
         <!-- ============================= BODY ============================= -->
         <div class="doc-sd__body">
             <aside class="doc-sd__aside">
@@ -145,9 +149,18 @@
                             {#if section.heading}
                                 <h2 class="doc-sd__heading"><LinkedText text={section.heading} /></h2>
                             {/if}
-                            {#each section.paragraphs ?? [] as paragraph}
-                                <p class="doc-sd__p"><LinkedText text={paragraph} /></p>
-                            {/each}
+                            {#if section.paragraphs?.length > 1}
+                                <p class="doc-sd__p"><LinkedText text={section.paragraphs[0]} /></p>
+                                <Fold about={section.heading ?? ''}>
+                                    {#each section.paragraphs.slice(1) as paragraph}
+                                        <p class="doc-sd__p"><LinkedText text={paragraph} /></p>
+                                    {/each}
+                                </Fold>
+                            {:else}
+                                {#each section.paragraphs ?? [] as paragraph}
+                                    <p class="doc-sd__p"><LinkedText text={paragraph} /></p>
+                                {/each}
+                            {/if}
                             {#if section.quote}
                                 <blockquote class="doc-sd__pull">
                                     <p><LinkedText text={section.quote.text} /></p>

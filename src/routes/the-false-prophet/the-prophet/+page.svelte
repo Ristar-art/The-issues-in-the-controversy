@@ -1,4 +1,6 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
     import { reveal } from '$lib/actions/reveal.js';
@@ -24,6 +26,8 @@
 
             <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={BEFORE_HIM.lede} /></p>
 
+            <StudyPlate id="dragon-and-two-beasts" />
+
             <dl class="doc-sd__keys doc-sd__keys--pair">
                 {#each BEFORE_HIM.keys as key}
                     <div class="doc-sd__key">
@@ -36,11 +40,13 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each BEFORE_HIM.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="Not after the first beast. In front of it, while it watches">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each BEFORE_HIM.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 
@@ -63,13 +69,15 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each WHY_PROPHET.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="Why a political power is called a prophet">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each WHY_PROPHET.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
 
-            <p class="doc-sd__note"><LinkedText text={WHY_PROPHET.note} /></p>
+                <p class="doc-sd__note"><LinkedText text={WHY_PROPHET.note} /></p>
+            </Fold>
         </div>
     </section>
 
@@ -92,11 +100,13 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each THE_WORSHIP.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="Nobody is going to be asked to admire Europe">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each THE_WORSHIP.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 </BeastPart>

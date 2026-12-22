@@ -1,4 +1,5 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
     import { reveal } from '$lib/actions/reveal.js';
@@ -40,35 +41,37 @@
                 {/each}
             </div>
 
-            <div class="pw-compare">
-                <figure class="pw-plate">
-                    <img
-                        src="/Daniel’s Four Beasts Amidst the Storm.webp"
-                        alt="Daniel's beasts rising out of a stormy sea: a winged lion on a rock, a bear with three ribs in its mouth, a leopard with four wings and four heads, and a dreadful iron-toothed beast with ten horns"
-                        width="1672"
-                        height="941"
-                        loading="lazy"
-                    />
-                    <figcaption>Daniel 7 - four beasts, one after another: lion, bear, leopard, and the dreadful fourth.</figcaption>
-                </figure>
+            <Fold about="Four animals, already named, in one body">
+                <div class="pw-compare">
+                    <figure class="pw-plate">
+                        <img
+                            src="/Daniel’s Four Beasts Amidst the Storm.webp"
+                            alt="Daniel's beasts rising out of a stormy sea: a winged lion on a rock, a bear with three ribs in its mouth, a leopard with four wings and four heads, and a dreadful iron-toothed beast with ten horns"
+                            width="1672"
+                            height="941"
+                            loading="lazy"
+                        />
+                        <figcaption>Daniel 7 - four beasts, one after another: lion, bear, leopard, and the dreadful fourth.</figcaption>
+                    </figure>
 
-                <figure class="pw-plate">
-                    <img
-                        src="/daniels beasts in one body.webp"
-                        alt="The seven-headed beast rising from a stormy sea, labelled: the lion's mouth (roaring authority), the bear's feet (power and might) and the leopard's body (agility and dominion). A panel reads: the four beasts in the beast - lion, mouth; bear, feet; leopard, body"
-                        width="1672"
-                        height="941"
-                        loading="lazy"
-                    />
-                    <figcaption>Revelation 13 - the same animals in one body, on one beast.</figcaption>
-                </figure>
-            </div>
+                    <figure class="pw-plate">
+                        <img
+                            src="/daniels beasts in one body.webp"
+                            alt="The seven-headed beast rising from a stormy sea, labelled: the lion's mouth (roaring authority), the bear's feet (power and might) and the leopard's body (agility and dominion). A panel reads: the four beasts in the beast - lion, mouth; bear, feet; leopard, body"
+                            width="1672"
+                            height="941"
+                            loading="lazy"
+                        />
+                        <figcaption>Revelation 13 - the same animals in one body, on one beast.</figcaption>
+                    </figure>
+                </div>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each THE_BODY.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each THE_BODY.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
+            </Fold>
         </div>
     </section>
 
@@ -82,21 +85,22 @@
             <div class="doc-sd__claims">
                 <article class="doc-sd__claim">
                     <p class="doc-sd__claim-text">“<LinkedText text={THE_SEAT.rejected.claim} />”</p>
-                    <div class="doc-sd__claim-ans">
-                        <span class="doc-sd__claim-k">Why not</span>
+                    <Fold label="Why not" tight>
                         <p class="doc-sd__body"><LinkedText text={THE_SEAT.rejected.fails} /></p>
-                    </div>
+                    </Fold>
                 </article>
             </div>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each THE_SEAT.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-                <p class="doc-sd__refs"><LinkedText text={THE_SEAT.refs} /></p>
-            </div>
+            <Fold about="And the dragon gave him his power, and his seat">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each THE_SEAT.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                    <p class="doc-sd__refs"><LinkedText text={THE_SEAT.refs} /></p>
+                </div>
 
-            <p class="doc-sd__note"><LinkedText text={THE_SEAT.note} /></p>
+                <p class="doc-sd__note"><LinkedText text={THE_SEAT.note} /></p>
+            </Fold>
         </div>
     </section>
 
@@ -123,31 +127,33 @@
                 {/each}
             </div>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each THE_WOUND.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-            </div>
+            <Fold about="One head, wounded to death, and the wound healed">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each THE_WOUND.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                </div>
 
-            <div class="doc-sd__claims doc-sd__claims--after">
-                <article class="doc-sd__claim">
-                    <p class="doc-sd__claim-text">“<LinkedText text={THE_WOUND.rejected.claim} />”</p>
-                    <div class="doc-sd__claim-ans">
-                        <span class="doc-sd__claim-k">Why not</span>
-                        <p class="doc-sd__body"><LinkedText text={THE_WOUND.rejected.fails} /></p>
-                    </div>
-                </article>
-            </div>
+                <div class="doc-sd__claims doc-sd__claims--after">
+                    <article class="doc-sd__claim">
+                        <p class="doc-sd__claim-text">“<LinkedText text={THE_WOUND.rejected.claim} />”</p>
+                        <div class="doc-sd__claim-ans">
+                            <span class="doc-sd__claim-k">Why not</span>
+                            <p class="doc-sd__body"><LinkedText text={THE_WOUND.rejected.fails} /></p>
+                        </div>
+                    </article>
+                </div>
 
-            <!-- The sittings disagree here, and the page says so rather
-                 than picking the tidier of the two. -->
-            <p class="doc-sd__note"><LinkedText text={THE_WOUND.tension} /></p>
+                <!-- The sittings disagree here, and the page says so rather
+                     than picking the tidier of the two. -->
+                <p class="doc-sd__note"><LinkedText text={THE_WOUND.tension} /></p>
 
-            <div class="doc-sd__turn">
-                <p class="doc-sd__eyebrow"><LinkedText text={THE_WOUND.turn.eyebrow} /></p>
-                <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_WOUND.turn.lede} /></p>
-                <p class="doc-sd__body"><LinkedText text={THE_WOUND.turn.note} /></p>
-            </div>
+                <div class="doc-sd__turn">
+                    <p class="doc-sd__eyebrow"><LinkedText text={THE_WOUND.turn.eyebrow} /></p>
+                    <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={THE_WOUND.turn.lede} /></p>
+                    <p class="doc-sd__body"><LinkedText text={THE_WOUND.turn.note} /></p>
+                </div>
+            </Fold>
         </div>
     </section>
 
@@ -176,12 +182,14 @@
                 {/each}
             </dl>
 
-            <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
-                {#each THE_WORSHIP.reading as para}
-                    <p class="doc-sd__body"><LinkedText text={para} /></p>
-                {/each}
-                <p class="doc-sd__refs"><LinkedText text={THE_WORSHIP.sources} /></p>
-            </div>
+            <Fold about="The whole earth worships it, including the people who worship nothing">
+                <div class="doc-sd__prose doc-sd__prose--wide doc-sd__prose--after">
+                    {#each THE_WORSHIP.reading as para}
+                        <p class="doc-sd__body"><LinkedText text={para} /></p>
+                    {/each}
+                    <p class="doc-sd__refs"><LinkedText text={THE_WORSHIP.sources} /></p>
+                </div>
+            </Fold>
         </div>
     </section>
 

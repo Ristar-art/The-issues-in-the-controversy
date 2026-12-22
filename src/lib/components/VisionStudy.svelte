@@ -1,4 +1,7 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import VerseRefs from '$lib/components/VerseRefs.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import { VISION_STUDIES, visionPosition } from '$lib/data/daniel-chapters.js';
@@ -47,6 +50,8 @@
             <p class="doc-vs__lede"><LinkedText text={study.blurb} /></p>
         </header>
 
+        <InShort />
+
         <!-- ============================== BODY ============================= -->
         <div class="doc-vs__body">
             <aside class="doc-vs__aside">
@@ -90,9 +95,19 @@
                 {#each study.sections as section}
                     <section class="doc-vs__section" id={anchor(section.heading)}>
                         <h2 class="doc-vs__heading"><LinkedText text={section.heading} /></h2>
-                        {#each section.paragraphs as paragraph}
-                            <p class="doc-vs__p"><LinkedText text={paragraph} /></p>
-                        {/each}
+                        {#if section.plate}<StudyPlate id={section.plate} />{/if}
+                        {#if section.paragraphs?.length > 1}
+                            <p class="doc-vs__p"><LinkedText text={section.paragraphs[0]} /></p>
+                            <Fold about={section.heading ?? ''}>
+                                {#each section.paragraphs.slice(1) as paragraph}
+                                    <p class="doc-vs__p"><LinkedText text={paragraph} /></p>
+                                {/each}
+                            </Fold>
+                        {:else}
+                            {#each section.paragraphs ?? [] as paragraph}
+                                <p class="doc-vs__p"><LinkedText text={paragraph} /></p>
+                            {/each}
+                        {/if}
                         {#if section.verses?.length}
                             <!-- Bare references are listed together; a reference
                                  carrying its own words gets its own block. -->

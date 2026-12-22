@@ -1,4 +1,6 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
+    import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import HeroExpand from '$lib/components/HeroExpand.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -76,6 +78,8 @@
             <HeroExpand src={church.img} alt={church.alt} caption={`${church.name} · ${church.reference}`} />
         </figure>
 
+        <InShort />
+
         <!-- ============================= BODY ============================= -->
         <div class="doc-cd__body">
             <aside class="doc-cd__aside">
@@ -143,9 +147,18 @@
                     {#each data.detail.sections as section}
                         <section class="doc-cd__section">
                             <h2 class="doc-cd__heading"><LinkedText text={section.heading} /></h2>
-                            {#each section.paragraphs as para}
-                                <p class="doc-cd__p"><LinkedText text={para} /></p>
-                            {/each}
+                            {#if section.paragraphs?.length > 1}
+                                <p class="doc-cd__p"><LinkedText text={section.paragraphs[0]} /></p>
+                                <Fold about={section.heading ?? ''}>
+                                    {#each section.paragraphs.slice(1) as paragraph}
+                                        <p class="doc-cd__p"><LinkedText text={paragraph} /></p>
+                                    {/each}
+                                </Fold>
+                            {:else}
+                                {#each section.paragraphs ?? [] as paragraph}
+                                    <p class="doc-cd__p"><LinkedText text={paragraph} /></p>
+                                {/each}
+                            {/if}
                             {#if section.verses?.length}
                                 {#each section.verses as v}
                                     <blockquote class="doc-cd__verse">
@@ -352,6 +365,7 @@
         border-radius: 2px;
         overflow: hidden;
         background: var(--doc-bg-2);
+        margin-bottom: clamp(2rem, 4vw, 3rem);
     }
     .doc-cd__plate img {
         display: block;

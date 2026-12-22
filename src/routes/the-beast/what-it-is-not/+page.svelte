@@ -1,4 +1,5 @@
 <script>
+    import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
     import { reveal } from '$lib/actions/reveal.js';
@@ -17,10 +18,9 @@
                 {#each REJECTED.claims as item}
                     <article class="doc-sd__claim">
                         <p class="doc-sd__claim-text">“<LinkedText text={item.claim} />”</p>
-                        <div class="doc-sd__claim-ans">
-                            <span class="doc-sd__claim-k">Why not</span>
+                        <Fold label="Why not" tight>
                             <p class="doc-sd__body"><LinkedText text={item.fails} /></p>
-                        </div>
+                        </Fold>
                     </article>
                 {/each}
             </div>
