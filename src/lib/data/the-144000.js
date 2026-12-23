@@ -11,19 +11,20 @@
 
 export const TITLE = 'The 144,000';
 export const SUBTITLE =
-	'Chapter 6 ends with a question. Chapter 7 is the answer - and it answers by naming the company that will be standing when the day of wrath falls.';
+	'Chapter 6 ends with a question: who will be able to stand? Chapter 7 answers it.';
 
 /** The question the chapter exists to answer. */
 export const QUESTION = {
+	lead: 'Revelation 6 shows the seals being opened one by one. At the sixth, the sky and the earth are shaken, and people hide in the rocks because the day of God’s wrath has come. The chapter then ends with their cry:',
 	quote: 'For the great day of his wrath is come; and who shall be able to stand?',
 	refs: 'Revelation 6:17',
 	notes: [
-		'Nothing in the vision is filler. Revelation is not a recording of things that happened to be said - it is a vision God composed, and every word spoken in it is a word he put there. So when he has the great men of the earth cry out and ask who shall be able to stand, he is not decorating the scene. He is asking the reader a question, the way a teacher asks a question: to make the mind reach for the answer.',
-		'The wrath of God has a fixed meaning in this book. I saw another sign in heaven, great and marvellous, seven angels having the seven last plagues; for in them is filled up the wrath of God. Wherever the wrath of God appears in Revelation, the seven last plagues are what is meant.',
-		'So the question is: who will come through the seven last plagues? And the answer begins in the very next verse, because there are no chapter divisions in the original - John never wrote a chapter seven. The four angels holding the winds follow straight on from the question.'
+		'God gave John this vision, so the question is there for a purpose. God wants the reader to ask it too, and to look for the answer.',
+		'What is this wrath? Revelation tells us: seven angels having the seven last plagues; for in them is filled up the wrath of God (Revelation 15:1). So the question means: who will come through the seven last plagues?',
+		'Chapter 7 gives the answer. John did not divide his book into chapters, so there is no break between the question and what comes next: angels holding back the winds of trouble until God’s servants are sealed.'
 	],
 	pivot:
-		'Read the question first and the 144,000 stop being a puzzle taken out of the blue. They are the answer to a question already asked: these are the ones who will be able to stand.'
+		'That is where the 144,000 come from. They are the answer to the question: these are the ones who will be able to stand.'
 };
 
 /** Where the sealing falls in the sequence of the seals. */

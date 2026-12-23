@@ -93,14 +93,15 @@
         <section class="doc-sd__band doc-sd__band--alt" id="the-question" use:reveal>
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow">Why the chapter exists</p>
-                <h2 class="doc-sd__h2">God asks, because he means to answer.</h2>
+                <h2 class="doc-sd__h2">Who will be able to stand?</h2>
+                <p class="doc-sd__body"><LinkedText text={QUESTION.lead} /></p>
 
                 <blockquote class="doc-sd__pull">
                     <LinkedText text={QUESTION.quote} />
                     <cite><LinkedText text={QUESTION.refs} /></cite>
                 </blockquote>
 
-                <div class="doc-sd__cols">
+                <div class="doc-sd__prose">
                     {#each QUESTION.notes as note}
                         <p class="doc-sd__body"><LinkedText text={note} /></p>
                     {/each}
