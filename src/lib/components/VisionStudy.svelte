@@ -38,9 +38,9 @@
              a borrowed one would say more than the text does. -->
         <header class="doc-vs__head">
             <nav class="doc-vs__crumbs" aria-label="Breadcrumb">
-                <a href="/overview">The parallel chart</a>
+                <a href="/the-bigger-picture">The parallel chart</a>
                 <span aria-hidden="true">·</span>
-                <a href="/overview/daniel">Daniel</a>
+                <a href="/the-bigger-picture/daniel">Daniel</a>
                 <span aria-hidden="true">·</span>
                 <span>Vision <LinkedText text={num} /> / <LinkedText text={total} /></span>
             </nav>
@@ -70,7 +70,7 @@
                 <div class="doc-vs__meta">
                     <p class="doc-vs__meta-label">Within</p>
                     <p class="doc-vs__meta-value">
-                        <a class="doc-vs__meta-link" href="/overview/daniel">The visions of Daniel</a>
+                        <a class="doc-vs__meta-link" href="/the-bigger-picture/daniel">The visions of Daniel</a>
                     </p>
                 </div>
 
@@ -165,7 +165,7 @@
                     <span class="doc-vs__walk-title">{position.previous.title} {position.previous.titleEm}</span>
                 </a>
             {:else}
-                <a href="/overview/daniel" class="doc-vs__walk-link">
+                <a href="/the-bigger-picture/daniel" class="doc-vs__walk-link">
                     <span class="doc-vs__walk-dir">← The four visions</span>
                     <span class="doc-vs__walk-title">Where this vision comes from</span>
                 </a>
@@ -177,7 +177,7 @@
                     <span class="doc-vs__walk-title">{position.next.title} {position.next.titleEm}</span>
                 </a>
             {:else}
-                <a href="/overview/revelation" class="doc-vs__walk-link doc-vs__walk-link--end">
+                <a href="/the-bigger-picture/revelation" class="doc-vs__walk-link doc-vs__walk-link--end">
                     <span class="doc-vs__walk-dir">Onward →</span>
                     <span class="doc-vs__walk-title">The book of Revelation</span>
                 </a>

@@ -169,7 +169,7 @@ export const KINGDOM_STUDY = {
 	],
 
 	related: [
-		{ label: 'The overview and the chart', href: '/overview', note: 'Where the claim that the kingdom is established is put to work.' },
+		{ label: 'The bigger picture and the chart', href: '/the-bigger-picture', note: 'Where the claim that the kingdom is established is put to work.' },
 		{ label: 'The seven seals', href: '/seals', note: 'The kingdom of Christ contending with the kingdoms of this world.' },
 		{ label: 'The 144,000', href: '/the-144000', note: 'The people the King lives in, sealed.' },
 		{ label: 'The lexicon of symbols', href: '/symbols', note: 'The language the prophecies are written in.' }
@@ -181,6 +181,9 @@ export const GOSPEL_HREF = '/the-kingdom/the-gospel-of-the-kingdom';
 
 // The book that sets the gospel of the kingdom out at length, read as a book
 // at /the-kingdom/the-gospel-of-the-kingdom/the-good-news-is-better-than-you-think.
+// The book read aloud, part by part, on YouTube; shown under the book.
+export const GOOD_NEWS_PLAYLIST_ID = 'PLLuokgHqvVHFAfgeVvirSvM9RPD7NE88G';
+
 export const GOOD_NEWS_BOOK = {
 	title: 'The Good News Is Better Than You Think',
 	author: 'David Clayton',
@@ -235,7 +238,7 @@ export const GOSPEL_OF_THE_KINGDOM = {
 		{ label: `Read the book: ${GOOD_NEWS_BOOK.title}`, href: GOOD_NEWS_BOOK.href },
 		{ label: 'The kingdom of God', href: KINGDOM_HREF },
 		{ label: 'The parables of the kingdom', href: `${KINGDOM_HREF}#parables` },
-		{ label: 'The overview and the chart', href: '/overview' }
+		{ label: 'The bigger picture and the chart', href: '/the-bigger-picture' }
 	]
 };
 

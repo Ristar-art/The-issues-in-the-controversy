@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import Seo from '$lib/components/Seo.svelte';
@@ -199,6 +200,7 @@
                 <p class="doc-fd__q">Q02 · <LinkedText text={QUESTIONS[1].q} /></p>
                 <h2 class="doc-fd__h2">Satan’s weapon is <span class="doc-fd__em">propaganda.</span></h2>
             </header>
+                <StudyPlate id="studying-revelation" />
 
             <div class="doc-fd__split">
                 <div>

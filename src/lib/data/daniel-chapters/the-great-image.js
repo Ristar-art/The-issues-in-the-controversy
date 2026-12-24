@@ -8,7 +8,7 @@
 /** @type {VisionStudy} */
 export default {
 	slug: 'the-great-image',
-	href: '/overview/daniel/the-great-image',
+	href: '/the-bigger-picture/daniel/the-great-image',
 	chapter: 'Daniel 2',
 	aspect: 'Geographic',
 	title: 'The Great Image',

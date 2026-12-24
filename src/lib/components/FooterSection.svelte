@@ -1,4 +1,13 @@
 <script>
+    import LinkedText from '$lib/components/LinkedText.svelte';
+    import { navLinks } from '$lib/data/nav.js';
+
+    // Plain pages in one column; each titled group of studies gets its own.
+    const columns = [
+        ...navLinks.flatMap((link) => link.sections ?? []),
+        { title: 'The site', items: navLinks.filter((link) => !link.sections) }
+    ];
+
     let { footer } = $props();
 
     // Brand glyphs are inlined rather than drawn from an icon font: the markup
@@ -37,93 +46,138 @@
 </script>
 
 <div class="doc-footer">
-    <div class="doc-footer__logo">
-        <img src="/logoimage.jpg" alt="The Endgame of Heaven" />
-    </div>
+    <div class="doc-footer__inner">
+        <div class="doc-footer__top">
+            <div class="doc-footer__brand">
+                <a href="/" class="doc-footer__home">
+                    <img src="/logoimage.jpg" alt="" />
+                    <span>The Endgame of Heaven</span>
+                </a>
 
-    {#if footer.tagline}
-        <p class="doc-footer__tagline">{footer.tagline}</p>
-    {/if}
-
-    <div class="doc-footer__links">
-        {#each footer.quickLinks ?? [] as link}
-            <a href={link.href} class="doc-footer__link">{link.label}</a>
-        {/each}
-    </div>
-
-    {#if footer.socialLinks?.length}
-        <div class="doc-footer__social">
-            {#each footer.socialLinks as social}
-                {@const icon = iconFor(social.icon)}
-                <!-- An unrecognised name is skipped rather than rendered as an
-                     empty circle, which is how the icon-font version failed. -->
-                {#if icon}
-                    <a href={social.href} class="doc-footer__social-btn" aria-label={icon.label}>
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d={icon.path} />
-                        </svg>
-                    </a>
+                {#if footer.tagline}
+                    <p class="doc-footer__tagline">{footer.tagline}</p>
                 {/if}
-            {/each}
-        </div>
-    {/if}
 
-    <div class="doc-footer__copyright">
-        {footer.copyright ?? '© The Controversy Editorial. All Rights Reserved.'}
+                {#if footer.verse}
+                    <blockquote class="doc-footer__verse">
+                        “{footer.verse.quote}”
+                        <cite><LinkedText text={footer.verse.ref} /></cite>
+                    </blockquote>
+                {/if}
+
+                {#if footer.email}
+                    <a href="mailto:{footer.email}" class="doc-footer__link doc-footer__email">{footer.email}</a>
+                {/if}
+
+                {#if footer.socialLinks?.length}
+                    <div class="doc-footer__social">
+                        {#each footer.socialLinks as social}
+                            {@const icon = iconFor(social.icon)}
+                            <!-- An unrecognised name is skipped rather than rendered
+                                 as an empty circle. -->
+                            {#if icon}
+                                <a href={social.href} class="doc-footer__social-btn" aria-label={icon.label}>
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d={icon.path} />
+                                    </svg>
+                                </a>
+                            {/if}
+                        {/each}
+                    </div>
+                {/if}
+            </div>
+
+            <nav class="doc-footer__columns" aria-label="Footer">
+                {#each columns as column}
+                    <div>
+                        <h2 class="doc-footer__heading">{column.title}</h2>
+                        <ul>
+                            {#each column.items as link}
+                                <li><a href={link.href} class="doc-footer__link">{link.label}</a></li>
+                            {/each}
+                        </ul>
+                    </div>
+                {/each}
+            </nav>
+        </div>
+
+        <div class="doc-footer__copyright">{footer.copyright}</div>
     </div>
 </div>
 
 <style>
+    /* Same palette as the top bar and About: purple in the dark theme, gold in
+       the light. */
     .doc-footer {
+        --doc-bg: #140836;
+        --doc-muted: #cbc3d9;
+        --doc-line: rgba(241, 235, 224, 0.2);
+        --accent: #f9c65a;
         width: 100%;
-        background: var(--doc-bg-2);
+        background: var(--doc-bg);
+        color: var(--doc-ink);
         border-top: 1px solid var(--doc-line);
-        padding: clamp(3rem, 8vw, 5rem) 1.5rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.75rem;
+        padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 6vw, 7rem) 2rem;
+        font-family: 'Public Sans', sans-serif;
     }
-    .doc-footer__logo img {
-        width: 3.6rem; height: auto; border-radius: 4px;
-        filter: contrast(1.05);
+    :global(:root[data-doc-theme='light']) .doc-footer {
+        --doc-bg: #e6ba5c;
+        --doc-ink: #140d03;
+        --doc-muted: #241a0a;
+        --doc-line: rgba(31, 22, 8, 0.32);
+        --accent: #4a2a8c;
     }
-    .doc-footer__tagline {
-        font-family: 'Newsreader', Georgia, serif;
-        font-style: italic;
-        font-size: 1.05rem;
-        color: var(--doc-muted);
-        text-align: center;
-        max-width: 32rem;
-        margin: 0;
-        line-height: 1.6;
+    .doc-footer__inner { max-width: 80rem; margin: 0 auto; }
+    .doc-footer__top { display: grid; gap: 3rem; }
+    @media (min-width: 1000px) {
+        .doc-footer__top { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
     }
-    .doc-footer__links {
-        display: flex; flex-wrap: wrap; justify-content: center;
-        gap: clamp(1.25rem, 4vw, 2.25rem);
+    .doc-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .doc-footer__home {
+        display: inline-flex; align-items: center; gap: 0.9rem;
+        font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 1.1rem;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--doc-ink); text-decoration: none;
     }
-    .doc-footer__link {
+    .doc-footer__home img { width: 3.4rem; height: auto; border-radius: 4px; }
+    .doc-footer__tagline { margin: 0; max-width: 26rem; line-height: 1.7; color: var(--doc-muted); }
+    .doc-footer__verse {
+        margin: 0; max-width: 26rem; padding-left: 1.1rem;
+        border-left: 2px solid var(--accent);
+        font-family: 'Newsreader', Georgia, serif; font-style: italic; line-height: 1.6;
+    }
+    .doc-footer__verse cite {
+        display: block; margin-top: 0.6rem; font-style: normal;
         font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.6875rem; letter-spacing: 0.24em; text-transform: uppercase;
-        color: var(--doc-muted); text-decoration: none;
-        transition: color 0.3s ease;
+        font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase;
     }
-    .doc-footer__link:hover { color: var(--doc-ember-soft); }
+    .doc-footer__columns {
+        display: grid; gap: 2.5rem 1.5rem; align-content: start;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    }
+    .doc-footer__heading {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif; font-weight: 400;
+        font-size: 1.15rem; letter-spacing: 0.06em; text-transform: uppercase;
+        color: var(--accent); margin: 0 0 1rem;
+    }
+    .doc-footer__columns ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+    .doc-footer__link { color: var(--doc-muted); text-decoration: none; transition: color 0.25s ease; }
+    .doc-footer__link:hover { color: var(--accent); }
+    .doc-footer__email { overflow-wrap: anywhere; }
+    .doc-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .doc-footer__social { display: flex; gap: 0.75rem; }
     .doc-footer__social-btn {
         width: 2.4rem; height: 2.4rem; border-radius: 999px;
         border: 1px solid var(--doc-line);
         display: inline-flex; align-items: center; justify-content: center;
         color: var(--doc-muted);
-        transition: border-color 0.3s ease, color 0.3s ease;
     }
-    .doc-footer__social-btn:hover { border-color: var(--doc-ember); color: var(--doc-ember-soft); }
-    .doc-footer__social-btn svg { width: 1.05rem; height: 1.05rem; display: block; }
+    .doc-footer__social-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .doc-footer__social-btn svg { width: 1.05rem; height: 1.05rem; }
     .doc-footer__copyright {
+        margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--doc-line);
         font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.625rem; letter-spacing: 0.3em; text-transform: uppercase;
-        color: var(--doc-dim);
-        margin-top: 0.75rem;
-        text-align: center;
+        font-size: 0.6875rem; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--doc-muted); text-align: center;
     }
 </style>

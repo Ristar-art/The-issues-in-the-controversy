@@ -313,6 +313,8 @@
                 <p class="doc-sd__eyebrow"><LinkedText text="Revelation 12:12" /></p>
                 <h2 class="doc-sd__h2">Heaven is told to rejoice. The earth is given a warning.</h2>
 
+                <StudyPlate id="devil-cast-out" />
+
                 <blockquote class="doc-sd__pull">
                     <LinkedText text={WOE_TO_THE_EARTH.quote} />
                     <cite><LinkedText text={WOE_TO_THE_EARTH.refs} /></cite>

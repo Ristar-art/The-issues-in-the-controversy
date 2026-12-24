@@ -1,20 +1,15 @@
 export function load() {
   return {
     footer: {
-      tagline: 'From the family at openface fellowship.',
-      quickLinks: [
-        { label: 'Home', href: '/' },
-        { label: 'About', href: '/about' },
-        { label: 'Topics', href: '/topics' },
-        // { label: 'Blog', href: '/blog' },
-        { label: 'Contact', href: '/contact' }
-      ],
-      socialLinks: [
-        { icon: 'facebook', href: '#' },
-        { icon: 'instagram', href: '#' },
-        { icon: 'tiktok', href: '#' }
-      ],
-      copyright: '© Open face fellowship. All Rights Reserved.'
+      tagline: 'Studies in Daniel and Revelation from the family at Open Face Fellowship.',
+      verse: {
+        quote: 'We all, with open face beholding as in a glass the glory of the Lord, are changed into the same image.',
+        ref: '2 Corinthians 3:18'
+      },
+      email: 'hello@openfacefellowship.com',
+      // Add { icon, href } entries here once the real profile addresses exist.
+      socialLinks: [] as { icon: string; href: string }[],
+      copyright: `© ${new Date().getFullYear()} Open Face Fellowship. All Rights Reserved.`
     }
   };
 }

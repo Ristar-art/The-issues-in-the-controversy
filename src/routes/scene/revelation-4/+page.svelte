@@ -97,7 +97,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
                     </svg>
                 </a>
-                <a href="/overview" class="doc-sc__btn doc-sc__btn--quiet">The parallel chart</a>
+                <a href="/the-bigger-picture" class="doc-sc__btn doc-sc__btn--quiet">The parallel chart</a>
                 <a href="/symbols" class="doc-sc__btn doc-sc__btn--quiet">The lexicon</a>
             </div>
         </section>

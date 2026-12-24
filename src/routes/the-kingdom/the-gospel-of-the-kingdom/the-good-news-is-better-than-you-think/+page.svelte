@@ -1,9 +1,14 @@
 <script>
     import Seo from '$lib/components/Seo.svelte';
-    import BookReader from '$lib/components/BookReader.svelte';
-    import { GOOD_NEWS_BOOK, GOSPEL_HREF } from '$lib/data/the-kingdom.js';
+    import BookPage from '$lib/components/BookPage.svelte';
+    import VideoGrid from '$lib/components/VideoGrid.svelte';
+    import { GOOD_NEWS_BOOK, GOOD_NEWS_PLAYLIST_ID, GOSPEL_HREF } from '$lib/data/the-kingdom.js';
+
+    let { data } = $props();
+    const videos = $derived(data.videos ?? []);
 
     const book = GOOD_NEWS_BOOK;
+    const playlistUrl = `https://www.youtube.com/playlist?list=${GOOD_NEWS_PLAYLIST_ID}`;
 </script>
 
 <Seo
@@ -13,92 +18,56 @@
     type="book"
 />
 
-<div class="doc-bk">
-    <header class="doc-bk__head">
-        <nav class="doc-bk__crumbs" aria-label="Breadcrumb">
-            <a href="/the-kingdom">The Kingdom</a>
-            <span aria-hidden="true">·</span>
-            <a href={GOSPEL_HREF}>The gospel of the kingdom</a>
-        </nav>
-        <h1 class="doc-bk__title">{book.title}</h1>
-        <p class="doc-bk__by">by {book.author}</p>
-    </header>
-
-    <BookReader src={book.pdf} title={book.title} />
-
-    <p class="doc-bk__foot">
-        <a href={GOSPEL_HREF}>← Back to the gospel of the kingdom</a>
-        <span aria-hidden="true">·</span>
-        <a href={book.pdf} download>Download the PDF</a>
-    </p>
-</div>
+<BookPage
+    {book}
+    back={{ href: GOSPEL_HREF, label: 'Back to the gospel of the kingdom' }}
+    crumbs={[
+        { href: '/the-kingdom', label: 'The Kingdom' },
+        { href: GOSPEL_HREF, label: 'The gospel of the kingdom' }
+    ]}
+>
+    <section class="doc-bk__videos" id="videos">
+        <header class="doc-bk__vhead">
+            <h2 class="doc-bk__title doc-bk__vtitle">Watch the series</h2>
+            <a class="doc-bk__vlink" href={playlistUrl} target="_blank" rel="noopener">
+                {videos.length ? `${videos.length} parts · ` : ''}Watch on YouTube ↗
+            </a>
+        </header>
+        <VideoGrid {videos} label={(video) => `Part ${video.episode}`} />
+    </section>
+</BookPage>
 
 <style>
-    .doc-bk {
-        --nav-h: 5.2rem;
-        --doc-bg: #2a1670;
-        min-height: 100vh;
-        background: radial-gradient(ellipse at 50% 40%, #35208a, var(--doc-bg) 65%);
-        color: var(--doc-ink);
-        font-family: 'Public Sans', sans-serif;
-        padding: calc(var(--nav-h) + 1.25rem) clamp(1rem, 4vw, 3rem) 3rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.5rem;
+    .doc-bk__videos {
+        width: 100%;
+        max-width: 80rem;
+        margin-top: clamp(2rem, 5vw, 4rem);
+        padding-top: clamp(2rem, 5vw, 4rem);
+        border-top: 1px solid var(--doc-line);
     }
-    :global(:root[data-doc-theme='light']) .doc-bk {
-        --doc-bg: #f3cf7a;
-        background: radial-gradient(ellipse at 50% 40%, #f7dc96, var(--doc-bg) 65%);
-        --doc-ink: #140d03;
-        --doc-muted: #241a0a;
-        --doc-dim: #4a3a1c;
-        --doc-ember: #7a3410;
-        --doc-ember-soft: #6a2c0c;
-        --doc-line: rgba(31, 22, 8, 0.3);
-        --doc-line-soft: rgba(31, 22, 8, 0.18);
-    }
-    .doc-bk__head { text-align: center; }
-    .doc-bk__crumbs {
-        display: flex;
-        justify-content: center;
-        gap: 0.6rem;
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.625rem;
-        letter-spacing: 0.24em;
-        text-transform: uppercase;
-        color: var(--doc-muted);
-        margin-bottom: 0.75rem;
-    }
-    .doc-bk a { color: inherit; text-decoration: none; transition: color 0.3s ease; }
-    .doc-bk a:hover { color: var(--doc-ember-soft); }
-    .doc-bk__title {
+    .doc-bk__videos h2 {
         font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
         font-weight: 400;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        font-size: clamp(1.8rem, 4.5vw, 3rem);
-        line-height: 1.15;
         color: var(--doc-ink);
-        margin: 0 0 0.5rem;
     }
-    .doc-bk__by {
-        font-family: 'Newsreader', Georgia, serif;
-        font-style: italic;
-        font-size: 1.1rem;
-        color: var(--doc-muted);
-        margin: 0;
-    }
-    .doc-bk__foot {
+    .doc-bk__videos a { color: inherit; text-decoration: none; }
+    .doc-bk__videos a:hover { color: var(--doc-ember-soft); }
+    .doc-bk__vhead {
         display: flex;
-        gap: 0.75rem;
         flex-wrap: wrap;
-        justify-content: center;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    }
+    .doc-bk__vtitle { font-size: clamp(1.75rem, 4vw, 2.75rem); margin: 0; }
+    .doc-bk__vlink {
         font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.625rem;
-        letter-spacing: 0.2em;
+        font-size: 0.6875rem;
+        letter-spacing: 0.22em;
         text-transform: uppercase;
-        color: var(--doc-dim);
-        margin: 0;
+        color: var(--doc-muted);
     }
 </style>

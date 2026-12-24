@@ -53,7 +53,7 @@ export const SYMBOL_GROUPS = [
 				meaning: 'An empire: a political power, never an individual.',
 				detail: 'Daniel says it twice. The four beasts are four kings, and the fourth beast is the fourth kingdom upon earth.',
 				refs: ['Daniel 7:17', 'Daniel 7:23'],
-				study: { href: '/overview/daniel/the-four-beasts', label: 'The Four Beasts' }
+				study: { href: '/the-bigger-picture/daniel/the-four-beasts', label: 'The Four Beasts' }
 			},
 			{
 				term: 'A Head',
@@ -74,7 +74,7 @@ export const SYMBOL_GROUPS = [
 				meaning: 'Religious Rome: the power that speaks great words and wears out the saints.',
 				detail: 'It rises among the ten in Daniel 7. In Daniel 8 it casts truth to the ground and takes away the daily.',
 				refs: ['Daniel 7:8', 'Daniel 7:25', 'Daniel 8:9-12'],
-				study: { href: '/overview/daniel/the-four-beasts', label: 'The Four Beasts' }
+				study: { href: '/the-bigger-picture/daniel/the-four-beasts', label: 'The Four Beasts' }
 			},
 			{
 				term: 'A Crown',
@@ -88,7 +88,7 @@ export const SYMBOL_GROUPS = [
 				meaning: 'A kingdom or a people.',
 				detail: 'The stone that breaks the image becomes a mountain and fills the earth. The seven heads are also called seven mountains.',
 				refs: ['Daniel 2:35', 'Daniel 2:44-45', 'Revelation 17:9'],
-				study: { href: '/overview/daniel/the-great-image', label: 'The Great Image' }
+				study: { href: '/the-bigger-picture/daniel/the-great-image', label: 'The Great Image' }
 			},
 			{
 				term: 'A Dragon',
@@ -144,63 +144,63 @@ export const SYMBOL_GROUPS = [
 				meaning: 'Babylon.',
 				detail: 'Daniel tells Nebuchadnezzar, “Thou art this head of gold.” The winged lion was Babylon’s own emblem.',
 				refs: ['Daniel 2:38', 'Daniel 7:4'],
-				study: { href: '/overview/daniel/the-great-image', label: 'The Great Image' }
+				study: { href: '/the-bigger-picture/daniel/the-great-image', label: 'The Great Image' }
 			},
 			{
 				term: 'Silver, a Bear, or a Ram',
 				meaning: 'Medo-Persia.',
 				detail: 'The bear is raised up on one side and one of the ram’s horns is higher, because Persia rose above Media.',
 				refs: ['Daniel 2:39', 'Daniel 7:5', 'Daniel 8:20'],
-				study: { href: '/overview/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
+				study: { href: '/the-bigger-picture/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
 			},
 			{
 				term: 'Brass, a Leopard, or a Goat',
 				meaning: 'Greece.',
 				detail: 'The leopard’s four wings are speed, and its four heads are the division after Alexander, who is the goat’s great horn.',
 				refs: ['Daniel 2:39', 'Daniel 7:6', 'Daniel 8:21-22'],
-				study: { href: '/overview/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
+				study: { href: '/the-bigger-picture/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
 			},
 			{
 				term: 'Iron, or the Dreadful Beast',
 				meaning: 'Rome.',
 				detail: 'No natural animal was fierce enough for the comparison, so the fourth beast has no name.',
 				refs: ['Daniel 2:40', 'Daniel 7:7'],
-				study: { href: '/overview/daniel/the-four-beasts', label: 'The Four Beasts' }
+				study: { href: '/the-bigger-picture/daniel/the-four-beasts', label: 'The Four Beasts' }
 			},
 			{
 				term: 'Iron Mixed with Clay',
 				meaning: 'The divided west that followed Rome.',
 				detail: 'Part strong and part brittle. The two mingle but will not hold together.',
 				refs: ['Daniel 2:41-43'],
-				study: { href: '/overview/daniel/the-great-image', label: 'The Great Image' }
+				study: { href: '/the-bigger-picture/daniel/the-great-image', label: 'The Great Image' }
 			},
 			{
 				term: 'The Stone Cut Without Hands',
 				meaning: 'Christ with His people, the 144,000.',
 				detail: 'It comes out of a mountain, the body of God’s people, and no human hand has a part in it.',
 				refs: ['Daniel 2:34-35', 'Daniel 2:44-45'],
-				study: { href: '/overview/daniel/the-great-image', label: 'The Great Image' }
+				study: { href: '/the-bigger-picture/daniel/the-great-image', label: 'The Great Image' }
 			},
 			{
 				term: 'The Kings of North and South',
 				meaning: 'Offices rather than nations.',
 				detail: 'Different powers hold them as the chapter moves on. The last king of the north is the beast power at the end.',
 				refs: ['Daniel 11:5-6', 'Daniel 11:40-45'],
-				study: { href: '/overview/daniel/kings-of-north-and-south', label: 'Kings of North and South' }
+				study: { href: '/the-bigger-picture/daniel/kings-of-north-and-south', label: 'Kings of North and South' }
 			},
 			{
 				term: 'The Daily',
 				meaning: 'The continual ministry of Christ for His people.',
 				detail: 'The bread, the lamp and the incense: the word, the Spirit and His righteousness. It is taken away when the church is kept ignorant of it.',
 				refs: ['Daniel 8:11-12', 'Exodus 30:7-8'],
-				study: { href: '/overview/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
+				study: { href: '/the-bigger-picture/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
 			},
 			{
 				term: 'The Host of Heaven',
 				meaning: 'God’s people, whose citizenship is in heaven.',
 				detail: 'They cannot be angels here, because a horn on the earth does not reach angels.',
 				refs: ['Daniel 8:10', 'Philippians 3:20'],
-				study: { href: '/overview/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
+				study: { href: '/the-bigger-picture/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
 			}
 		]
 	},
@@ -725,7 +725,7 @@ export const SYMBOL_GROUPS = [
 				meaning: 'One day, representing a year.',
 				detail: 'The words belong to the sanctuary service and its continual offering, the tamid.',
 				refs: ['Exodus 27:20-21', 'Daniel 8:14'],
-				study: { href: '/overview/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
+				study: { href: '/the-bigger-picture/daniel/ram-goat-and-horn', label: 'Ram, Goat and Horn' }
 			},
 			{
 				term: 'Ten Days',

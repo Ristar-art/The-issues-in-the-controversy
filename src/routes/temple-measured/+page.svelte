@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import Fold from '$lib/components/Fold.svelte';
     import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -96,6 +97,7 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow"><LinkedText text="Revelation 11:1-2" /></p>
                 <h2 class="doc-sd__h2">A reed like a rod, and a temple to measure.</h2>
+                <StudyPlate id="temple-in-heaven" />
 
                 <blockquote class="doc-sd__pull">
                     <LinkedText text={THE_TEMPLE.quote} />

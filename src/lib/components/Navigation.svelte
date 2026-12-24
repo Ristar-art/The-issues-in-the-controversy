@@ -1,12 +1,10 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { page } from '$app/stores';
+    import { navLinks } from '$lib/data/nav.js';
 
     type NavChild = { href: string; label: string };
-    // A dropdown is a set of titled columns rather than one flat list, so the
-    // destinations read as collections instead of six equal siblings.
-    type NavSection = { title: string; items: NavChild[] };
-    type NavLink = { href: string; label: string; sections?: NavSection[] };
+    type NavLink = (typeof navLinks)[number];
 
     let { landing = false } = $props();
     // Pages whose full-screen hero photo runs up under the bar: there the bar
@@ -33,53 +31,6 @@
     let lastY = 0;
     const THRESHOLD = 8;
 
-    const navLinks: NavLink[] = [
-        { href: '/', label: 'Home' },
-        { href: '/faoundations', label: 'Faoundations' },
-        {
-            href: '/topics',
-            label: 'Explore',
-            sections: [
-                {
-                    title: 'Studies',
-                    items: [
-                        { href: '/the-kingdom', label: 'The Kingdom' },
-                        { href: '/overview', label: 'Overview' },
-                        { href: '/symbols', label: 'Symbols' },
-                        // { href: '/scene/revelation-4', label: 'Throne Room' },
-                        { href: '/churches', label: 'The 7 Churches' }
-                    ]
-                },
-                {
-                    title: "Christ's Kingdom",
-                    items: [
-                        { href: '/seals', label: 'The 7 Seals' },
-                        { href: '/seventh-seal', label: 'The 7th Seal' },
-                        { href: '/flashbacks', label: 'Flashbacks' },
-                        { href: '/the-144000', label: 'The 144,000' },
-                        { href: '/the-little-book', label: 'The Little Book' },
-                        { href: '/temple-measured', label: 'The Temple Measured' },
-                        { href: '/the-two-witnesses', label: 'The Two Witnesses' },
-                    ]
-                },
-                {
-                    title: "Beast's Kingdom",
-                    items: [
-                        { href: '/the-dragon', label: 'The Dragon' },
-                        { href: '/the-beast', label: 'The Beast' },
-                        { href: '/the-false-prophet', label: 'The False Prophet'},
-                        // { href: '/666', label: '666'}
-
-                    ]
-                }
-            ]
-        },
-        { href: '/videos', label: 'Videos' },
-        { href: '/about', label: 'About' },
-        { href: '/contact', label: 'Contact' },
-                { href: '/community', label: 'Community' }
-
-    ];
 
     let pathname = $derived($page.url.pathname);
     function isActive(href: string) {

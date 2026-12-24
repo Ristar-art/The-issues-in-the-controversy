@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
@@ -74,10 +75,11 @@
              days. Everything on this page depends on the opposite reading, so the
              case for it is made here, before the chart. -->
         <section class="doc-sl__intro" id="how-to-read" use:reveal>
-            <p class="doc-sl__eyebrow">Before the first seal</p>
+                    <p class="doc-sl__eyebrow">Before the first seal</p>
             <h2 class="doc-sl__intro-title">
                 A courtroom, not an apocalypse.
             </h2>
+            <StudyPlate id="seven-sealed-scroll" />
 
             <!-- The plate carries the second paragraph: it is the room being
                  described, so it sits beside the prose rather than under it. -->
@@ -170,6 +172,8 @@
                 </li>
             </ol>
 
+            <StudyPlate id="four-horsemen" />
+
             <!-- The second paragraph describes the trajectory in words; the
                  diagram beside it is that same trajectory drawn. -->
             <div class="doc-sl__split">
@@ -244,6 +248,8 @@
                     </li>
                 {/each}
             </ol>
+
+            <StudyPlate id="breaking-of-the-seals" />
         </section>
 
         <!-- ============================= CLOSING ============================ -->
@@ -260,6 +266,8 @@
             </p>
 
             <p class="doc-sl__verse"><LinkedText text={REIGN.reference} /></p>
+
+            <StudyPlate id="scroll-with-seven-seals" />
 
             <div class="doc-sl__actions">
                 <a href="/topics" class="doc-sl__btn">

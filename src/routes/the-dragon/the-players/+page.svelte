@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import Fold from '$lib/components/Fold.svelte';
     import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -107,6 +108,8 @@
                 </blockquote>
 
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={BACK_TO_EDEN.lede} /></p>
+
+                <StudyPlate id="enmity-in-eden" />
 
                 <div class="doc-sd__pairs">
                     <div class="doc-sd__pairs-head">

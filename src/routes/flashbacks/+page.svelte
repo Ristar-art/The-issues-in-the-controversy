@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import Fold from '$lib/components/Fold.svelte';
     import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -112,6 +113,7 @@
             <div class="doc-fb__act-head">
                 <p class="doc-fb__eyebrow">Flashback One · <LinkedText text="Revelation 6" /> – 8:1</p>
                 <h2 class="doc-fb__act-title">The seals do not stop for the sealing.</h2>
+                <StudyPlate id="servants-sealed" />
                 <p class="doc-fb__lede">
                     The sixth seal ends with the kings of the earth hiding in the rocks and asking a
                     question. Before the seventh is opened, a whole chapter goes by - four winds held,
@@ -372,7 +374,7 @@
             <h2 class="doc-fb__close-title">A gap is not a break. It is an explanation.</h2>
             <p class="doc-fb__lede"><LinkedText text={IN_SHORT} /></p>
             <div class="doc-fb__actions">
-                <a href="/overview" class="doc-fb__btn">
+                <a href="/the-bigger-picture" class="doc-fb__btn">
                     The parallel chart
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />

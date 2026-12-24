@@ -19,6 +19,7 @@
      *   within?: { href: string, label: string },
      *   walk?: { back?: WalkLink | null, next?: WalkLink | null },
      *   pending?: string,
+     *   picture?: boolean,
      *   book?: { title: string, author: string, href: string } | null
      * }}
      */
@@ -29,6 +30,7 @@
         within = { href: '/the-kingdom', label: 'The kingdom of God' },
         walk = {},
         pending = '',
+        picture = true,
         book = null
     } = $props();
 
@@ -95,16 +97,18 @@
 <div class="doc-sd">
     <article>
         <!-- ============================= HERO ============================= -->
-        <header class="doc-sd__hero">
-            <img
-                class="doc-sd__hero-img"
-                src={study.hero.src}
-                alt={study.hero.alt}
-                fetchpriority="high"
-            />
-            <span class="doc-sd__hero-veil" aria-hidden="true"></span>
+        <header class="doc-sd__hero" class:doc-sd__hero--plain={!picture}>
+            {#if picture}
+                <img
+                    class="doc-sd__hero-img"
+                    src={study.hero.src}
+                    alt={study.hero.alt}
+                    fetchpriority="high"
+                />
+                <span class="doc-sd__hero-veil" aria-hidden="true"></span>
 
-            <HeroExpand src={study.hero.src} alt={study.hero.alt} caption={study.hero.caption} />
+                <HeroExpand src={study.hero.src} alt={study.hero.alt} caption={study.hero.caption} />
+            {/if}
 
             <div class="doc-sd__hero-text">
                 <nav class="doc-sd__crumbs" aria-label="Breadcrumb">
@@ -375,6 +379,15 @@
             0 0 6px rgba(0, 0, 0, 0.8),
             0 2px 18px rgba(0, 0, 0, 0.7);
     }
+
+    /* Without a picture the head is only as tall as its words, and follows
+       the page's own colours. */
+    .doc-sd__hero--plain { min-height: 0; }
+    .doc-sd__hero--plain .doc-sd__hero-text { text-shadow: none; }
+    .doc-sd__hero--plain .doc-sd__title { color: var(--doc-ink); }
+    .doc-sd__hero--plain .doc-sd__lede { color: var(--doc-muted); }
+    .doc-sd__hero--plain .doc-sd__eyebrow { color: var(--doc-ember); }
+    .doc-sd__hero--plain .doc-sd__crumbs { color: var(--doc-dim); }
 
     .doc-sd__crumbs {
         display: flex;

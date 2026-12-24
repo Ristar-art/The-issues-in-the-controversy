@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import Fold from '$lib/components/Fold.svelte';
     import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -55,6 +56,7 @@
             <div class="doc-sd__wrap">
                 <p class="doc-sd__eyebrow"><LinkedText text="Revelation 4" /> - 12</p>
                 <h2 class="doc-sd__h2">One case has just closed. This is the other one opening.</h2>
+                <StudyPlate id="angelic-battle" />
                 <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={PART_TWO.lede} /></p>
 
                 <dl class="doc-sd__keys doc-sd__keys--pair">

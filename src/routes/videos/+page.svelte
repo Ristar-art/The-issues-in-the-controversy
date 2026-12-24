@@ -1,5 +1,6 @@
 <script>
     import Seo from '$lib/components/Seo.svelte';
+    import VideoGrid from '$lib/components/VideoGrid.svelte';
     import { onMount } from 'svelte';
     import { getVideoId, getThumbnailUrl, episodeLabel } from '$lib/data/videos.js';
 
@@ -12,21 +13,10 @@
     const featureId = $derived(featureVideo ? getVideoId(featureVideo.embedUrl) : null);
     const restVideos = $derived(videos.slice(1));
 
-    let selectedVideo = $state(null);
     let heroMuted = $state(true);
     let heroReady = $state(false);
     let stageEl = $state(null);
     let player = null;
-
-    function openModal(video) {
-        selectedVideo = video;
-        // Don't leave two soundtracks competing.
-        player?.pauseVideo?.();
-    }
-    function closeModal() {
-        selectedVideo = null;
-        player?.playVideo?.();
-    }
 
     /**
      * Autoplay is only permitted while muted, so the hero starts silent and
@@ -43,10 +33,6 @@
             player.mute();
             heroMuted = true;
         }
-    }
-
-    function onKeydown(e) {
-        if (e.key === 'Escape') closeModal();
     }
 
     onMount(() => {
@@ -109,8 +95,6 @@
     });
 
 </script>
-
-<svelte:window on:keydown={onKeydown} />
 
 <Seo
     title="Videos"
@@ -187,31 +171,12 @@
                 </span>
             </header>
 
-            <div class="doc-vid__grid">
-                {#each restVideos as video}
-                    {@const id = getVideoId(video.embedUrl)}
-                    <button
-                        type="button"
-                        class="doc-vid__card"
-                        onclick={() => openModal(video)}
-                        aria-label={`Play ${video.title}`}
-                    >
-                        <span class="doc-vid__thumb">
-                            {#if id}
-                                <img src={getThumbnailUrl(id)} alt="" loading="lazy" />
-                            {/if}
-                            <span class="doc-vid__veil" aria-hidden="true"></span>
-                            <span class="doc-play" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-                            </span>
-                        </span>
-                        <span class="doc-vid__meta">
-                            <span class="doc-tc">{episodeLabel(video)}</span>
-                            <span class="doc-vid__name">{video.title}</span>
-                        </span>
-                    </button>
-                {/each}
-            </div>
+            <!-- Don't leave two soundtracks competing with the hero. -->
+            <VideoGrid
+                videos={restVideos}
+                onopen={() => player?.pauseVideo?.()}
+                onclose={() => player?.playVideo?.()}
+            />
 
             <div class="doc-vid__foot">
                 <a href="/topics" class="doc-btn doc-btn--ghost">Browse Written Studies</a>
@@ -220,26 +185,6 @@
         </section>
     </main>
 
-    <!-- ======================================================== -->
-    <!-- PLAYER MODAL                                               -->
-    <!-- ======================================================== -->
-    {#if selectedVideo}
-        <div class="doc-modal" role="dialog" aria-modal="true" aria-label={selectedVideo.title}>
-            <button type="button" class="doc-modal__backdrop" aria-label="Close" onclick={closeModal}></button>
-            <div class="doc-modal__inner">
-                <button type="button" class="doc-modal__close" onclick={closeModal}>Close ✕</button>
-                <div class="doc-modal__frame">
-                    <iframe
-                        src={`${selectedVideo.embedUrl}?autoplay=1`}
-                        title={selectedVideo.title}
-                        allow="autoplay; encrypted-media; picture-in-picture"
-                        allowfullscreen
-                    ></iframe>
-                </div>
-                <h2 class="doc-modal__title">{selectedVideo.title}</h2>
-            </div>
-        </div>
-    {/if}
 </div>
 
 <style>
@@ -459,86 +404,6 @@
     }
     /* ---------- Grid ---------- */
     .doc-vid__body { padding: 0 clamp(1.5rem, 6vw, 7rem) clamp(4rem, 9vw, 8rem); }
-    .doc-vid__grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-        gap: clamp(1.5rem, 3vw, 2.5rem);
-    }
-
-    .doc-vid__card {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        padding: 0;
-        background: none;
-        border: none;
-        text-align: left;
-        cursor: pointer;
-        color: inherit;
-        font: inherit;
-    }
-    .doc-vid__thumb {
-        position: relative;
-        display: block;
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        background: var(--doc-bg-2);
-        border: 1px solid var(--doc-line);
-        border-radius: 2px;
-    }
-    .doc-vid__thumb img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        filter: saturate(0.75) contrast(1.05) brightness(0.85);
-        transition: transform 0.6s ease, filter 0.4s ease;
-    }
-    .doc-vid__veil {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to top, rgba(11, 11, 13, 0.55), transparent 60%);
-    }
-    .doc-play {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 3.4rem;
-        height: 3.4rem;
-        border-radius: 999px;
-        background: var(--doc-ember);
-        color: #160d07;
-        transition: transform 0.3s ease, background 0.3s ease;
-    }
-    .doc-play svg { width: 1.4rem; height: 1.4rem; margin-left: 2px; }
-
-    .doc-vid__card:hover .doc-vid__thumb img,
-    .doc-vid__card:focus-visible .doc-vid__thumb img {
-        transform: scale(1.05);
-        filter: saturate(0.9) contrast(1.08) brightness(0.95);
-    }
-    .doc-vid__card:hover .doc-play,
-    .doc-vid__card:focus-visible .doc-play {
-        transform: translate(-50%, -50%) scale(1.1);
-        background: var(--doc-ember-soft);
-    }
-    .doc-vid__card:focus-visible .doc-vid__thumb { outline: 2px solid var(--doc-ember); outline-offset: 3px; }
-    .doc-vid__card:focus-visible { outline: none; }
-
-    .doc-vid__meta { display: flex; flex-direction: column; gap: 0.5rem; }
-    .doc-vid__name {
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: 1.5rem;
-        line-height: 1.2;
-        color: var(--doc-ink);
-        transition: color 0.3s ease;
-    }
-    .doc-vid__card:hover .doc-vid__name,
-    .doc-vid__card:focus-visible .doc-vid__name { color: var(--doc-ember-soft); }
-
     /* ---------- Footer actions ---------- */
     .doc-vid__foot {
         display: flex;
@@ -576,53 +441,7 @@
     }
     .doc-vid__home:hover { color: var(--doc-ember-soft); }
 
-    /* ---------- Modal ---------- */
-    .doc-modal {
-        position: fixed;
-        inset: 0;
-        z-index: 80;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 1.5rem;
-    }
-    .doc-modal__backdrop {
-        position: absolute;
-        inset: 0;
-        background: rgba(5, 5, 7, 0.94);
-        backdrop-filter: blur(8px);
-        border: none;
-        cursor: pointer;
-    }
-    .doc-modal__inner { position: relative; z-index: 1; width: 100%; max-width: 64rem; }
-    .doc-modal__close {
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: var(--doc-muted);
-        font-family: 'JetBrains Mono', ui-monospace, monospace;
-        font-size: 0.6875rem;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        margin-bottom: 0.75rem;
-        padding: 0;
-    }
-    .doc-modal__close:hover { color: var(--doc-ember); }
-    .doc-modal__frame {
-        aspect-ratio: 16 / 9;
-        background: #000;
-        overflow: hidden;
-        border: 1px solid var(--doc-line);
-    }
-    .doc-modal__frame iframe { width: 100%; height: 100%; border: 0; }
-    .doc-modal__title { margin-top: 1rem; font-size: 1.2rem; color: var(--doc-ink); }
-
     @media (prefers-reduced-motion: reduce) {
         .doc-vid__cueline { animation: none; opacity: 0.7; }
-        .doc-vid__thumb img,
-        .doc-play,
-        .doc-vid__card:hover .doc-vid__thumb img,
-        .doc-vid__card:hover .doc-play { transition: none; transform: none; }
-        .doc-vid__card:hover .doc-play { transform: translate(-50%, -50%); }
     }
 </style>

@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import TitleLockup from '$lib/components/TitleLockup.svelte';
@@ -17,7 +18,8 @@
         CENSER,
         TRUMPETS_GIVEN,
         REIGN_VERSE,
-        TRUMPET_STUDIES
+        TRUMPET_STUDIES,
+        TRUMPETS_AND_PLAGUES
     } from '$lib/data/seventh-seal.js';
     import { SEAM } from '$lib/data/flashback-trumpets.js';
 
@@ -168,10 +170,13 @@
                 {/each}
             </ol>
 
-            <blockquote class="doc-ss__pull doc-ss__pull--wide">
-                <p><LinkedText text={CENSER.text} /></p>
-                <cite><VerseRefs refs={CENSER.ref} /></cite>
-            </blockquote>
+            <div class="doc-ss__censer">
+                <StudyPlate id="censer-cast-down" />
+                <blockquote class="doc-ss__pull">
+                    <p><LinkedText text={CENSER.text} /></p>
+                    <cite><VerseRefs refs={CENSER.ref} /></cite>
+                </blockquote>
+            </div>
         </section>
 
         <!-- ============================ THE TRUMPETS ============================ -->
@@ -184,6 +189,8 @@
                 <LinkedText text={TRUMPETS_GIVEN.text} /> Six sound one after another; then the vision turns back
                 before the seventh is allowed to sound. Open any trumpet for its own study.
             </p>
+
+            <StudyPlate id="seven-trumpets" />
 
             <ol class="doc-ss__grid">
                 {#each firstSix as trumpet}
@@ -219,6 +226,26 @@
                 <span class="doc-ss__card-body">{seventhTrumpet.body}</span>
                 <span class="doc-ss__card-go">Read the seventh trumpet →</span>
             </a>
+        </section>
+
+        <!-- ======================= TRUMPETS AND PLAGUES ======================= -->
+        <section class="doc-ss__intro" id="trumpets-and-plagues" use:reveal>
+            <p class="doc-ss__eyebrow">Revelation 8 – 11 and 16</p>
+            <h2 class="doc-ss__section-title">{TRUMPETS_AND_PLAGUES.title}</h2>
+            <p class="doc-ss__prose"><LinkedText text={TRUMPETS_AND_PLAGUES.lede} /></p>
+
+            <table class="doc-ss__pairs">
+                <thead>
+                    <tr><th scope="col">No.</th><th scope="col">Trumpet</th><th scope="col">Plague</th></tr>
+                </thead>
+                <tbody>
+                    {#each TRUMPETS_AND_PLAGUES.rows as row, i}
+                        <tr><th scope="row">{i + 1}</th><td>{row.trumpet}</td><td>{row.plague}</td></tr>
+                    {/each}
+                </tbody>
+            </table>
+
+            <p class="doc-ss__prose"><LinkedText text={TRUMPETS_AND_PLAGUES.note} /></p>
         </section>
 
         <!-- ============================= CLOSING ============================ -->
@@ -486,7 +513,6 @@
         border-left: 2px solid var(--doc-ember);
         max-width: 38rem;
     }
-    .doc-ss__pull--wide { max-width: 52rem; margin-bottom: 0; }
     .doc-ss__pull p {
         font-family: 'Newsreader', Georgia, serif;
         font-style: italic;
@@ -503,6 +529,17 @@
         letter-spacing: 0.24em;
         text-transform: uppercase;
         color: var(--doc-ember);
+    }
+
+    /* The censer picture is tall, so its verse stands beside it. */
+    @media (min-width: 800px) {
+        .doc-ss__censer {
+            display: grid;
+            grid-template-columns: minmax(0, 24rem) minmax(0, 38rem);
+            gap: clamp(2rem, 5vw, 4rem);
+            align-items: center;
+        }
+        .doc-ss__censer .doc-ss__pull { margin: 0; }
     }
 
     .doc-ss__keys {
@@ -752,4 +789,26 @@
         .doc-ss :where(a, img, svg) { transition: none !important; }
         .doc-ss__card:hover { transform: none; }
     }
+
+    .doc-ss__pairs {
+        width: 100%;
+        max-width: 52rem;
+        margin: 2rem 0;
+        border-collapse: collapse;
+        text-align: left;
+        line-height: 1.5;
+    }
+    .doc-ss__pairs th, .doc-ss__pairs td {
+        padding: 0.8rem 0.9rem 0.8rem 0;
+        border-bottom: 1px solid var(--doc-line);
+        vertical-align: top;
+        text-align: left;
+    }
+    .doc-ss__pairs thead th {
+        font-family: 'Antonio', 'Anton', 'Impact', sans-serif;
+        font-weight: 400;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    .doc-ss__pairs tbody th { font-weight: 400; color: var(--doc-ember); width: 2.5rem; }
 </style>

@@ -110,7 +110,7 @@ export const MARKS_CLOSE =
 export const VISIONS = [
 	{
 		id: 'daniel-2',
-		href: '/overview/daniel/the-great-image',
+		href: '/the-bigger-picture/daniel/the-great-image',
 		vision: 'Daniel 2',
 		aspect: 'Geographic',
 		body: 'Gold, silver, bronze, iron, iron and clay: Babylon through divided Rome. Metal of the earth. It does not end at the feet - a stone strikes the image, becomes a mountain, and fills the whole earth.',
@@ -118,7 +118,7 @@ export const VISIONS = [
 	},
 	{
 		id: 'daniel-7',
-		href: '/overview/daniel/the-four-beasts',
+		href: '/the-bigger-picture/daniel/the-four-beasts',
 		vision: 'Daniel 7',
 		aspect: 'Political',
 		body: 'Four wild beasts - heaven’s view of earthly politics: dominance, war, succession. Lion: Babylon. Bear: Medo-Persia. Leopard: Greece. The fourth, matching no known animal: Rome, still here, wounded, re-emerging, to come up from the bottomless pit as Satan’s last kingdom on earth. The little horn is the papacy.',
@@ -126,7 +126,7 @@ export const VISIONS = [
 	},
 	{
 		id: 'daniel-8',
-		href: '/overview/daniel/ram-goat-and-horn',
+		href: '/the-bigger-picture/daniel/ram-goat-and-horn',
 		vision: 'Daniel 8',
 		aspect: 'Religious',
 		body: 'Ram and he-goat: sanctuary animals. The climax is the 2,300 days, and then the sanctuary restored - a better word than “cleansed.” Not Herod’s temple.',
@@ -134,7 +134,7 @@ export const VISIONS = [
 	},
 	{
 		id: 'daniel-11',
-		href: '/overview/daniel/kings-of-north-and-south',
+		href: '/the-bigger-picture/daniel/kings-of-north-and-south',
 		vision: 'Daniel 11–12',
 		aspect: 'Demographic',
 		body: 'No symbols. Literal kings, north and south. At the end Michael stands up, and there is a time of trouble such as never was.',

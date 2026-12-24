@@ -9,7 +9,7 @@
 /** @type {VisionStudy} */
 export default {
 	slug: 'ram-goat-and-horn',
-	href: '/overview/daniel/ram-goat-and-horn',
+	href: '/the-bigger-picture/daniel/ram-goat-and-horn',
 	chapter: 'Daniel 8',
 	aspect: 'Religious',
 	title: 'The Ram, the Goat',

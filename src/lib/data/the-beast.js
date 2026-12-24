@@ -494,6 +494,7 @@ export const THE_HORNS = {
 	reading: [
 		'What they do with that hour is the strangest turn in the prophecy. The ten horns hate the woman they have been carrying: they make her desolate and naked, eat her flesh, and burn her with fire.',
 		'That is a political power destroying a religious one, and it rules out a great deal that is usually expected of the end. The last enemy of the people of God is the beast, not the woman - and the woman here is not one denomination but Christendom and her daughters together, a system reaching back past Rome to Babel itself.',
+		'History shows how such an alliance can break. In the French Revolution a political movement turned on the church that had long stood beside the throne: its property was seized, its institutions suppressed and many believers persecuted. This was not the fulfilment of Revelation 17, only a picture of the kind of rupture it describes.',
 		'As for the power that burns the churches; it will be discused in the future. For now it is expected to be atheistic, for the plain reason that they turn on religion itself; it would would not be surprising if it is a communist-style powers, and it could also be the United Nations, a ten-zone division of the world.'
 	],
 	note: 'In essence: What is presented here is just what is believed to be the best way to harmonize all the evidence.'

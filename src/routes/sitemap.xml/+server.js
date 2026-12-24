@@ -12,10 +12,11 @@ import { adminDb } from '$lib/firebase/admin';
 // renamed URLs (/daniel-overview, /gods-solution and the rest) hurt us.
 const STATIC_PAGES = [
     { url: '/', changefreq: 'weekly', priority: '1.0' },
+    { url: '/book', changefreq: 'monthly', priority: '0.9' },
     { url: '/faoundations', changefreq: 'monthly', priority: '0.9' },
-    { url: '/overview', changefreq: 'monthly', priority: '0.9' },
-    { url: '/overview/daniel', changefreq: 'monthly', priority: '0.9' },
-    { url: '/overview/revelation', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-bigger-picture', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-bigger-picture/daniel', changefreq: 'monthly', priority: '0.9' },
+    { url: '/the-bigger-picture/revelation', changefreq: 'monthly', priority: '0.9' },
     { url: '/seals', changefreq: 'monthly', priority: '0.9' },
     { url: '/seventh-seal', changefreq: 'monthly', priority: '0.9' },
     { url: '/churches', changefreq: 'monthly', priority: '0.9' },

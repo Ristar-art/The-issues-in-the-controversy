@@ -9,7 +9,7 @@
 /** @type {VisionStudy} */
 export default {
 	slug: 'the-four-beasts',
-	href: '/overview/daniel/the-four-beasts',
+	href: '/the-bigger-picture/daniel/the-four-beasts',
 	chapter: 'Daniel 7',
 	aspect: 'Political',
 	title: 'The Four Beasts',

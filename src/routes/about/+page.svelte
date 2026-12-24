@@ -45,9 +45,9 @@
     ];
 
     const TOOLS = [
-        { href: '/overview', label: 'Daniel beside Revelation', note: 'Four prophecies laid over one timeline.' },
-        { href: '/overview/daniel', label: 'The visions of Daniel', note: 'The image, the four beasts, the ram and goat, and the kings of north and south.' },
-        { href: '/overview/revelation', label: 'The shape of Revelation', note: 'The whole book on one chart.' },
+        { href: '/the-bigger-picture', label: 'Daniel beside Revelation', note: 'Four prophecies laid over one timeline.' },
+        { href: '/the-bigger-picture/daniel', label: 'The visions of Daniel', note: 'The image, the four beasts, the ram and goat, and the kings of north and south.' },
+        { href: '/the-bigger-picture/revelation', label: 'The shape of Revelation', note: 'The whole book on one chart.' },
         { href: '/flashbacks', label: 'The flashbacks', note: 'Where the order of the visions is not the order of events.' },
         { href: '/scene/revelation-4', label: 'The throne room', note: 'Revelation 4 as a scene you can move through.' },
         { href: '/symbols', label: 'The symbols', note: 'Each one with the passage that defines it.' }
@@ -55,7 +55,7 @@
 
     const STARTS = [
         { need: 'I am new to Revelation', href: '/faoundations', label: 'Read the Foundations' },
-        { need: 'I want to see the whole picture', href: '/overview', label: 'Open the overview' },
+        { need: 'I want to see the whole picture', href: '/the-bigger-picture', label: 'See the bigger picture' },
         { need: 'I would rather watch', href: '/videos', label: 'Watch the series' },
         { need: 'I have a question', href: '/community', label: 'Ask the community' }
     ];

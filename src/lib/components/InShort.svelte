@@ -2,10 +2,13 @@
     import { afterNavigate } from '$app/navigation';
     import { page } from '$app/stores';
     import { IN_SHORT } from '$lib/data/in-short.js';
+    import { chapterFor } from '$lib/data/book.js';
 
     // The study's conclusion, before the study. It finds its own text from the
     // route, so a page only has to place it. No entry, nothing shown.
     const points = $derived(IN_SHORT[$page.url.pathname.replace(/\/+$/, '')] ?? []);
+
+    const chapter = $derived(chapterFor($page.url.pathname.replace(/\/+$/, '')));
 
     // Null until the page has been looked at, so the button's space is held.
     /** @type {number | null} */
@@ -48,6 +51,11 @@
                 <li>{point}</li>
             {/each}
         </ul>
+        {#if chapter}
+            <a class="in-short__book" href={chapter.href}>
+                Read this in the book: Chapter {chapter.number}, {chapter.title} →
+            </a>
+        {/if}
         {#if folds !== 0}
             <button type="button" class:is-pending={folds === null} onclick={() => setAll(!allOpen)}>
                 {allOpen ? 'Close all the detail' : 'Open all the detail'}
@@ -91,6 +99,17 @@
         font-size: clamp(1.2rem, 2vw, 1.45rem);
         line-height: 1.45;
         text-wrap: pretty;
+    }
+    .in-short__book {
+        justify-self: start;
+        font: 600 0.95rem 'Public Sans', sans-serif;
+        color: var(--doc-ink);
+        text-underline-offset: 0.25em;
+        text-decoration-color: var(--doc-ember);
+    }
+    .in-short__book:focus-visible { outline: 2px solid var(--doc-ember); outline-offset: 3px; }
+    @media (min-width: 860px) {
+        .in-short__book { grid-column: 2; }
     }
     .in-short button {
         justify-self: start;

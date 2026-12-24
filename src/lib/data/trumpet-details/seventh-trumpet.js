@@ -81,6 +81,6 @@ export default {
 	related: [
 		{ label: 'The 144,000 — the people who show the government of God', href: '/the-144000' },
 		{ label: 'The seventh seal — the container the trumpets are drawn from', href: '/seventh-seal' },
-		{ label: 'The Overview of Revelation', href: '/overview/revelation' }
+		{ label: 'The bigger picture of Revelation', href: '/the-bigger-picture/revelation' }
 	]
 };

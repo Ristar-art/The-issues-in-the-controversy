@@ -1,4 +1,4 @@
-import { json } from '@sveltejs/kit';
+import { json, redirect } from '@sveltejs/kit';
 import { adminAuth } from '$lib/firebase/admin';
 import { isAdminToken } from '$lib/server/admin';
 
@@ -32,6 +32,11 @@ export async function handle({ event, resolve }) {
     !event.locals.user?.isAdmin
   ) {
     return json({ error: 'Admin access required' }, { status: event.locals.user ? 403 : 401 });
+  }
+
+  // /overview became /the-bigger-picture; old links and bookmarks follow.
+  if (pathname === '/overview' || pathname.startsWith('/overview/')) {
+    redirect(301, pathname.replace('/overview', '/the-bigger-picture') + event.url.search);
   }
 
   return resolve(event);

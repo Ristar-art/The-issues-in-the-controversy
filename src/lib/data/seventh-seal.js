@@ -68,6 +68,14 @@ export const SEVENTH_SEAL_KEYS = [
 const ORDINALS = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh'];
 const SUFFIXES = ['st', 'nd', 'rd', 'th', 'th', 'th', 'th'];
 
+// Trumpets with a picture of their own; the rest share the seven angels.
+/** @type {Record<string, { img: string, alt: string, imgPosition?: string }>} */
+const PICTURES = {
+	t1: { img: '/plates/first-trumpet.webp', alt: 'Hail and fire falling on a city while a crowd looks on' },
+	t3: { img: '/plates/wormwood.webp', alt: 'A burning green star falling into the rivers' },
+	t4: { img: '/plates/sun-moon-stars-smitten.webp', alt: 'A darkened sun and moon with stars falling', imgPosition: 'center 12%' }
+};
+
 // Fuller titles for the study pages; the chart keeps the short bar labels.
 /** @type {Record<string, string>} */
 const TITLES = {
@@ -96,6 +104,7 @@ const TITLES = {
  * @property {string} href
  * @property {string} img
  * @property {string} alt
+ * @property {string} [imgPosition] Where the wide hero crops a tall picture.
  */
 
 /** @type {TrumpetStudy[]} */
@@ -115,8 +124,10 @@ export const TRUMPET_STUDIES = TRUMPETS.map((trumpet) => {
 		tone: trumpet.tone,
 		woe: trumpet.woe,
 		href: `${SEVENTH_SEAL_HREF}/${id}`,
-		img: '/seven trampets.jpg',
-		alt: 'An image of seven angels with seven trumpets'
+		...(PICTURES[trumpet.id] ?? {
+			img: '/seven trampets.jpg',
+			alt: 'An image of seven angels with seven trumpets'
+		})
 	};
 });
 
@@ -141,3 +152,19 @@ export function getTrumpetNeighbours(id) {
 		next: TRUMPET_STUDIES[index + 1] ?? null
 	};
 }
+
+/** The trumpets beside the seven last plagues of Revelation 16, from the book. */
+export const TRUMPETS_AND_PLAGUES = {
+	title: 'The trumpets beside the plagues.',
+	lede: 'Set the seven trumpets (Revelation 8 – 11) beside the seven last plagues (Revelation 16) and they strike the same things in the same order. This points to both belonging to the same final period.',
+	rows: [
+		{ trumpet: 'Earth and vegetation', plague: 'Earth; sores' },
+		{ trumpet: 'Sea, blood and ships', plague: 'Sea turned to blood' },
+		{ trumpet: 'Rivers and springs made bitter', plague: 'Rivers and springs turned to blood' },
+		{ trumpet: 'Heavenly lights darkened', plague: 'Sun; scorching heat' },
+		{ trumpet: 'The abyss: darkness and torment', plague: 'The beast’s kingdom darkened' },
+		{ trumpet: 'Euphrates: destructive forces released', plague: 'Euphrates: gathering for battle' },
+		{ trumpet: 'The kingdom proclaimed; final reckoning', plague: 'Final collapse: “It is done”' }
+	],
+	note: 'The parallels are of theme, not of every detail. The first four trumpets speak of thirds where the plagues are more complete. They are two views of the same judgments.'
+};

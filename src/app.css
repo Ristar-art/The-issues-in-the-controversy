@@ -529,3 +529,8 @@ h3 { font-size: 1.75rem; letter-spacing: -0.01em; }
     radial-gradient(ellipse at 30% 50%, rgba(13, 148, 136, 0.15) 0%, transparent 55%),
     linear-gradient(to right, rgba(5, 5, 7, 0.92) 0%, rgba(5, 5, 7, 0.55) 55%, rgba(5, 5, 7, 0.2) 100%);
 }
+
+/* Two-column point lists: number each point so the reading order is plain. */
+.doc-sd__keys--pair { counter-reset: point; }
+.doc-sd__keys--pair .doc-sd__key { counter-increment: point; }
+.doc-sd__keys--pair dt::before { content: counter(point) '. '; }

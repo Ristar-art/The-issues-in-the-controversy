@@ -6,6 +6,83 @@
 
 /** @type {Record<string, { src: string, width: number, height: number, alt: string, caption: string }>} */
 export const STUDY_PLATES = {
+    'four-horsemen': {
+        src: '/plates/four-horsemen.webp',
+        width: 1400,
+        height: 700,
+        alt: "Four riders on a white, a red, a black and a pale horse charging through a storm",
+        caption: "The four horsemen - Revelation 6:1-8"
+    },
+    'four-things-israel-lost': {
+        src: '/plates/four-things-israel-lost.webp',
+        width: 1400,
+        height: 933,
+        alt: "Four scenes labelled Territory, Government, Worship and People, showing what Israel lost to Babylon",
+        caption: "Land, throne, temple and people, all taken to Babylon"
+    },
+    'four-prophecies-one-story': {
+        src: '/plates/four-prophecies-one-story.webp',
+        width: 1280,
+        height: 720,
+        alt: "The great image, the lion, the ram and goat, and two kings, under the words Four Prophecies, One Story",
+        caption: "Daniel 2, 7, 8 and 11 tell one story"
+    },
+    'enmity-in-eden': {
+        src: '/plates/enmity-in-eden.webp',
+        width: 1280,
+        height: 720,
+        alt: "A woman and a serpent in a garden, with the words of Genesis 3:15",
+        caption: "The first promise, spoken in the garden"
+    },
+    'devil-cast-out': {
+        src: '/plates/devil-cast-out.webp',
+        width: 735,
+        height: 1105,
+        alt: "An angel with a sword driving a dark winged figure down through a storm",
+        caption: "The great dragon was cast out - Revelation 12:9"
+    },
+    'breaking-of-the-seals': {
+        src: '/plates/breaking-of-the-seals.webp',
+        width: 736,
+        height: 1104,
+        alt: "A lamb’s hoof breaking red wax seals, with horsemen riding out of the torn scroll",
+        caption: "The Lamb opens the seals - Revelation 6:1"
+    },
+    'scroll-with-seven-seals': {
+        src: '/plates/scroll-with-seven-seals.webp',
+        width: 1120,
+        height: 1400,
+        alt: "A great hand holding out a scroll with seven seals while John weeps",
+        caption: "A book sealed with seven seals - Revelation 5:1-4"
+    },
+    'christ-among-the-lampstands': {
+        src: '/plates/christ-among-the-lampstands.webp',
+        width: 736,
+        height: 1104,
+        alt: "Christ in shining white among golden lampstands, holding seven stars and keys, with John at his feet",
+        caption: "Christ walking among the seven candlesticks - Revelation 1:12-18"
+    },
+    'new-jerusalem': {
+        src: '/plates/new-jerusalem.webp',
+        width: 600,
+        height: 1066,
+        alt: "A man with a staff looking up at a shining city coming down from the sky",
+        caption: "The holy city, new Jerusalem - Revelation 21:2"
+    },
+    'the-little-book-opened': {
+        src: '/plates/the-little-book-opened.webp',
+        width: 1280,
+        height: 720,
+        alt: "Two scenes: a heavenly figure above a river speaking to Daniel, and the same figure under a rainbow holding an open scroll",
+        caption: "Sealed in Daniel 12, open in Revelation 10"
+    },
+    'the-harvest': {
+        src: '/plates/the-harvest.webp',
+        width: 736,
+        height: 1104,
+        alt: "One like the Son of man on a cloud with a sickle above a ripe wheat field",
+        caption: "The harvest of the earth - Revelation 14:14-16"
+    },
     'great-image': {
         src: '/plates/great-image.webp',
         width: 800,
@@ -180,5 +257,75 @@ export const STUDY_PLATES = {
         height: 789,
         alt: "John tasting the little book with joy, and then holding his stomach in pain",
         caption: "Sweet as honey, then bitter - Revelation 10:10"
+    },
+    'censer-cast-down': {
+        src: '/plates/censer-cast-to-earth.webp',
+        width: 736,
+        height: 1104,
+        alt: 'An angel pouring fire from a golden censer beside the altar down onto the earth, as the prayers of the saints rise in the smoke',
+        caption: 'The censer is cast to the earth - Revelation 8:5'
+    },
+    'seven-trumpets': {
+        src: '/plates/seven-trumpets.webp',
+        width: 1400,
+        height: 784,
+        alt: 'Seven angels holding trumpets, numbered one to seven, above a burning city',
+        caption: 'Seven angels, given seven trumpets - Revelation 8:2'
+    },
+    'seven-sealed-scroll': {
+        src: '/plates/seven-sealed-scroll.webp',
+        width: 1359,
+        height: 764,
+        alt: 'A hand resting on a scroll closed with a row of red wax seals',
+        caption: 'A book sealed with seven seals - Revelation 5:1'
+    },
+    'daniel-and-revelation': {
+        src: '/plates/daniel-and-revelation.webp',
+        width: 1400,
+        height: 787,
+        alt: 'Two great books standing side by side, one titled Daniel and one titled Revelation',
+        caption: 'Daniel and Revelation tell one story'
+    },
+    'throne-judgment': {
+        src: '/plates/throne-judgment.webp',
+        width: 1400,
+        height: 790,
+        alt: 'The throne of God under a rainbow, with elders seated in a circle and angels in ranks',
+        caption: 'The court is seated - Revelation 4'
+    },
+    'studying-revelation': {
+        src: '/plates/studying-revelation.webp',
+        width: 1310,
+        height: 733,
+        alt: 'Hands holding a Bible open at Revelation under a lamp',
+        caption: 'Blessed is he that readeth - Revelation 1:3'
+    },
+    'angelic-battle': {
+        src: '/plates/angelic-battle.webp',
+        width: 1400,
+        height: 782,
+        alt: 'An angel of light and a dark angel fighting with spears among storm clouds',
+        caption: 'There was war in heaven - Revelation 12:7'
+    },
+    'composite-beast': {
+        src: '/plates/composite-beast.webp',
+        width: 1400,
+        height: 788,
+        alt: 'A many-headed beast with leopard, bear and lion features and ten crowned horns rising from a stormy sea',
+        caption: 'The beast from the sea - Revelation 13:1-2'
+    },
+    'temple-in-heaven': {
+        src: '/plates/temple-in-heaven.webp',
+        width: 1275,
+        height: 718,
+        alt: 'Golden temple doors standing open on the ark of the covenant',
+        caption: 'The temple of God opened in heaven - Revelation 11:19'
+    },
+    'servants-sealed': {
+        src: '/plates/servants-sealed.webp',
+        width: 1308,
+        height: 731,
+        alt: 'People of many nations in white, each marked on the forehead, standing amid a ruined city',
+        caption: 'The servants of God, sealed in their foreheads - Revelation 7:3'
     }
 };

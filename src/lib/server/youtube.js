@@ -1,12 +1,13 @@
 import { env } from '$env/dynamic/private';
+import { GOOD_NEWS_PLAYLIST_ID } from '$lib/data/the-kingdom.js';
 import { videos as fallbackVideos, cleanTitle, parseEpisode } from '$lib/data/videos.js';
 
 /**
- * Reads the series playlist from the YouTube Data API so publishing a new
+ * Reads the site's playlists from the YouTube Data API so publishing a new
  * episode on YouTube is enough to make it appear on the site — no redeploy.
  *
  * Every failure path degrades instead of throwing: a stale cache if we have
- * one, otherwise the bundled list in $lib/data/videos.js. A missing API key
+ * one, otherwise the playlist's fallback list. A missing API key
  * is treated as one of those failure paths, so the site keeps working before
  * the key is configured.
  */
@@ -18,7 +19,8 @@ const CACHE_TTL_MS = 30 * 60 * 1000;
 // nextPageToken from looping forever.
 const MAX_PAGES = 10;
 
-let cache = { at: 0, videos: null };
+/** Fresh results per playlist id. @type {Map<string, { at: number, videos: any[] }>} */
+const caches = new Map();
 
 /** Private and deleted entries stay in the playlist but can't be embedded. */
 function isPlayable(item) {
@@ -39,6 +41,45 @@ function toVideo(item) {
 }
 
 /**
+ * David Clayton's readings are titled "The Two Adams. The Good News Is Better
+ * Than You Think Part 3"; keep the chapter name and the number. The last one
+ * says "Final Part" instead of a number, so it falls back to its position.
+ */
+function toGoodNewsVideo(item, index) {
+    const raw = item.snippet.title;
+    const part = raw.match(/Part\s+(\d+)/i);
+    return {
+        title: raw.replace(/\.?\s*The Good News Is Better Than You Think.*$/i, '').trim() || raw,
+        embedUrl: `https://www.youtube.com/embed/${item.contentDetails.videoId}`,
+        episode: part ? Number(part[1]) : index + 1
+    };
+}
+
+/**
+ * The main series. Its playlist is arranged newest-first, so the last item
+ * added leads. The site reads as a series, so flip it: trailer, then Episode
+ * 01 up.
+ */
+const mainSeries = () => ({
+    playlistId: env.YOUTUBE_PLAYLIST_ID || DEFAULT_PLAYLIST_ID,
+    fallback: fallbackVideos,
+    arrange: (items) => items.map(toVideo).reverse()
+});
+
+/** The book, read part by part. This playlist already runs first to last. */
+const goodNews = () => ({
+    playlistId: GOOD_NEWS_PLAYLIST_ID,
+    fallback: [],
+    arrange: (items) => items.map(toGoodNewsVideo)
+});
+
+/** @param {string} playlistId */
+function freshCache(playlistId) {
+    const cache = caches.get(playlistId);
+    return cache && Date.now() - cache.at < CACHE_TTL_MS ? cache.videos : null;
+}
+
+/**
  * The playlist, if it can be answered without a network call: the bundled
  * list when no API key is configured, or the in-memory cache while fresh.
  * Returns null when getPlaylistVideos() would have to go to YouTube, so a
@@ -49,25 +90,29 @@ function toVideo(item) {
  */
 export function getPlaylistVideosIfReady() {
     if (!env.YOUTUBE_API_KEY) return { videos: fallbackVideos, source: 'fallback' };
-    if (cache.videos && Date.now() - cache.at < CACHE_TTL_MS) {
-        return { videos: cache.videos, source: 'cache' };
-    }
-    return null;
+    const cached = freshCache(mainSeries().playlistId);
+    return cached ? { videos: cached, source: 'cache' } : null;
 }
 
 /**
  * @param {typeof globalThis.fetch} [fetchImpl] SvelteKit's load fetch, when available.
  * @returns {Promise<{ videos: Array<{title: string, embedUrl: string}>, source: string }>}
  */
-export async function getPlaylistVideos(fetchImpl = globalThis.fetch) {
+export function getPlaylistVideos(fetchImpl = globalThis.fetch) {
+    return readPlaylist(mainSeries(), fetchImpl);
+}
+
+/** The readings of "The Good News Is Better Than You Think"; empty on failure. */
+export function getGoodNewsVideos(fetchImpl = globalThis.fetch) {
+    return readPlaylist(goodNews(), fetchImpl);
+}
+
+async function readPlaylist({ playlistId, fallback, arrange }, fetchImpl) {
     const key = env.YOUTUBE_API_KEY;
-    const playlistId = env.YOUTUBE_PLAYLIST_ID || DEFAULT_PLAYLIST_ID;
+    if (!key) return { videos: fallback, source: 'fallback' };
 
-    if (!key) return { videos: fallbackVideos, source: 'fallback' };
-
-    if (cache.videos && Date.now() - cache.at < CACHE_TTL_MS) {
-        return { videos: cache.videos, source: 'cache' };
-    }
+    const cached = freshCache(playlistId);
+    if (cached) return { videos: cached, source: 'cache' };
 
     try {
         const items = [];
@@ -93,17 +138,16 @@ export async function getPlaylistVideos(fetchImpl = globalThis.fetch) {
             if (!pageToken) break;
         }
 
-        // The playlist is arranged newest-first, so the last item added leads.
-        // The site reads as a series, so flip it: trailer, then Episode 01 up.
-        const videos = items.filter(isPlayable).map(toVideo).reverse();
+        const videos = arrange(items.filter(isPlayable));
         if (!videos.length) throw new Error('Playlist returned no playable videos');
 
-        cache = { at: Date.now(), videos };
+        caches.set(playlistId, { at: Date.now(), videos });
         return { videos, source: 'youtube' };
     } catch (error) {
         console.error('[youtube] playlist fetch failed:', error);
-        return cache.videos
-            ? { videos: cache.videos, source: 'stale' }
-            : { videos: fallbackVideos, source: 'fallback' };
+        const stale = caches.get(playlistId);
+        return stale
+            ? { videos: stale.videos, source: 'stale' }
+            : { videos: fallback, source: 'fallback' };
     }
 }

@@ -6,8 +6,8 @@
     // across the spine, or one page at a time on a narrow screen. Pages are
     // drawn with pdf.js into images a few at a time around where the reader
     // is, so a long book opens quickly.
-    /** @type {{ src: string, title: string }} */
-    let { src, title } = $props();
+    /** @type {{ src: string, title: string, start?: number }} */
+    let { src, title, start = 0 } = $props();
 
     /** @type {any} */
     let pdf = null;
@@ -187,6 +187,11 @@
                 const view = (await doc.getPage(1)).getViewport({ scale: 1 });
                 aspect = view.height / view.width;
                 total = doc.numPages;
+                // Open at a chapter when a study page sent the reader here.
+                if (start > 1) {
+                    const page = Math.min(start, total);
+                    at = single ? page : Math.floor(page / 2);
+                }
             } catch (e) {
                 console.error(e);
                 error = 'The book could not be opened.';

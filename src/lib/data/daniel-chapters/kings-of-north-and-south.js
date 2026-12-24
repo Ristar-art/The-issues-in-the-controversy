@@ -13,7 +13,7 @@
 /** @type {VisionStudy} */
 export default {
 	slug: 'kings-of-north-and-south',
-	href: '/overview/daniel/kings-of-north-and-south',
+	href: '/the-bigger-picture/daniel/kings-of-north-and-south',
 	chapter: 'Daniel 11–12',
 	aspect: 'Demographic',
 	title: 'The Kings of the North',

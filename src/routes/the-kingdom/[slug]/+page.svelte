@@ -41,6 +41,7 @@
         section="The Parables of the Kingdom"
         within={{ href: `${KINGDOM_HREF}#${data.parable.aspect}`, label: data.aspect?.title ?? 'The kingdom of God' }}
         {walk}
+        picture={false}
         pending={isWritten(data.parable) ? '' : 'The full study of this parable is still being written.'}
     />
 {/key}

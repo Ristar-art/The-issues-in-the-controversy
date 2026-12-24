@@ -239,6 +239,8 @@
                         </article>
                     {/each}
                 </div>
+
+                <StudyPlate id="the-little-book-opened" />
             </div>
         </section>
 
@@ -549,7 +551,7 @@
                 </a>
                 <a href="/seventh-seal" class="doc-sd__btn doc-sd__btn--quiet">The seventh seal</a>
                 <a href="/the-144000" class="doc-sd__btn doc-sd__btn--quiet">The 144,000</a>
-                <a href="/overview/daniel" class="doc-sd__btn doc-sd__btn--quiet">The book of Daniel</a>
+                <a href="/the-bigger-picture/daniel" class="doc-sd__btn doc-sd__btn--quiet">The book of Daniel</a>
                 <a href="/symbols" class="doc-sd__btn doc-sd__btn--quiet">The lexicon</a>
             </div>
         </section>

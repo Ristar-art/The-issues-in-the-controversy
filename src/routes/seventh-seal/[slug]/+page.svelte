@@ -68,7 +68,7 @@
     <article>
         <!-- ============================= HERO ============================= -->
         <header class="doc-sd__hero">
-            <img class="doc-sd__hero-img" src={trumpet.img} alt={trumpet.alt} fetchpriority="high" />
+            <img class="doc-sd__hero-img" src={trumpet.img} alt={trumpet.alt} style:object-position={trumpet.imgPosition} fetchpriority="high" />
             <span class="doc-sd__hero-veil" aria-hidden="true"></span>
 
             <HeroExpand src={trumpet.img} alt={trumpet.alt} caption={`${trumpet.era} · ${trumpet.title}`} />

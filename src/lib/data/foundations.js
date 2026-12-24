@@ -232,13 +232,13 @@ export const NEXT = [
 		note: 'What the kingdom of Christ is, and when it was established.'
 	},
 	{
-		href: '/overview/daniel',
+		href: '/the-bigger-picture/daniel',
 		label: 'The visions of Daniel',
 		note: 'The map the rest of the book is read from.'
 	},
 	{
-		href: '/overview',
-		label: 'The overview',
+		href: '/the-bigger-picture',
+		label: 'The bigger picture',
 		note: 'Daniel and Revelation in parallel, on one chart.'
 	},
 	{

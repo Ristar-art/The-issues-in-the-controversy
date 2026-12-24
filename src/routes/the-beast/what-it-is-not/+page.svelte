@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import Fold from '$lib/components/Fold.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
     import BeastPart from '$lib/components/BeastPart.svelte';
@@ -12,6 +13,7 @@
         <div class="doc-sd__wrap">
             <p class="doc-sd__eyebrow">The readings turned down</p>
             <h2 class="doc-sd__h2">Ten readings the beast is not, and why.</h2>
+            <StudyPlate id="composite-beast" />
             <p class="doc-sd__lede doc-sd__lede--tight"><LinkedText text={REJECTED.lede} /></p>
 
             <div class="doc-sd__claims">
@@ -51,7 +53,7 @@
                 <a href="/the-beast" class="doc-sd__btn doc-sd__btn--quiet">The chapter as a whole</a>
                 <a href="/the-dragon" class="doc-sd__btn doc-sd__btn--quiet">The dragon behind it</a>
                 <a href="/the-two-witnesses" class="doc-sd__btn doc-sd__btn--quiet">The two witnesses</a>
-                <a href="/overview/daniel" class="doc-sd__btn doc-sd__btn--quiet">The visions of Daniel</a>
+                <a href="/the-bigger-picture/daniel" class="doc-sd__btn doc-sd__btn--quiet">The visions of Daniel</a>
             </div>
         </section>
     {/snippet}

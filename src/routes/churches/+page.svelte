@@ -1,4 +1,5 @@
 <script>
+    import StudyPlate from '$lib/components/StudyPlate.svelte';
     import Fold from '$lib/components/Fold.svelte';
     import InShort from '$lib/components/InShort.svelte';
     import LinkedText from '$lib/components/LinkedText.svelte';
@@ -107,6 +108,8 @@
                 <h2 class="doc-ch__why-title">
                     Seven cities are named.<br />Seven states are meant.
                 </h2>
+
+                <StudyPlate id="christ-among-the-lampstands" />
             </div>
 
             <ol class="doc-ch__claims">
@@ -298,6 +301,8 @@
             <h2 class="doc-ch__close-title"><LinkedText text={WHERE_IT_ENDS.title} /></h2>
             <p class="doc-ch__lede"><LinkedText text={WHERE_IT_ENDS.note} /></p>
             <p class="doc-ch__turning"><LinkedText text={WHERE_IT_ENDS.turning} /></p>
+
+            <StudyPlate id="new-jerusalem" />
             <div class="doc-ch__actions">
                 <a href="/the-144000" class="doc-ch__btn">
                     The 144,000
@@ -326,7 +331,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
                     </svg>
                 </a>
-                <a href="/overview/revelation" class="doc-ch__btn doc-ch__btn--quiet">The book in outline</a>
+                <a href="/the-bigger-picture/revelation" class="doc-ch__btn doc-ch__btn--quiet">The book in outline</a>
                 <a href="/topics" class="doc-ch__btn doc-ch__btn--quiet">Read the studies</a>
             </div>
         </section>

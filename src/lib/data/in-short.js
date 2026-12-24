@@ -12,37 +12,37 @@ export const IN_SHORT = {
 	],
 
 	/* Overviews */
-	'/overview': [
+	'/the-bigger-picture': [
 		'Daniel 7 is the pattern: two kingdoms grow side by side, and a court judges between them.',
 		'Revelation takes that one scene and tells it in full.',
 		'The beast’s kingdom is destroyed. Christ’s kingdom is given the earth forever.'
 	],
-	'/overview/daniel': [
+	'/the-bigger-picture/daniel': [
 		'God’s people lost their land, their king, their worship and their nation.',
 		'Each of Daniel’s four visions shows one of those being restored.',
 		'All four visions end at the same place: Christ’s kingdom, which lasts forever.'
 	],
-	'/overview/daniel/the-great-image': [
+	'/the-bigger-picture/daniel/the-great-image': [
 		'The metals are Babylon, Medo-Persia, Greece and Rome. The feet are the divided west that followed.',
 		'Rome was divided but never replaced, so the feet are still standing.',
 		'The stone is Christ with His people. It breaks the image and fills the earth.'
 	],
-	'/overview/daniel/the-four-beasts': [
+	'/the-bigger-picture/daniel/the-four-beasts': [
 		'The four beasts are the same four empires, and the little horn is the papacy.',
 		'A court sits in heaven before Christ returns, while the horn is still at work.',
 		'It gives two verdicts: the beast is destroyed, and Christ receives an everlasting kingdom.'
 	],
-	'/overview/daniel/ram-goat-and-horn': [
+	'/the-bigger-picture/daniel/ram-goat-and-horn': [
 		'The ram is Medo-Persia and the goat is Greece. This vision looks at the empires through worship.',
 		'A later power hides Christ’s daily ministry by keeping the church ignorant of it.',
 		'In the end the sanctuary is restored: true worship is given back to God’s people.'
 	],
-	'/overview/daniel/kings-of-north-and-south': [
+	'/the-bigger-picture/daniel/kings-of-north-and-south': [
 		'The kings of the north and south are offices. Different powers fill them over time.',
 		'The last king of the north is the beast power at the end.',
 		'When he falls, Michael stands up and God’s people are delivered.'
 	],
-	'/overview/revelation': [
+	'/the-bigger-picture/revelation': [
 		'Revelation is one story: the day of the Lord, when two kingdoms are brought into the open and judged.',
 		'Chapters 4 to 11 follow Christ’s kingdom. Chapters 12 to 19 follow the beast’s.',
 		'Once you see that plan, each seal, trumpet and beast has its place.'
