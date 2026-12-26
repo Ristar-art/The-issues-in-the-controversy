@@ -41,6 +41,13 @@ export const STUDY_PLATES = {
         alt: "An angel with a sword driving a dark winged figure down through a storm",
         caption: "The great dragon was cast out - Revelation 12:9"
     },
+    'court-in-session': {
+        src: '/courtroom.jpg',
+        width: 1280,
+        height: 720,
+        alt: 'The throne in heaven: the four living creatures, the seven lamps of fire, the sea of glass and the crowned elders seated around it',
+        caption: 'The court in session — the throne, the four living creatures, the seven lamps of fire before it, and the four and twenty elders seated around. Revelation 4:2–10 · Daniel 7:9–10'
+    },
     'breaking-of-the-seals': {
         src: '/plates/breaking-of-the-seals.webp',
         width: 736,

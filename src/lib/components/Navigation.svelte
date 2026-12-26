@@ -12,7 +12,7 @@
     // when its page takes a full-screen hero. Prefix match, so `/seals` also
     // covers `/seals/<slug>`.
     const HERO_ROUTES = [
-        '/faoundations', '/the-kingdom', '/the-beast', '/the-false-prophet',
+        '/foundations', '/the-kingdom', '/the-beast', '/the-false-prophet',
         '/the-dragon', '/the-little-book', '/the-144000', '/temple-measured', '/the-two-witnesses',
         '/seals', '/seventh-seal', '/videos'
     ];

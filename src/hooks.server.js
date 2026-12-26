@@ -39,5 +39,10 @@ export async function handle({ event, resolve }) {
     redirect(301, pathname.replace('/overview', '/the-bigger-picture') + event.url.search);
   }
 
+  // The Foundations page was first published under a misspelt address.
+  if (pathname === '/faoundations') {
+    redirect(301, '/foundations' + event.url.search);
+  }
+
   return resolve(event);
 }

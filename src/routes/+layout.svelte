@@ -4,6 +4,7 @@
     import { page } from '$app/stores';
     import "../app.css"
     import FooterSection from '$lib/components/FooterSection.svelte';
+    import PathNav from '$lib/components/PathNav.svelte';
     let { children, data } = $props();
 
     let isAdmin = $derived($page.url.pathname.startsWith('/admin') || $page.url.pathname === '/login');
@@ -27,6 +28,7 @@
     {/if}
 
     {@render children()}
+    <PathNav />
     <footer>
         <FooterSection footer={data.footer} />
     </footer>

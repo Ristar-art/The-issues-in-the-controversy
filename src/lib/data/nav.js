@@ -8,7 +8,7 @@
 /** @type {{ href: string, label: string, sections?: NavSection[] }[]} */
 export const navLinks = [
     { href: '/', label: 'Home' },
-    { href: '/faoundations', label: 'Faoundations' },
+    { href: '/start-here', label: 'Start Here' },
     {
         href: '/topics',
         label: 'Explore',
@@ -16,6 +16,7 @@ export const navLinks = [
             {
                 title: 'Studies',
                 items: [
+                    { href: '/foundations', label: 'Foundations' },
                     { href: '/book', label: 'The Book' },
                     { href: '/the-kingdom', label: 'The Kingdom' },
                     { href: '/the-bigger-picture', label: 'The Bigger Picture' },

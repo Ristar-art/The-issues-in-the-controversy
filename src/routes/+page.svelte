@@ -46,7 +46,7 @@
     ];
 
     // ----- Hero content -----
-    const heroCta = { label: 'Begin the Study', href: '/faoundations' };
+    const heroCta = { label: 'Begin the Study', href: '/start-here' };
     const heroCtaSecondary = { label: 'Watch the Series', href: '/videos' };
 
 

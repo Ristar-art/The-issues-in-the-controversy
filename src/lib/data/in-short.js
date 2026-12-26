@@ -5,7 +5,7 @@
 
 /** @type {Record<string, string[]>} */
 export const IN_SHORT = {
-	'/faoundations': [
+	'/foundations': [
 		'God rules by the free consent of His creatures, not by force.',
 		'Satan fights with lies. He attacks God’s character, His government and His justice.',
 		'Calvary answered the first charge. Revelation is about how the rest are settled.'

@@ -54,7 +54,7 @@
     ];
 
     const STARTS = [
-        { need: 'I am new to Revelation', href: '/faoundations', label: 'Read the Foundations' },
+        { need: 'I am new to Revelation', href: '/start-here', label: 'Start here' },
         { need: 'I want to see the whole picture', href: '/the-bigger-picture', label: 'See the bigger picture' },
         { need: 'I would rather watch', href: '/videos', label: 'Watch the series' },
         { need: 'I have a question', href: '/community', label: 'Ask the community' }
@@ -82,7 +82,7 @@
                 larger one: is God who He says He is, and does He deserve to rule? This site follows
                 that question through both books, passage by passage.
             </p>
-            <a href="/faoundations" class="ab__btn">Start with the Foundations</a>
+            <a href="/foundations" class="ab__btn">Start with the Foundations</a>
         </div>
         <figure class="ab__open-figure">
             <img

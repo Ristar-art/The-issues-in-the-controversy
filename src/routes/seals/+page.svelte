@@ -79,11 +79,11 @@
             <h2 class="doc-sl__intro-title">
                 A courtroom, not an apocalypse.
             </h2>
-            <StudyPlate id="seven-sealed-scroll" />
+            <StudyPlate id="court-in-session" />
 
-            <!-- The plate carries the second paragraph: it is the room being
-                 described, so it sits beside the prose rather than under it. -->
-            <div class="doc-sl__split">
+            <!-- The tall plate of the Lamb opening the seals sits beside the
+                 prose rather than under it. -->
+            <div class="doc-sl__split doc-sl__split--tall">
                 <div>
                     <div class="doc-sl__prose">
                         <p>
@@ -112,16 +112,15 @@
 
                 <figure class="doc-sl__plate">
                     <img
-                        src="/courtroom.jpg"
-                        alt="The throne in heaven: the four living creatures, the seven lamps of fire, the sea of glass and the crowned elders seated around it"
+                        src="/plates/breaking-of-the-seals.webp"
+                        alt="A lamb’s hoof breaking red wax seals, with horsemen riding out of the torn scroll"
                         loading="lazy"
-                        width="1280"
-                        height="720"
+                        width="736"
+                        height="1104"
                     />
                     <figcaption>
-                        The court in session — the throne, the four living creatures, the seven lamps
-                        of fire before it, and the four and twenty elders seated around.
-                        <span><LinkedText text="Revelation 4:2–10" /> · <LinkedText text="Daniel 7:9–10" /></span>
+                        The Lamb opens the seals.
+                        <span><LinkedText text="Revelation 6:1" /></span>
                     </figcaption>
                 </figure>
             </div>
@@ -171,7 +170,6 @@
                     </div>
                 </li>
             </ol>
-
             <StudyPlate id="four-horsemen" />
 
             <!-- The second paragraph describes the trajectory in words; the
@@ -248,8 +246,6 @@
                     </li>
                 {/each}
             </ol>
-
-            <StudyPlate id="breaking-of-the-seals" />
         </section>
 
         <!-- ============================= CLOSING ============================ -->
@@ -424,6 +420,11 @@
     .doc-sl__split .doc-sl__pull { margin-bottom: 0; }
 
     .doc-sl__plate { margin: 0; }
+    /* A portrait plate gets a narrower column, so it ends about where the prose does. */
+    .doc-sl__split--tall .doc-sl__plate { max-width: 24rem; }
+    @media (min-width: 1000px) {
+        .doc-sl__split--tall { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
+    }
     .doc-sl__plate img {
         display: block;
         width: 100%;

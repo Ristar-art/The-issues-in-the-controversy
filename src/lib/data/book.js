@@ -27,7 +27,7 @@ const CHAPTERS = [
  * @type {Record<string, [number, number?]>}
  */
 const ROUTES = {
-	'/faoundations': [1],
+	'/foundations': [1],
 	'/the-kingdom': [3],
 	'/the-bigger-picture': [3],
 	'/the-bigger-picture/revelation': [4],
