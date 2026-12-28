@@ -21,10 +21,7 @@
             before you begin. Each study opens with a short summary, and a Next button at the bottom
             takes you to the one that follows.
         </p>
-        <!-- <p class="sh__p">
-            I am not a professional teacher. I am passing on what I see in these books as best I can,
-            so keep your Bible open and check it for yourself.
-        </p> -->
+      
         <a class="sh__btn" href={READING_PATH[0].studies[0].href}>Begin with step 1</a>
     </section>
 

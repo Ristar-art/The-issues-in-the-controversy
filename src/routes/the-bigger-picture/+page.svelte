@@ -261,6 +261,7 @@
 
             <!-- ========================= READING PANEL ======================== -->
             <div class="doc-ov__panel" aria-live="polite">
+                <div class="doc-ov__panel-text">
                 {#if activeCell}
                     <p class="doc-ov__panel-meta">
                         <span class="doc-ov__panel-row"><LinkedText text={activeCell.rowLabel} /></span>
@@ -273,9 +274,12 @@
                     <p class="doc-ov__panel-refs"><LinkedText text={activeCell.refs} /></p>
                     <p class="doc-ov__panel-note"><LinkedText text={activeCell.note} /></p>
                     {#if pinned === activeCell.id}
-                        <button type="button" class="doc-ov__unpin" onclick={() => (pinned = null)}>
-                            Unpin
-                        </button>
+                        <div class="doc-ov__panel-actions">
+                            <button type="button" class="doc-ov__unpin" onclick={() => (pinned = null)}>Unpin</button>
+                            {#if activeCell.href}
+                                <a class="doc-ov__explain" href={activeCell.href}>Read the explanation →</a>
+                            {/if}
+                        </div>
                     {/if}
                 {:else if activePhaseInfo}
                     <p class="doc-ov__panel-meta">
@@ -289,6 +293,10 @@
                         Four prophecies, one timeline. Take any block and the chart lights every other
                         prophecy standing over the same ground.
                     </p>
+                {/if}
+                </div>
+                {#if activeCell?.picture}
+                    <img class="doc-ov__panel-img" src={activeCell.picture.src} alt={activeCell.picture.alt} />
                 {/if}
             </div>
         </section>
@@ -966,6 +974,23 @@
         background: var(--doc-line-soft);
         min-height: 11rem;
     }
+    /* Picture beside the summary, in one fixed shape, as on the Daniel page. */
+    .doc-ov__panel-img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: contain;
+        margin-top: 1.5rem;
+    }
+    @media (min-width: 900px) {
+        .doc-ov__panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+            gap: clamp(1.5rem, 3vw, 3rem);
+            align-items: center;
+        }
+        .doc-ov__panel-img { margin-top: 0; }
+    }
     .doc-ov__panel-meta {
         display: flex;
         flex-wrap: wrap;
@@ -1009,8 +1034,28 @@
         font-size: clamp(1.05rem, 1.8vw, 1.3rem);
         color: var(--doc-muted);
     }
-    .doc-ov__unpin {
+    .doc-ov__panel-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.9rem 1.5rem;
         margin-top: 1.25rem;
+    }
+    .doc-ov__explain {
+        padding: 0.7rem 1.1rem;
+        border: 1px solid var(--doc-ember);
+        border-radius: 2px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--doc-ember);
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .doc-ov__explain:hover,
+    .doc-ov__explain:focus-visible { background: var(--doc-ember); color: var(--doc-bg); }
+    .doc-ov__unpin {
         font-family: 'JetBrains Mono', ui-monospace, monospace;
         font-size: 0.625rem;
         letter-spacing: 0.22em;

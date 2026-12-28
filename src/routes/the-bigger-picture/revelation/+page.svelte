@@ -137,7 +137,7 @@
         <InShort />
 
         <!-- ====================== PREMISE 01 · THE DAY ====================== -->
-        <section class="doc-rv__day" use:reveal>
+        <section class="doc-rv__day" id="the-day-of-the-lord" use:reveal>
             <div class="doc-rv__day-text">
                 <p class="doc-rv__eyebrow"><LinkedText text={DAY_OF_THE_LORD.eyebrow} /></p>
                 <h2 class="doc-rv__h2">Revelation is <span class="doc-rv__em">the day of the Lord.</span></h2>
@@ -297,6 +297,7 @@
 
             <!-- ========================= READING PANEL ======================== -->
             <div class="doc-rv__panelout" aria-live="polite">
+                <div class="doc-rv__out-text">
                 {#if activeItem}
                     <p class="doc-rv__meta">
                         <span class="doc-rv__meta-div" data-division={activeItem.divisionId}>
@@ -317,7 +318,12 @@
                     {/if}
 
                     {#if pinned === activeItem.id}
-                        <button type="button" class="doc-rv__unpin" onclick={() => (pinned = null)}>Unpin</button>
+                        <div class="doc-rv__out-actions">
+                            <button type="button" class="doc-rv__unpin" onclick={() => (pinned = null)}>Unpin</button>
+                            {#if activeItem.href}
+                                <a class="doc-rv__explain" href={activeItem.href}>Read the explanation →</a>
+                            {/if}
+                        </div>
                     {/if}
                 {:else if activeDivisionInfo}
                     <p class="doc-rv__meta">
@@ -334,6 +340,10 @@
                         Two kingdoms, one trial apiece. Take any step in either and the chart shows
                         you where the other kingdom stands at that same moment.
                     </p>
+                {/if}
+                </div>
+                {#if activeItem?.picture}
+                    <img class="doc-rv__out-img" src={activeItem.picture.src} alt={activeItem.picture.alt} />
                 {/if}
             </div>
         </section>
@@ -386,7 +396,7 @@
         </section>
 
         <!-- ==================== HARVEST, PLAGUES, THE PAUSE ================= -->
-        <section class="doc-rv__harvest" use:reveal>
+        <section class="doc-rv__harvest" id="harvest" use:reveal>
             <div class="doc-rv__sec-head">
                 <p class="doc-rv__eyebrow"><LinkedText text={HARVEST.eyebrow} /></p>
                 <h2 class="doc-rv__h2">Then the narrative <span class="doc-rv__em">stops.</span></h2>
@@ -984,6 +994,23 @@
         background: var(--doc-line-soft);
         min-height: 12rem;
     }
+    /* Picture beside the summary, in one fixed shape, as on the Daniel page. */
+    .doc-rv__out-img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: contain;
+        margin-top: 1.5rem;
+    }
+    @media (min-width: 900px) {
+        .doc-rv__panelout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+            gap: clamp(1.5rem, 3vw, 3rem);
+            align-items: center;
+        }
+        .doc-rv__out-img { margin-top: 0; }
+    }
     .doc-rv__meta {
         font-family: 'JetBrains Mono', ui-monospace, monospace;
         font-size: 0.625rem;
@@ -1032,8 +1059,28 @@
         color: var(--doc-ember-soft);
     }
     .doc-rv__counter-text { color: var(--doc-ink); line-height: 1.6; }
-    .doc-rv__unpin {
+    .doc-rv__out-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.9rem 1.5rem;
         margin-top: 1.25rem;
+    }
+    .doc-rv__explain {
+        padding: 0.7rem 1.1rem;
+        border: 1px solid var(--doc-ember);
+        border-radius: 2px;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--doc-ember);
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .doc-rv__explain:hover,
+    .doc-rv__explain:focus-visible { background: var(--doc-ember); color: var(--doc-bg); }
+    .doc-rv__unpin {
         font-family: 'JetBrains Mono', ui-monospace, monospace;
         font-size: 0.625rem;
         letter-spacing: 0.22em;
